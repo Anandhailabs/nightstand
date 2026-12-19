@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+  <application>
+    <!-- Android starts this screen saver while the phone charges (Settings > Display > Screen saver).
+         It immediately opens the Nightstand display and gets out of the way. -->
+    <service
+      android:name="dev.nightstand.standby.NightstandDreamService"
+      android:exported="true"
+      android:label="Nightstand"
+      android:permission="android.permission.BIND_DREAM_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.dreams.DreamService" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Nightstand",
+    "slug": "nightstand",
+    "version": "0.1.0",
+    "scheme": "nightstand",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#000000",
+    "splash": {
+      "backgroundColor": "#000000"
+    },
+    "android": {
+      "package": "dev.nightstand.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#161310",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["android.permission.READ_CALENDAR"],
+      "blockedPermissions": ["android.permission.WRITE_CALENDAR", "android.permission.RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Nightstand shows your next events on the bedside display. Nothing leaves your phone."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#000000",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
