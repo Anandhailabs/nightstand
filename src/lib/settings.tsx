@@ -4,7 +4,7 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import { defaultLook, Look } from './looks';
 import { defaultNight, NightSettings } from './night';
 
-export type FaceKind = 'monolith' | 'stack' | 'dial' | 'dual';
+export type FaceKind = 'monolith' | 'stack' | 'dial' | 'dual' | 'trio';
 
 export type WidgetRef =
   | { kind: 'alarm' }

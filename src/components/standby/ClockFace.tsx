@@ -33,6 +33,8 @@ export function ClockFace(p: Props) {
       return <Dial {...p} />;
     case 'dual':
       return <Dual {...p} />;
+    case 'trio':
+      return <Trio {...p} />;
   }
 }
 
@@ -69,6 +71,23 @@ function Stacked({ now, use24h, height }: Props) {
     <View style={{ justifyContent: 'center' }}>
       <Text style={style} allowFontScaling={false} numberOfLines={1}>{t.hours.padStart(2, '0')}</Text>
       <Text style={style} allowFontScaling={false} numberOfLines={1}>{t.minutes}</Text>
+    </View>
+  );
+}
+
+/** Narrow, centered clock for the middle of three columns. */
+function Trio({ now, use24h, height }: Props) {
+  const c = useColors();
+  const t = clockParts(now, use24h);
+  const size = Math.min(150, height * 0.4);
+  const style = [useDigitStyle(size, c.clock), tabular, { textAlign: 'center' as const }];
+  return (
+    <View style={styles.center}>
+      <Text style={style} allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit>{t.hours.padStart(2, '0')}</Text>
+      <Text style={style} allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit>{t.minutes}</Text>
+      <Text style={[type.bodyLg, { color: c.inkMuted, marginTop: space[3] }]} numberOfLines={1}>
+        {now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}
+      </Text>
     </View>
   );
 }

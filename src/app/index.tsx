@@ -12,7 +12,7 @@ import { useSettings } from '../lib/settings';
 import { useColors, useSettingsThemeName } from '../theme/theme';
 import { space, type } from '../theme/tokens';
 
-const faceNames = { monolith: 'Monolith', stack: 'Stack', dial: 'Dial', dual: 'Dual' } as const;
+const faceNames = { monolith: 'Monolith', stack: 'Stack', dial: 'Dial', dual: 'Dual', trio: 'Trio' } as const;
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 export default function SettingsHome() {

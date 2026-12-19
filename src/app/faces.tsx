@@ -13,6 +13,7 @@ const faces: { kind: FaceKind; name: string; about: string }[] = [
   { kind: 'stack', name: 'Stack', about: 'Hours over minutes, with a widget stack' },
   { kind: 'dial', name: 'Dial', about: 'Analog, with the date and a widget stack' },
   { kind: 'dual', name: 'Dual', about: 'Two time zones side by side' },
+  { kind: 'trio', name: 'Trio', about: 'Three columns: widgets, the clock, widgets' },
 ];
 
 const W = 320;

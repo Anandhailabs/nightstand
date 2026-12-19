@@ -21,7 +21,17 @@ export function LookPreview({ look, face, width }: { look: Look; face: FaceKind;
         <View style={{ width, height: H * scale, borderRadius: radius.lg - 4, overflow: 'hidden', backgroundColor: '#000000' }}>
           <Backdrop />
           <View style={{ width: W, height: H, padding: space[10], transform: [{ scale }], transformOrigin: 'top left' }}>
-            <ClockFace face={face} now={sample} use24h={settings.use24h} height={H - 80} secondZone={settings.secondZone} caption="Saturday 19 December" />
+            {face === 'trio' ? (
+              <View style={{ flex: 1, flexDirection: 'row', gap: space[6] }}>
+                <View style={{ flex: 1, borderRadius: radius.xl, backgroundColor: '#161310' }} />
+                <View style={{ flex: 0.9 }}>
+                  <ClockFace face={face} now={sample} use24h={settings.use24h} height={H - 80} />
+                </View>
+                <View style={{ flex: 1, borderRadius: radius.xl, backgroundColor: '#161310' }} />
+              </View>
+            ) : (
+              <ClockFace face={face} now={sample} use24h={settings.use24h} height={H - 80} secondZone={settings.secondZone} caption="Saturday 19 December" />
+            )}
           </View>
         </View>
       </LookProvider>

@@ -110,14 +110,23 @@ function Display({ now, night }: { now: Date; night: boolean }) {
   const withStack = face === 'stack' || face === 'dial';
   const contentH = Math.max(0, height - space[10] * 2);
 
-  const clockPage = (
-    <View style={[styles.page, { width, gap: space[8] }]}>
-      <View style={withStack ? { justifyContent: 'center' } : { flex: 1 }}>
-        <ClockFace face={face} now={now} use24h={settings.use24h} caption={caption} secondZone={settings.secondZone} homeLabel="Here" night={night} height={contentH} />
-      </View>
-      {withStack && <WidgetStack items={settings.stacks[0]} now={now} use24h={settings.use24h} night={night} dotsSide="right" />}
-    </View>
+  const clock = (
+    <ClockFace face={face} now={now} use24h={settings.use24h} caption={caption} secondZone={settings.secondZone} homeLabel="Here" night={night} height={contentH} />
   );
+  const clockPage =
+    face === 'trio' ? (
+      // Three columns: a widget stack on each side of the clock.
+      <View style={[styles.page, { width, gap: space[6] }]}>
+        <WidgetStack items={settings.stacks[0]} now={now} use24h={settings.use24h} night={night} dotsSide="left" />
+        <View style={{ flex: 0.9 }}>{clock}</View>
+        <WidgetStack items={settings.stacks[1]} now={now} use24h={settings.use24h} night={night} dotsSide="right" />
+      </View>
+    ) : (
+      <View style={[styles.page, { width, gap: space[8] }]}>
+        <View style={withStack ? { justifyContent: 'center' } : { flex: 1 }}>{clock}</View>
+        {withStack && <WidgetStack items={settings.stacks[0]} now={now} use24h={settings.use24h} night={night} dotsSide="right" />}
+      </View>
+    );
 
   const widgetsPage = (
     <View style={[styles.page, { width, gap: space[6] }]}>
@@ -134,7 +143,7 @@ function Display({ now, night }: { now: Date; night: boolean }) {
           // Swipe sideways between the clock and the two widget stacks.
           <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} contentOffset={{ x: 0, y: 0 }}>
             {clockPage}
-            {widgetsPage}
+            {face !== 'trio' && widgetsPage}
           </ScrollView>
         )}
       </Animated.View>
