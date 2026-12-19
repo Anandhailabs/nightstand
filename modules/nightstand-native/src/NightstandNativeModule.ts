@@ -6,6 +6,12 @@ declare class NightstandNativeModule extends NativeModule {
   isIgnoringBatteryOptimizations(): boolean;
   requestIgnoreBatteryOptimizations(): void;
   openScreenSaverSettings(): void;
+  /** Open the display whenever charging starts, from inside the app. */
+  isAutoStartOn(): boolean;
+  setAutoStart(on: boolean): void;
+  /** Android lets a background app open a screen only with "Display over other apps". */
+  canOpenOverOtherApps(): boolean;
+  requestOpenOverOtherApps(): void;
   isScreenSaverSelected(): boolean | null;
   pickWidget(): Promise<number | null>;
   removeWidget(id: number): void;

@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { PermissionsAndroid, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Nightstand } from '../../modules/nightstand-native';
@@ -21,19 +21,31 @@ export default function SettingsHome() {
   const { settings, update } = useSettings();
   const [saver, setSaver] = useState<boolean | null>(null);
   const [battery, setBattery] = useState<boolean | null>(null);
+  const [auto, setAuto] = useState(false);
+  const [overlay, setOverlay] = useState<boolean | null>(null);
 
   // Re-check permissions each time the person comes back from system settings.
   useFocusEffect(
     useCallback(() => {
       setSaver(Nightstand?.isScreenSaverSelected() ?? null);
       setBattery(Nightstand?.isIgnoringBatteryOptimizations() ?? null);
+      setAuto(Nightstand?.isAutoStartOn() ?? false);
+      setOverlay(Nightstand?.canOpenOverOtherApps() ?? null);
     }, []),
   );
 
   const lookName = `${presetById(settings.look.base)?.name ?? 'Custom'}${isCustomized(settings.look) ? ' (edited)' : ''}`;
 
+  const toggleAuto = (on: boolean) => {
+    Nightstand?.setAutoStart(on);
+    setAuto(on);
+    if (on && Platform.OS === 'android' && Number(Platform.Version) >= 33) {
+      PermissionsAndroid.request('android.permission.POST_NOTIFICATIONS').catch(() => {});
+    }
+  };
+
   const status =
-    saver === false ? 'Not set as screen saver yet' : `Starts when charging · Night mode ${settings.night.mode === 'off' ? 'off' : `from ${hhmm(settings.night.start)}`}`;
+    !auto && saver === false ? 'Not set to open when charging yet' : `Starts when charging · Night mode ${settings.night.mode === 'off' ? 'off' : `from ${hhmm(settings.night.start)}`}`;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.canvas }}>
@@ -43,13 +55,13 @@ export default function SettingsHome() {
         <Text style={[type.labelMd, { fontFamily: type.bodyMd.fontFamily, color: c.inkMuted, marginTop: space[2] }]}>{status}</Text>
 
         <View style={{ gap: space[3], marginTop: space[6] }}>
-          {saver !== true && (
+          {auto && overlay === false && (
             <Banner
-              tone="info"
-              title="Set Nightstand as your screen saver"
-              body="Android opens it while charging only if it is the chosen screen saver. Pick Nightstand, then set When to start to While charging."
-              action="Open settings"
-              onAction={() => Nightstand?.openScreenSaverSettings()}
+              tone="warning"
+              title="One more permission"
+              body="Android only lets Nightstand open by itself when it may display over other apps. Turn it on for Nightstand, then come back."
+              action="Allow"
+              onAction={() => Nightstand?.requestOpenOverOtherApps()}
             />
           )}
           {battery === false && (
@@ -64,6 +76,25 @@ export default function SettingsHome() {
         </View>
 
         <Button label="Start now" size="lg" icon="clock" onPress={() => router.push('/standby')} style={{ marginTop: space[6] }} />
+
+        <SectionTitle>When charging</SectionTitle>
+        <ListGroup>
+          <ListItem
+            icon="bolt"
+            title="Open when charging"
+            support="Nightstand opens by itself when you plug in"
+            trailing={<Switch value={auto} onValueChange={toggleAuto} />}
+            onPress={() => toggleAuto(!auto)}
+          />
+          <ListItem
+            icon="moon"
+            title="Use as screen saver instead"
+            support={saver ? 'Nightstand is your screen saver' : 'The Android way, if your phone has it'}
+            trailing="chevron"
+            onPress={() => Nightstand?.openScreenSaverSettings()}
+            last
+          />
+        </ListGroup>
 
         <SectionTitle>Display</SectionTitle>
         <ListGroup>

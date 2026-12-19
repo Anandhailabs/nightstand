@@ -61,6 +61,21 @@ class NightstandNativeModule : Module() {
       startFromActivity(intent)
     }
 
+    // "Open when charging" without the screen saver. See ChargeWatcherService.
+    Function("isAutoStartOn") { ChargeWatcherService.isEnabled(context) }
+
+    Function("setAutoStart") { on: Boolean -> ChargeWatcherService.setEnabled(context, on) }
+
+    Function("canOpenOverOtherApps") {
+      Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context)
+    }
+
+    Function("requestOpenOverOtherApps") {
+      startFromActivity(
+        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).setData(Uri.parse("package:${context.packageName}")),
+      )
+    }
+
     Function("openScreenSaverSettings") {
       startFromActivity(Intent(Settings.ACTION_DREAM_SETTINGS))
     }
