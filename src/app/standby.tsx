@@ -10,6 +10,7 @@ import { Animated, LayoutChangeEvent, Pressable, ScrollView, StyleSheet, Text, u
 import { Nightstand } from '../../modules/nightstand-native';
 import { ChargingBadge } from '../components/standby/ChargingBadge';
 import { ClockFace } from '../components/standby/ClockFace';
+import { Backdrop, LookProvider } from '../components/standby/LookProvider';
 import { WidgetStack } from '../components/standby/WidgetStack';
 import { useAmbientLight } from '../hooks/useAmbientLight';
 import { useNextAlarm } from '../hooks/useNextAlarm';
@@ -54,7 +55,9 @@ export default function Standby() {
   return (
     <Theme name={night ? 'night' : 'dark'}>
       <StatusBar hidden />
-      <Display now={now} night={night} />
+      <LookProvider look={settings.look} night={night}>
+        <Display now={now} night={night} />
+      </LookProvider>
     </Theme>
   );
 }
@@ -125,6 +128,7 @@ function Display({ now, night }: { now: Date; night: boolean }) {
 
   return (
     <Pressable style={{ flex: 1, backgroundColor: c.canvas }} onPress={showChrome} onLayout={(e: LayoutChangeEvent) => setHeight(e.nativeEvent.layout.height)} accessible={false}>
+      <Backdrop />
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: drift.x }, { translateY: drift.y }] }}>
         {height > 0 && (
           // Swipe sideways between the clock and the two widget stacks.

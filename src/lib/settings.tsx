@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
+import { defaultLook, Look } from './looks';
 import { defaultNight, NightSettings } from './night';
 
 export type FaceKind = 'monolith' | 'stack' | 'dial' | 'dual';
@@ -13,6 +14,8 @@ export type WidgetRef =
 
 export interface Settings {
   face: FaceKind;
+  /** Colors, digits font, glow and backdrop of the display. */
+  look: Look;
   use24h: boolean;
   secondZone: { tz: string; label: string };
   night: NightSettings;
@@ -34,6 +37,7 @@ function systemUses24h(): boolean {
 
 export const defaultSettings: Settings = {
   face: 'monolith',
+  look: defaultLook,
   use24h: systemUses24h(),
   secondZone: { tz: 'Europe/London', label: 'London' },
   night: defaultNight,
@@ -59,7 +63,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     AsyncStorage.getItem(KEY)
       .then((raw) => {
-        if (raw) setSettings({ ...defaultSettings, ...JSON.parse(raw) });
+        if (raw) {
+          const saved = JSON.parse(raw);
+          setSettings({ ...defaultSettings, ...saved, look: { ...defaultLook, ...saved.look } });
+        }
       })
       .catch(() => {})
       .finally(() => setReady(true));

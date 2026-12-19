@@ -5,6 +5,7 @@ import { clockParts } from '../../lib/time';
 import { FaceKind } from '../../lib/settings';
 import { useColors } from '../../theme/theme';
 import { space, type } from '../../theme/tokens';
+import { useDigitStyle } from './LookProvider';
 
 interface Props {
   face: FaceKind;
@@ -35,14 +36,14 @@ export function ClockFace(p: Props) {
   }
 }
 
-function Digits({ now, use24h, size, weight = 'light' }: { now: Date; use24h: boolean; size: number; weight?: 'light' | 'regular' }) {
+function Digits({ now, use24h, size }: { now: Date; use24h: boolean; size: number }) {
   const c = useColors();
   const t = clockParts(now, use24h);
-  const base = weight === 'light' ? type.clockHero : type.clockSmall;
+  const digit = useDigitStyle(size, c.clock);
   return (
-    <Text style={[base, tabular, { fontSize: size, lineHeight: size * 0.86, color: c.clock }]} allowFontScaling={false}>
+    <Text style={[digit, tabular]} allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit>
       {t.hours}
-      <Text style={{ color: c.accent }}>:</Text>
+      <Text style={{ color: c.accent, textShadowColor: 'transparent' }}>:</Text>
       {t.minutes}
     </Text>
   );
@@ -63,17 +64,18 @@ function Stacked({ now, use24h, height }: Props) {
   const c = useColors();
   const t = clockParts(now, use24h);
   const size = Math.min(160, height * 0.46);
-  const style = [type.clockHalf, tabular, { fontSize: size, lineHeight: size * 0.86, color: c.clock }];
+  const style = [useDigitStyle(size, c.clock), tabular];
   return (
     <View style={{ justifyContent: 'center' }}>
-      <Text style={style} allowFontScaling={false}>{t.hours.padStart(2, '0')}</Text>
-      <Text style={style} allowFontScaling={false}>{t.minutes}</Text>
+      <Text style={style} allowFontScaling={false} numberOfLines={1}>{t.hours.padStart(2, '0')}</Text>
+      <Text style={style} allowFontScaling={false} numberOfLines={1}>{t.minutes}</Text>
     </View>
   );
 }
 
 function Dial({ now, night, height, caption }: Props) {
   const c = useColors();
+  const dateStyle = useDigitStyle(type.clockSmall.fontSize, c.clock);
   const size = Math.min(280, height * 0.85);
   const r = size / 2;
   const h = (now.getHours() % 12) * 30 + now.getMinutes() * 0.5;
@@ -102,7 +104,7 @@ function Dial({ now, night, height, caption }: Props) {
         <Circle cx={r} cy={r} r={7} fill={c.accent} />
       </Svg>
       <View style={{ gap: space[2] }}>
-        <Text style={[type.clockSmall, { color: c.clock }]} allowFontScaling={false}>
+        <Text style={dateStyle} allowFontScaling={false}>
           {now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' })}
         </Text>
         {caption ? <Text style={[type.bodyLg, { color: c.inkMuted }]}>{caption}</Text> : null}
@@ -136,7 +138,7 @@ function Dual({ now, use24h, secondZone, homeLabel = 'Here', height }: Props) {
       <View style={{ width: StyleSheet.hairlineWidth, alignSelf: 'stretch', backgroundColor: c.hairline }} />
       <View style={[styles.zone, { paddingLeft: space[8] }]}>
         <Text style={[type.bodyLg, { color: c.inkMuted, fontFamily: type.titleMd.fontFamily }]}>{secondZone?.label ?? ''}</Text>
-        {other ? <Digits now={other} use24h={use24h} size={Math.min(96, height * 0.28)} weight="regular" /> : (
+        {other ? <Digits now={other} use24h={use24h} size={Math.min(96, height * 0.28)} /> : (
           <Text style={[type.bodyLg, { color: c.inkMuted }]}>Time zone not available</Text>
         )}
       </View>

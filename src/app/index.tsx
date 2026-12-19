@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Nightstand } from '../../modules/nightstand-native';
 import { Banner, Button, ListGroup, ListItem, SectionTitle, SegmentedControl, Switch } from '../components/ui';
 import { NightMode } from '../lib/night';
+import { isCustomized, presetById } from '../lib/looks';
 import { useSettings } from '../lib/settings';
 import { useColors, useSettingsThemeName } from '../theme/theme';
 import { space, type } from '../theme/tokens';
@@ -28,6 +29,8 @@ export default function SettingsHome() {
       setBattery(Nightstand?.isIgnoringBatteryOptimizations() ?? null);
     }, []),
   );
+
+  const lookName = `${presetById(settings.look.base)?.name ?? 'Custom'}${isCustomized(settings.look) ? ' (edited)' : ''}`;
 
   const status =
     saver === false ? 'Not set as screen saver yet' : `Starts when charging · Night mode ${settings.night.mode === 'off' ? 'off' : `from ${hhmm(settings.night.start)}`}`;
@@ -64,6 +67,7 @@ export default function SettingsHome() {
 
         <SectionTitle>Display</SectionTitle>
         <ListGroup>
+          <ListItem icon="sparkle" title="Style" support="Presets, colors, fonts and glow" trailing={<Text style={[type.labelMd, { color: c.inkMuted }]}>{lookName}</Text>} onPress={() => router.push('/style')} />
           <ListItem icon="clock" title="Clock face" trailing={<Text style={[type.labelMd, { color: c.inkMuted }]}>{faceNames[settings.face]}</Text>} onPress={() => router.push('/faces')} />
           <ListItem icon="widget" title="Widgets" support={`${settings.stacks[0].length + settings.stacks[1].length} in two stacks`} trailing="chevron" onPress={() => router.push('/widgets')} />
           <ListItem icon="bolt" title="Close when unplugged" trailing={<Switch value={settings.closeOnUnplug} onValueChange={(v) => update({ closeOnUnplug: v })} />} onPress={() => update({ closeOnUnplug: !settings.closeOnUnplug })} last />

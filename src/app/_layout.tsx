@@ -18,6 +18,11 @@ function Root() {
     [fonts.displaySemiBold]: require('../../assets/fonts/BigShouldersDisplay-SemiBold.ttf'),
     [fonts.text]: require('../../assets/fonts/AtkinsonHyperlegibleNext-Regular.ttf'),
     [fonts.textSemiBold]: require('../../assets/fonts/AtkinsonHyperlegibleNext-SemiBold.ttf'),
+    // Clock faces for the looks (src/lib/looks.ts).
+    'DMSerifDisplay-Regular': require('../../assets/fonts/DMSerifDisplay-Regular.ttf'),
+    'SpaceMono-Regular': require('../../assets/fonts/SpaceMono-Regular.ttf'),
+    'Quicksand-Light': require('../../assets/fonts/Quicksand-Light.ttf'),
+    'Orbitron-Medium': require('../../assets/fonts/Orbitron-Medium.ttf'),
   });
   const themeName = useSettingsThemeName();
 
