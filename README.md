@@ -59,4 +59,10 @@ Apache 2.0 for the code (see `LICENSE`). Fonts are under the SIL Open Font Licen
 
 ## Website
 
-The landing page lives in `docs/` (one HTML file, no build step). To serve it, turn on GitHub Pages under **Settings → Pages → Deploy from a branch → `main` / `docs`**. Set `SIGNUP_ENDPOINT` near the top of the script in `docs/index.html` to collect release sign-ups.
+The landing page lives in `docs/` (one HTML file, no build step) and is served at https://nightstand.ibuildandship.com through Cloudflare Pages:
+
+1. Cloudflare dashboard, **Workers & Pages → Create → Pages → Connect to Git**, pick this repo.
+2. Production branch `main`, framework preset **None**, build command empty, build output directory `docs`.
+3. After the first deploy, **Custom domains → Set up a custom domain → `nightstand.ibuildandship.com`**. Cloudflare adds the DNS record itself because the zone is on Cloudflare.
+
+Release sign-ups go to Supabase: set `SUPABASE_URL` and `SUPABASE_KEY` (the publishable key) near the top of the script in `docs/index.html`.
