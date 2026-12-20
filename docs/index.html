@@ -174,6 +174,21 @@ nav .btn{min-height:40px;padding:0 14px;font-size:15px}
 .dn .ring,.night .d .ring{background:conic-gradient(var(--e500) calc(var(--v)*1%),var(--e900) 0)!important}.dn .ring::before,.night .d .ring::before{background:var(--e950)}
 .dn .wc .dotc,.night .d .wc .dotc,.dn .tasks i,.night .d .tasks i{background:var(--e900)!important;box-shadow:none}
 .dn .wc .pg i,.night .d .wc .pg i{background:var(--e900)!important}
+.rings{align-items:start!important;align-content:center}.rings>div{grid-template-rows:auto auto auto}
+.duo{gap:4cqw}.duo .mid{flex:1.4 1 0}.duo .wc{flex:1 1 0;max-width:48%}
+.wc .pill{display:flex;align-items:center;gap:2.4cqh;white-space:nowrap;background:oklch(91% .05 300);border-radius:99px;padding:3.6cqh 4cqh;font:500 5.2cqh/1 var(--sans)}.wc .pill span{margin-left:auto}.wc .pill b{color:oklch(55% .17 290)}
+.wc .pill.sm{justify-content:center;background:oklch(22% .006 80);color:oklch(96% .004 80);margin-top:auto;padding:3cqh}
+.gem .qt{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqh}.gem .qt span{background:oklch(93% .025 290);border-radius:4cqh;display:grid;place-items:center;font-size:4.2cqh}
+.gpt .bar{display:grid;grid-template-columns:1fr auto;gap:1.4cqh}.gpt .bar i{grid-column:1/-1;height:2cqh;border-radius:2cqh;background:linear-gradient(90deg,oklch(30% .01 80) calc(var(--v)*1%),oklch(86% .005 80) 0)}
+.gpt .knot{font-size:7cqh}
+.maps{padding:0;gap:0}.maps .map{flex:1;background:repeating-linear-gradient(35deg,oklch(92% .02 150) 0 6cqh,oklch(94% .012 150) 6cqh 12cqh)}.maps svg{width:100%;height:100%;display:block;padding:6cqh}
+.maps .eta{padding:4cqh 5.5cqh;display:grid;gap:1cqh}.maps .eta b{font:700 7cqh/1 var(--sans);color:oklch(48% .15 150)}
+.cal ul{list-style:none;margin:0;padding:0;display:grid;gap:3cqh}.cal li{display:grid;grid-template-columns:auto 1fr;gap:3cqh;border-left:1cqh solid oklch(58% .17 255);padding-left:2.4cqh}.cal b{font-weight:700}
+.wx{background:linear-gradient(oklch(72% .1 240),oklch(62% .12 250))!important;color:#fff!important}.wx .big{font:300 22cqh/.9 var(--sans)}.wx .hrs{display:flex;justify-content:space-between;margin-top:auto;text-align:center;font-size:4cqh}
+.dn .wx,.night .d .wx{background:var(--e950)!important}
+.dn .maps .map,.night .d .maps .map{background:var(--e950)}.dn .maps path,.night .d .maps path{stroke:var(--e600)}.dn .maps circle,.night .d .maps circle{fill:var(--e600)}
+.dn .wc .pill,.night .d .wc .pill,.dn .gem .qt span,.night .d .gem .qt span{background:var(--e900)!important}
+.dn .gpt .bar i,.night .d .gpt .bar i{background:linear-gradient(90deg,var(--e500) calc(var(--v)*1%),var(--e900) 0)!important}
 .trio.f-future .t{font-size:19cqh}.trio.f-terminal .t{font-size:20cqh}.trio.f-editorial .t,.trio.f-soft .t{font-size:28cqh}
 .dual.f-future .t{font-size:20cqh}.dual.f-terminal .t{font-size:21cqh}.dual.f-editorial .t,.dual.f-soft .t{font-size:30cqh}
 .trio .mid{flex:1.5 1 0;display:flex;flex-direction:column;align-items:center}
@@ -672,6 +687,18 @@ function dialSvg(t){
   return `<svg viewBox="0 0 100 100" aria-hidden="true" style="color:var(--clk)">${ticks}<line x1="50" y1="50" x2="${50+Math.sin(a*Math.PI/180)*24}" y2="${50-Math.cos(a*Math.PI/180)*24}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="${50+Math.sin(b*Math.PI/180)*36}" y2="${50-Math.cos(b*Math.PI/180)*36}" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="var(--acc)"/></svg>`;
 }
 // Render one display state: face + look (+ night)
+// Sample Android widgets for the demo. Generic sample data only.
+const PG=n=>`<span class="pg">${'<i></i>'.repeat(n)}</span>`;
+const WIDGETS={
+ claude:()=>`<div class="wc"><div class="wh"><b class="spark">✳</b>Claude<span class="rf">↻</span></div><div class="rings"><div><i class="ring" style="--v:18"><em>18%</em></i><span>Session</span><small>resets 4h</small></div><div><i class="ring" style="--v:47"><em>47%</em></i><span>Weekly</span><small>resets 3d</small></div></div>${PG(3)}</div>`,
+ tasks:()=>`<div class="wc tasks"><div class="wh"><b class="dotc"></b>Agent tasks</div><ul><li><i class="q">?</i><span>Fix widget refresh<small class="ni">Needs input</small></span></li><li><i class="ok"></i><span>Write release notes<small class="rr">Ready for review</small></span></li><li><i class="ok"></i><span>Add the Paper look<small class="rr">Ready for review</small></span></li></ul><small class="more">2 more need you</small>${PG(3)}</div>`,
+ gemini:()=>`<div class="wc gem"><div class="pill"><b>✦</b>Ask Gemini<span>🎙︎</span></div><div class="qt"><span>Camera</span><span>Gallery</span><span>File</span><span>Live</span></div>${PG(2)}</div>`,
+ chatgpt:()=>`<div class="wc gpt"><div class="wh"><b class="knot">◎</b>ChatGPT</div><div class="bar"><span>Codex 5h limit</span><b>38%</b><i style="--v:38"></i></div><div class="bar"><span>Weekly limit</span><b>71%</b><i style="--v:71"></i></div><div class="pill sm">New chat</div>${PG(2)}</div>`,
+ maps:()=>`<div class="wc maps"><div class="map"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 50 C30 46 28 20 52 22 S80 12 92 8" fill="none" stroke="oklch(58% .17 255)" stroke-width="4" stroke-linecap="round"/><circle cx="8" cy="50" r="4" fill="oklch(58% .17 255)"/><circle cx="92" cy="8" r="4" fill="oklch(60% .19 29)"/></svg></div><div class="eta"><b>24 min</b><span>to Office · light traffic</span></div>${PG(2)}</div>`,
+ calendar:()=>`<div class="wc cal"><div class="wh">Today</div><ul><li><b>10:30</b><span>Design review</span></li><li><b>13:00</b><span>Lunch with Sam</span></li><li><b>16:15</b><span>Ship v0.2</span></li></ul>${PG(2)}</div>`,
+ weather:()=>`<div class="wc wx"><div class="wh">Weather</div><div class="big">24°</div><span>Clear · H 28° L 17°</span><div class="hrs"><span>15<br>26°</span><span>18<br>23°</span><span>21<br>20°</span></div>${PG(2)}</div>`
+};
+const W=n=>(WIDGETS[n]||WIDGETS.claude)();
 function face(o){
   const t=now(),L=LOOKS.find(l=>l.id===(o.look||'brass')),f=o.face||'monolith';
   const glow=o.glow??L.glow, bg=o.bg??L.bg;
@@ -681,20 +708,23 @@ function face(o){
   if(f==='stack') return `<div class="${cls.join(' ')} stk" ${st}><div class="t"><span>${t.h}</span><span>${t.m}</span></div></div>`;
   if(f==='dial') return `<div class="${cls.join(' ')} dial" ${st}>${dialSvg(t)}<div><div class="big">${t.dd} ${t.dw}</div><div class="date" style="text-align:left">${t.date}</div></div></div>`;
   if(f==='dual') return `<div class="${cls.join(' ')} dual" ${st}><div class="c">${clock}<div class="lbl">Home</div></div><div class="c"><div class="t">${tokyo().replace(':','<span class="sep">:</span>')}</div><div class="lbl">Tokyo</div></div></div>`;
-  if(f==='trio') return `<div class="${cls.join(' ')} trio" ${st}><div class="wc wuse"><div class="wh"><b class="spark">✳</b>Claude<span class="rf">↻</span></div><div class="rings"><div><i class="ring" style="--v:18"><em>18%</em></i><span>Current session</span><small>4h</small></div><div><i class="ring" style="--v:47"><em>47%</em></i><span>Weekly</span><small>3d</small></div></div><span class="pg"><i></i><i></i></span></div><div class="mid">${clock}<div class="date">${t.date}</div></div><div class="wc tasks"><div class="wh"><b class="dotc"></b>Agent tasks</div><ul><li><i class="q">?</i><span>Fix widget refresh<small class="ni">Needs input</small></span></li><li><i class="ok"></i><span>Write release notes<small class="rr">Ready for review</small></span></li><li><i class="ok"></i><span>Add the Paper look<small class="rr">Ready for review</small></span></li></ul><small class="more">2 more need you</small><span class="pg"><i></i><i></i><i></i></span></div></div>`;
+  if(f==='trio') return `<div class="${cls.join(' ')} trio" ${st}>${W(o.l||'claude')}<div class="mid">${clock}<div class="date">${t.date}</div></div>${W(o.r||'tasks')}</div>`;
+  if(f==='duo') return `<div class="${cls.join(' ')} trio duo" ${st}><div class="mid">${clock}<div class="date">${t.date}</div></div>${W(o.w||'maps')}</div>`;
   return `<div class="${cls.join(' ')} col" ${st}>${clock}<div class="date">${t.date}</div></div>`;
 }
 
 // Hero demo, the "recording"
 const SEQ=[
-  {face:'trio',look:'brass',label:'Trio with AI usage widgets'},
+  {face:'trio',look:'brass',l:'claude',r:'tasks',label:'Trio: Claude usage and agent tasks'},
+  {face:'trio',look:'brass',l:'gemini',r:'maps',label:'Trio: Gemini and Maps'},
+  {face:'duo',look:'brass',w:'chatgpt',label:'Clock and one widget: ChatGPT limits'},
   {face:'monolith',look:'brass',label:'Monolith, Brass'},
+  {face:'trio',look:'editorial',l:'calendar',r:'claude',label:'Trio: calendar and Claude, Editorial look'},
+  {face:'duo',look:'arctic',w:'weather',label:'Clock and one widget: weather, Arctic look'},
   {face:'monolith',look:'neon',label:'Look: Neon'},
+  {face:'trio',look:'brass',l:'chatgpt',r:'gemini',label:'Trio: ChatGPT and Gemini'},
   {face:'dial',look:'forest',label:'Dial, Forest'},
-  {face:'monolith',look:'sunset',label:'Look: Sunset'},
-  {face:'stack',look:'terminal',label:'Stack, Terminal'},
-  {face:'monolith',look:'editorial',label:'Look: Editorial'},
-  {face:'trio',look:'neon',night:true,label:'Night mode, 2 a.m.'}
+  {face:'trio',look:'neon',l:'claude',r:'maps',night:true,label:'Night mode, 2 a.m.'}
 ];
 const DUR=4200, reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let step=0,paused=reduce.matches,timer=null;
