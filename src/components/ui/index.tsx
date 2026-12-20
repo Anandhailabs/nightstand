@@ -178,8 +178,10 @@ export function StatStrip({ stats }: { stats: { value: string; label: string }[]
 export function Mark({ size = 22 }: { size?: number }) {
   const c = useColors();
   return (
-    <View style={{ width: size, height: size * 0.64, borderRadius: 4, borderWidth: 2, borderColor: c.accent, alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ width: size * 0.27, height: 2, backgroundColor: c.accent }} />
+    <View style={{ width: size, height: size * 0.52, borderRadius: 4, borderWidth: 2, borderColor: c.accent, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+      {/* The clock's colon, as on the app icon. */}
+      <View style={{ width: 3, height: 3, borderRadius: 2, backgroundColor: c.clock }} />
+      <View style={{ width: 3, height: 3, borderRadius: 2, backgroundColor: c.clock }} />
     </View>
   );
 }
