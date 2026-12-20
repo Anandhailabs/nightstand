@@ -9,16 +9,30 @@
 <link rel="icon" href="icon/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon/favicon.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="icon/icon-180.png">
-<meta property="og:title" content="Nightstand, a free StandBy clock for Android">
-<meta property="og:description" content="Turn any charging Android phone into a calm bedside clock. Free and open source.">
-<meta property="og:image" content="https://nightstand.ibuildandship.com/thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nightstand">
+<meta property="og:title" content="Nightstand: your AI limits, always in sight">
+<meta property="og:description" content="Free, open source StandBy for Android. Claude, Codex and Gemini usage beside a calm bedside clock, with a red night mode.">
+<meta property="og:image" content="https://nightstand.ibuildandship.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nightstand: a phone on a stand showing a clock beside Claude, Codex and Gemini usage widgets">
+<meta property="og:video" content="https://nightstand.ibuildandship.com/media/promo.mp4">
+<meta property="og:video:secure_url" content="https://nightstand.ibuildandship.com/media/promo.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
 <meta property="og:url" content="https://nightstand.ibuildandship.com/">
 <link rel="canonical" href="https://nightstand.ibuildandship.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"SoftwareApplication","name":"Nightstand","url":"https://nightstand.ibuildandship.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Android 8.0 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/Anandhailabs/nightstand","description":"A free, open source StandBy style bedside clock for Android. Turns a charging phone into a clock with widgets, photos and a red night mode.","featureList":["10 layouts, 6 with widgets","Up to 4 widget stacks","8 looks","Red night mode","Widgets","Photo frame","No ads, no tracking"],"author":{"@type":"Person","name":"Anandh","url":"https://www.linkedin.com/in/anandhrajan"}},
 {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Nightstand free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is open source under Apache-2.0 with no ads and no paid tier."}},{"@type":"Question","name":"When is it on Google Play?","acceptedAnswer":{"@type":"Answer","text":"Soon. Sign up on the page or watch the GitHub repository to hear the day it is live."}}]}]}</script>
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nightstand: your AI limits, always in sight">
+<meta name="twitter:description" content="Free, open source StandBy for Android with Claude, Codex and Gemini usage widgets.">
+<meta name="twitter:image" content="https://nightstand.ibuildandship.com/og.jpg">
 <meta name="description" content="Nightstand turns any charging Android phone into a calm bedside clock with widgets, photos and a red night mode. Free and open source.">
+<link rel="preload" as="image" href="media/promo-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Big+Shoulders+Display:wght@300;400;800&family=DM+Serif+Display&family=Orbitron:wght@500&family=Quicksand:wght@300&family=Space+Mono&display=swap" rel="stylesheet">
@@ -82,7 +96,7 @@ nav .btn{min-height:40px;padding:0 14px;font-size:15px}
 @media(max-width:480px){.nt span{display:none}}
 
 /* Hero */
-.hero{padding-block:clamp(40px,6vw,72px) 0;position:relative;overflow:hidden}
+.hero{padding-block:clamp(40px,6vw,72px) clamp(48px,7vw,88px);position:relative;overflow:hidden}
 .hero .wrap{display:grid;gap:40px}
 .hero h1{font-size:clamp(42px,5.4vw,78px);max-width:13ch;font-weight:700;line-height:1}
 .herogrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(32px,5vw,72px)!important}
@@ -114,21 +128,6 @@ nav .btn{min-height:40px;padding:0 14px;font-size:15px}
 .facts li.play{color:var(--ink);font-weight:600}
 .facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
 
-/* Scene: a phone on a nightstand */
-.scene{position:relative;height:clamp(340px,52vw,620px);margin-top:8px}
-.wall{position:absolute;inset:0;background:radial-gradient(60% 75% at 22% 30%,color-mix(in oklch,var(--b400) 26%,transparent),transparent 70%),radial-gradient(50% 60% at 70% 70%,color-mix(in oklch,var(--clock) 10%,transparent),transparent 70%);transition:opacity 1.2s}
-.night .wall{opacity:.25}
-.lamp{position:absolute;left:6%;bottom:22%;width:clamp(70px,11vw,150px);aspect-ratio:1/1.6}
-.lamp .shade{position:absolute;top:0;left:0;right:0;height:46%;background:linear-gradient(var(--b200),var(--b400));clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:4px;transition:filter 1.2s}
-.lamp .stem{position:absolute;left:47%;width:6%;top:46%;bottom:6%;background:var(--g700)}
-.lamp .base{position:absolute;left:22%;right:22%;bottom:0;height:7%;border-radius:50%;background:var(--g700)}
-.night .lamp .shade{filter:brightness(.18) saturate(.2)}
-.table{position:absolute;left:-4%;right:-4%;bottom:0;height:22%;background:linear-gradient(oklch(30% .04 60),oklch(20% .03 55) 18%,oklch(14% .02 55));border-top:1px solid oklch(42% .05 65)}
-.table::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 120px,oklch(100% 0 0/.02) 120px 122px);}
-.glowpool{position:absolute;left:50%;bottom:8%;width:60%;height:14%;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in oklch,var(--clock) 22%,transparent),transparent);filter:blur(6px);transition:background 1.2s}
-.cable{position:absolute;left:50%;bottom:0;width:30%;height:16%;border:3px solid oklch(16% .005 80);border-top:0;border-right:0;border-radius:0 0 0 60px;transform:translateX(-2%)}
-.stand{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:clamp(260px,56vw,720px)}
-.stand::after{content:"";position:absolute;left:30%;right:30%;bottom:-14px;height:16px;background:linear-gradient(oklch(26% .006 80),oklch(16% .006 80));border-radius:3px 3px 6px 6px}
 
 /* Phone */
 .phone{position:relative;aspect-ratio:2.1/1;border-radius:clamp(16px,3.2vw,44px);background:oklch(16% .004 80);padding:clamp(5px,.8vw,10px);box-shadow:inset 0 0 0 1px oklch(32% .006 80),0 30px 80px -30px #000}
@@ -219,16 +218,6 @@ nav .btn{min-height:40px;padding:0 14px;font-size:15px}
 .night .d.bg-halo,.night .d.bg-horizon{background:none}
 
 /* Demo caption under hero */
-.demo{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px;padding:22px 0 8px;color:var(--muted);font-size:15px}
-.demo .now{color:var(--ink);font-weight:600;min-width:15ch}
-.demo button{min-height:44px;min-width:44px;border-radius:99px;border:1px solid var(--strong);background:none;color:var(--ink);font:600 14px var(--sans);padding:0 16px;cursor:pointer}
-.pips{display:flex;gap:6px}
-.pips i{width:22px;height:4px;border-radius:2px;background:var(--s2);overflow:hidden;position:relative}
-.pips i.on::after{content:"";position:absolute;inset:0;background:var(--accent);animation:fill var(--dur,4s) linear forwards}
-.pips i.done{background:var(--strong)}
-.paused .pips i.on::after{animation-play-state:paused}
-@keyframes fill{from{transform:translateX(-100%)}to{transform:none}}
-.honest{text-align:center;color:var(--muted);font-size:14px;padding-bottom:8px}
 
 /* Proof strip */
 .strip{border-block:1px solid var(--line);padding-block:28px}
@@ -432,24 +421,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       </form>
       <ul class="facts"><li class="play">Coming soon to Google Play</li><li>Free forever, Apache-2.0</li><li>Works with any Android widget</li><li>No root needed</li></ul>
     </div>
-    <figure class="herophoto"><video id="promo" src="media/promo.mp4" poster="media/promo-poster.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Short film: an old phone becomes a bedside clock with Claude, Codex and Gemini usage widgets, then turns red at night"></video><figcaption><span class="dot"></span>A day with Nightstand</figcaption><button class="sound" id="soundBtn" type="button" aria-pressed="false">Sound on</button></figure>
-  </div>
-  <p class="wrap scenelabel">Live demo. Ten layouts, eight looks and a red night mode, running in your browser.</p>
-  <div class="scene" aria-hidden="true">
-    <div class="wall"></div>
-    <div class="lamp"><div class="shade"></div><div class="stem"></div><div class="base"></div></div>
-    <div class="table"></div>
-    <div class="glowpool"></div>
-    <div class="cable"></div>
-    <div class="stand"><div class="phone"><div class="screen" id="heroScreen"></div></div></div>
-  </div>
-  <div class="wrap">
-    <div class="demo" id="demo">
-      <span class="now" id="demoNow" aria-live="polite">Monolith</span>
-      <div class="pips" id="pips"></div>
-      <button id="demoBtn" aria-label="Pause the demo">Pause</button>
-    </div>
-    <p class="honest">Live demo running in your browser, at your local time. Widgets shown with sample data.</p>
+    <figure class="herophoto"><video id="promo" poster="media/promo-poster.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Short film: Anandh explains Nightstand, then an old phone becomes a bedside clock with Claude, Codex and Gemini usage widgets and turns red at night"><source src="media/promo-640.mp4" type="video/mp4" media="(max-width: 700px)"><source src="media/promo.mp4" type="video/mp4"></video><figcaption><span class="dot"></span>A day with Nightstand</figcaption><button class="sound" id="soundBtn" type="button" aria-pressed="false">Sound on</button></figure>
   </div>
 </header>
 
@@ -469,7 +441,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <p class="lede" style="margin-top:20px">Put all your LLM usage widgets in one stack beside the clock: Claude, ChatGPT and Codex, Gemini or any quota meter you have installed. Need something no app offers? Describe it to Claude, which builds custom Android home screen widgets, and drop the result into Nightstand. It hosts real Android widgets, so anything you build or install shows up here, live, while the phone charges.</p>
       <ul class="aifacts"><li>Any Android widget, from any app</li><li>Custom widgets you build with Claude, made for your needs</li><li>Two stacks, swipe through each</li><li>Glance at limits and reset times without unlocking</li></ul>
     </div>
-    <figure class="rv aiphoto"><img src="media/ai-usage-2.webp" alt="A phone on a wooden stand beside a laptop showing a clock with Claude API token spend and Codex request widgets" loading="lazy" width="1344" height="756"></figure>
+    <figure class="rv aiphoto"><img src="media/ai-usage-2.webp" alt="A phone on a wooden stand beside a laptop showing a clock with Claude API token spend and Codex request widgets" loading="lazy" decoding="async" width="1200" height="675"></figure>
 </div>
   </div>
 </section>
@@ -741,27 +713,7 @@ function face(o){
 }
 
 // Hero demo, the "recording"
-const SEQ=[
-  {face:'trio',look:'brass',ws:['claude','tasks'],label:'Trio: Claude usage and agent tasks'},
-  {face:'quad',look:'brass',ws:['claude','chatgpt','gemini','maps'],label:'Quad: Claude, ChatGPT, Gemini and Maps'},
-  {face:'focus',look:'brass',ws:['chatgpt'],label:'Focus: the clock beside one big widget'},
-  {face:'wide',look:'editorial',ws:['calendar','claude'],label:'Wide, Editorial look'},
-  {face:'banner',look:'brass',ws:['calendar','chatgpt','weather'],lo:{corners:'soft'},label:'Banner: a clock strip over three stacks'},
-  {face:'mirror',look:'arctic',ws:['gemini','maps'],lo:{tile:'outline'},label:'Mirror, outline tiles, Arctic look'},
-  {face:'monolith',look:'neon',label:'Monolith, Neon look'},
-  {face:'trio',look:'brass',ws:['chatgpt','gemini'],lo:{tile:'clear',spacing:'roomy'},label:'Trio, clear tiles, roomy spacing'},
-  {face:'quad',look:'brass',ws:['claude','chatgpt','maps','weather'],night:true,label:'Night mode, 2 a.m.'}
-];
-const DUR=4200, reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let step=0,paused=reduce.matches,timer=null;
-const pips=$('#pips');pips.innerHTML=SEQ.map(()=>'<i></i>').join('');pips.style.setProperty('--dur',DUR+'ms');
-function drawHero(){const s=SEQ[step];$('#heroScreen').innerHTML=face(s);$('#demoNow').textContent=s.label;
-  [...pips.children].forEach((p,i)=>{p.className=i<step?'done':i===step?'on':'';if(i===step){p.style.animation='none';p.offsetHeight;p.style.animation=''}});}
-function tick(){if(paused)return;step=(step+1)%SEQ.length;drawHero()}
-function play(){clearInterval(timer);if(!paused)timer=setInterval(tick,DUR);$('#demo').classList.toggle('paused',paused);$('#demoBtn').textContent=paused?'Play':'Pause';$('#demoBtn').setAttribute('aria-label',paused?'Play the demo':'Pause the demo')}
-$('#demoBtn').addEventListener('click',()=>{paused=!paused;play()});
-reduce.addEventListener('change',e=>{paused=e.matches;play()});
-drawHero();play();
+
 
 // Faces rail
 $('#rail').innerHTML=FACES.map(f=>`<figure><div class="phone"><div class="screen" data-face="${f.id}"></div></div><figcaption><b>${f.name}</b><span>${f.note}</span></figcaption></figure>`).join('');
@@ -812,7 +764,7 @@ const USES=[
   ['use-desk','Desk','A glanceable dashboard while you work: the next meeting, the weather, your AI usage.','A phone on a stand beside a laptop showing a clock with weather and alarm tiles'],
   ['drawer','That old phone','The one in the drawer. Give it a charger and a stand and it becomes a clock worth keeping.','An old phone lying in a drawer with cables']
 ];
-$('#uses').innerHTML=USES.map(u=>`<figure class="use rv"><img src="media/${u[0]}.webp" alt="${u[3]}" loading="lazy" width="1248" height="832"><figcaption><h3>${u[1]}</h3><p>${u[2]}</p></figcaption></figure>`).join('');
+$('#uses').innerHTML=USES.map(u=>`<figure class="use rv"><img src="media/${u[0]}.webp" alt="${u[3]}" loading="lazy" decoding="async" width="800" height="533"><figcaption><h3>${u[1]}</h3><p>${u[2]}</p></figcaption></figure>`).join('');
 
 
 // FAQ
@@ -828,7 +780,7 @@ const FAQ=[
 $('#faq').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 // Keep clocks live
-setInterval(()=>{drawHero();drawRail();drawLooks();drawNight()},15000);
+setInterval(()=>{drawRail();drawLooks();drawNight()},15000);
 
 // Stars (works on the public site; silently skipped where blocked)
 fetch('https://api.github.com/repos/'+REPO).then(r=>r.ok?r.json():null).then(j=>{
