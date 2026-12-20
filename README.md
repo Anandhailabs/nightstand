@@ -65,4 +65,4 @@ The landing page lives in `docs/` (one HTML file, no build step) and is served a
 2. Production branch `main`, framework preset **None**, build command empty, build output directory `docs`.
 3. After the first deploy, **Custom domains → Set up a custom domain → `nightstand.ibuildandship.com`**. Cloudflare adds the DNS record itself because the zone is on Cloudflare.
 
-Release sign-ups go to Supabase: set `SUPABASE_URL` and `SUPABASE_KEY` (the publishable key) near the top of the script in `docs/index.html`.
+Release sign-ups post to `/api/signup`, a Pages Function in `functions/api/signup.js` that writes to a Cloudflare D1 database. Create the database, run `functions/schema.sql` on it, then add a D1 binding named `DB` under Pages > Settings > Bindings and redeploy.
