@@ -6,6 +6,9 @@
 <title>Nightstand, a free StandBy clock for Android</title>
 <meta name="claude:search" content="Product landing page for Nightstand, a free and open source StandBy style bedside clock for Android phones. It shows a live animated phone mockup on a nightstand, the ten layouts, eight style looks, a red night mode toggle, the design system behind it, a GitHub star call to action and an email sign-up for launch news, and a coming soon to Google Play note. Dark, warm brass and ember red, condensed clock numerals.">
 <link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="icon/icon-180.png">
 <meta property="og:title" content="Nightstand, a free StandBy clock for Android">
 <meta property="og:description" content="Turn any charging Android phone into a calm bedside clock. Free and open source.">
 <meta property="og:image" content="https://nightstand.ibuildandship.com/thumb.png">
@@ -66,7 +69,7 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 88%
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .mark{font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
 .mark i{width:22px;height:14px;border-radius:4px;border:2px solid var(--accent);position:relative}
-.mark i::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:2px;background:var(--accent);transform:translate(-50%,-50%)}
+.mark i::before,.mark i::after{content:"";position:absolute;left:50%;width:3px;height:3px;border-radius:50%;background:oklch(93% .045 80);transform:translateX(-50%)}.mark i::before{top:1px}.mark i::after{bottom:1px}
 .links{display:flex;gap:22px}
 .links a{text-decoration:none;color:var(--muted);font-size:15px}
 .links a:hover{color:var(--ink)}
