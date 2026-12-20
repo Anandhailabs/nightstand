@@ -33,9 +33,10 @@
 <meta name="twitter:image" content="https://nightstand.ibuildandship.com/og.jpg">
 <meta name="description" content="Nightstand turns any charging Android phone into a calm bedside clock with widgets, photos and a red night mode. Free and open source.">
 <link rel="preload" as="image" href="media/promo-poster.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Big+Shoulders+Display:wght@300;400;800&family=DM+Serif+Display&family=Orbitron:wght@500&family=Quicksand:wght@300&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="ds/fonts/BigShouldersDisplay-Variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="ds/fonts/AtkinsonHyperlegibleNext-Variable.woff2" crossorigin>
+<style>@font-face{font-family:"Big Shoulders Display";src:url(ds/fonts/BigShouldersDisplay-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(ds/fonts/AtkinsonHyperlegibleNext-Variable.woff2) format('woff2');font-weight:200 800;font-display:swap}</style>
 <style>
 /* Tokens: Nightstand design system (brass, graphite, ember) */
 :root{
@@ -503,7 +504,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       </form>
       <ul class="facts"><li class="play">Coming soon to Google Play</li><li>Free forever, <a href="#support">pay what you like</a></li><li>Works with any Android widget</li><li>No root needed</li></ul>
     </div>
-    <figure class="herophoto"><video id="promo" poster="media/promo-poster.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Short film: Anandh explains Nightstand, then an old phone becomes a bedside clock with Claude, Codex and Gemini usage widgets and turns red at night"><source src="media/promo-640.mp4" type="video/mp4" media="(max-width: 700px)"><source src="media/promo.mp4" type="video/mp4"></video><button class="sound" id="soundBtn" type="button" aria-pressed="false">Sound on</button></figure>
+    <figure class="herophoto"><video id="promo" poster="media/promo-poster.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="Short film: Anandh explains Nightstand, then an old phone becomes a bedside clock with Claude, Codex and Gemini usage widgets and turns red at night"><source data-src="media/promo-640.mp4" type="video/mp4" media="(max-width: 700px)"><source data-src="media/promo.mp4" type="video/mp4"></video><button class="sound" id="soundBtn" type="button" aria-pressed="false">Sound on</button></figure>
   </div>
 </header>
 
@@ -511,7 +512,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="rv"><b>10</b><span>layouts, six with widgets</span></div>
     <div class="rv"><b>8</b><span>looks, each tunable</span></div>
-    <div class="rv"><b>0</b><span>ads, trackers or accounts</span></div>
+    <div class="rv"><b>0</b><span>ads, trackers or accounts in the app</span></div>
     <div class="rv"><b>&#36;0</b><span>now and later</span></div>
   </div>
 </div>
@@ -773,7 +774,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <span>Nightstand. Open source StandBy for Android. Apache-2.0. Made by <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener" style="text-decoration:underline">Anandh</a>.</span>
+    <span>Nightstand. Open source StandBy for Android. Apache-2.0. Made by <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener" style="text-decoration:underline">Anandh</a>. This page counts visits without cookies; the app tracks nothing.</span>
     <span><a href="https://github.com/Anandhailabs/nightstand" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="design-system.html">Design system</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="#support">Support</a> &nbsp;·&nbsp; <a href="#signup">Updates</a></span>
   </div>
 </footer>
@@ -790,11 +791,37 @@ const CONFIG={
   playLive:false,          // true once the Play listing is public
   playUrl:'',              // Play listing URL
 };
-// Hero film: sound toggle, and no autoplay for reduced motion.
+// Hero film: load after the page so it never delays first paint; skip autoplay on data saver or reduced motion.
 {const v=document.getElementById('promo'),sb=document.getElementById('soundBtn');
+ const lite=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')));
+ const start=()=>{v.querySelectorAll('source[data-src]').forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')});v.preload=lite?'metadata':'auto';v.load();if(!lite){v.muted=true;v.play().catch(()=>{})}else v.controls=true};
+ if(document.readyState==='complete')setTimeout(start,50);else addEventListener('load',()=>setTimeout(start,50),{once:true});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;const sb=document.getElementById('soundBtn');if(sb)sb.hidden=true}
  sb.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play();sb.textContent=v.muted?'Sound on':'Sound off';sb.setAttribute('aria-pressed',String(!v.muted))});}
 const FN=n=>CONFIG.supabaseUrl+'/functions/v1/'+n;
+// Visit and click counts: first party, no cookies, no third-party scripts.
+const T=(()=>{let vid;try{vid=localStorage.getItem('ns-vid');if(!vid){vid=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2);localStorage.setItem('ns-vid',vid)}}catch(e){}
+ const q=new URLSearchParams(location.search),ref=document.referrer&&!document.referrer.includes(location.host)?document.referrer:'';
+ const dev=/ipad|tablet/i.test(navigator.userAgent)?'tablet':/mobi|android|iphone/i.test(navigator.userAgent)?'mobile':'desktop';
+ return (event,meta)=>{if(location.protocol==='file:'||window.claude)return;const b={event,path:location.pathname,ref,vid,us:q.get('utm_source'),um:q.get('utm_medium'),uc:q.get('utm_campaign'),meta:meta||null};
+  // Pages Function adds country; if it is missing, write straight to the table.
+  fetch('/api/t',{method:'POST',body:JSON.stringify(b),keepalive:true}).then(r=>{if(r.status!==204)throw 0}).catch(()=>fetch(CONFIG.supabaseUrl+'/rest/v1/visits',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey,Prefer:'return=minimal'},body:JSON.stringify({site:location.hostname.slice(0,40),event:String(event).slice(0,40),path:b.path.slice(0,300),ref:(ref||null)&&ref.slice(0,300),utm_source:b.us,utm_medium:b.um,utm_campaign:b.uc,device:dev,vid,meta:b.meta})}).catch(()=>{}))}})();
+T('view');
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;
+ const h=a.getAttribute('href')||'';let ev=null,m=null;
+ if(/github\.com\/Anandhailabs\/nightstand/.test(h)){ev='github_click';m={to:h.replace(/^.*nightstand/,'')||'/',at:a.closest('section,header,footer,nav')?.id||a.closest('header,footer,nav')?.tagName.toLowerCase()||''}}
+ else if(/linkedin\.com/.test(h))ev='linkedin_click';
+ else if(a.id==='copyBtn')ev='clone_copy';
+ else if(a.id==='soundBtn')ev='video_sound';
+ else if(a.closest('#payInline')&&a.type==='submit')ev='pay_tap';
+ if(ev)T(ev,m)},true);
+{const seen=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);T('section',{id:e.target.id})}}),{threshold:.4});
+ ['ai','app','looks','oss','support','signup'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+// Fonts for the alternate looks load only when those sections come near.
+{let done=false;const load=()=>{if(done)return;done=true;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Orbitron:wght@500&family=Quicksand:wght@300&family=Space+Mono&display=swap';document.head.appendChild(l)};
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'800px'});
+ ['faces','looks','oss'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});setTimeout(load,6000)}
+
 // Google Play switch
 if(CONFIG.playLive&&CONFIG.playUrl){const li=document.querySelector('.facts .play');li.innerHTML='<a href="'+CONFIG.playUrl+'" rel="noopener">Get it on Google Play</a>'}
 let rzpLoad=null;
@@ -814,6 +841,7 @@ async function pay(inr,m){
     m.textContent='';
     const res=await new Promise(done=>{const rz=new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Nightstand',description:'Pay what you like',theme:{color:'#cf9f46'},notes:{product:CONFIG.product},
       handler:()=>done('paid'),modal:{ondismiss:()=>done('dismissed'),confirm_close:false}});rz.on('payment.failed',()=>done('failed'));rz.open()});
+    T('pay_'+res,{inr});
     if(res==='paid'){const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'})}
     else m.textContent=res==='failed'?'That payment did not go through. No money was taken. Try again or pick another method.':'Checkout closed. Tap Pay whenever you are ready.';
     return res==='paid';
@@ -1000,7 +1028,7 @@ document.querySelectorAll('form[data-signup]').forEach(f=>f.addEventListener('su
       if(db){await db.doc('signups/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^a-z0-9]/gi,'')).set({email:em,at:new Date().toISOString()});ok=true}}
   }catch(err){ok=false}
   btn.disabled=false;
-  if(ok){msg.className='msg ok';msg.textContent='You are on the list. One email when it is on Google Play.';f.reset()}
+  if(ok){T('signup',{form:f.id||'hero'});msg.className='msg ok';msg.textContent='You are on the list. One email when it is on Google Play.';f.reset()}
   else msg.textContent='Sign-ups are not open on this preview yet. Watch releases on GitHub to hear first.';
 }));
 
@@ -1009,6 +1037,5 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
