@@ -3,6 +3,7 @@ package dev.nightstand.standby
 import android.app.Activity
 import android.app.AlarmManager
 import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -17,6 +18,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 
 private const val REQ_PICK = 0x4E01
 private const val REQ_CONFIGURE = 0x4E02
+private const val REQ_BIND = 0x4E03
 
 class NightstandNativeModule : Module() {
   private val context: Context
@@ -106,6 +108,52 @@ class NightstandNativeModule : Module() {
       activity.startActivityForResult(intent, REQ_PICK)
     }
 
+    // Every installed app widget, for Nightstand's own picker. Many phones no longer ship
+    // the system picker (ACTION_APPWIDGET_PICK), so we do not rely on it.
+    Function("getWidgetProviders") {
+      val am = AppWidgetManager.getInstance(context)
+      val pm = context.packageManager
+      am.installedProviders.map { info ->
+        val app = try {
+          pm.getApplicationLabel(pm.getApplicationInfo(info.provider.packageName, 0)).toString()
+        } catch (e: Exception) {
+          info.provider.packageName
+        }
+        mapOf(
+          "provider" to info.provider.flattenToString(),
+          "label" to info.loadLabel(pm).toString(),
+          "app" to app,
+          "minWidth" to info.minWidth / context.resources.displayMetrics.density,
+          "minHeight" to info.minHeight / context.resources.displayMetrics.density,
+        )
+      }.sortedWith(compareBy({ it["app"] as String }, { it["label"] as String }))
+    }
+
+    // Binds the chosen widget (asking the person once if Android needs it), then runs its setup.
+    // Resolves with the new widget id, or null if the person backed out.
+    AsyncFunction("addWidget") { provider: String, promise: Promise ->
+      val activity = appContext.currentActivity
+      val component = ComponentName.unflattenFromString(provider)
+      if (activity == null || component == null) {
+        promise.resolve(null)
+        return@AsyncFunction
+      }
+      pendingPick?.resolve(null)
+      pendingPick = promise
+      val host = WidgetHost.get(context)
+      host.startListening()
+      pendingId = host.allocateAppWidgetId()
+      val am = AppWidgetManager.getInstance(context)
+      if (am.bindAppWidgetIdIfAllowed(pendingId, component)) {
+        configureOrFinish(activity)
+      } else {
+        val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_BIND)
+          .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, pendingId)
+          .putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, component)
+        activity.startActivityForResult(intent, REQ_BIND)
+      }
+    }
+
     Function("removeWidget") { id: Int ->
       WidgetHost.get(context).deleteAppWidgetId(id)
     }
@@ -116,13 +164,15 @@ class NightstandNativeModule : Module() {
         ?.toString()
     }
 
-    OnActivityEntersForeground { WidgetHost.get(context).startListening() }
-    OnActivityEntersBackground { WidgetHost.get(context).stopListening() }
+    OnCreate { safeListen(true) }
+    OnActivityEntersForeground { safeListen(true) }
+    OnActivityEntersBackground { safeListen(false) }
 
     OnActivityResult { activity, payload ->
       when (payload.requestCode) {
         REQ_PICK -> onPicked(activity, payload.resultCode, payload.data)
         REQ_CONFIGURE -> finishPick(payload.resultCode == Activity.RESULT_OK)
+        REQ_BIND -> if (payload.resultCode == Activity.RESULT_OK) configureOrFinish(activity) else finishPick(false)
       }
     }
 
@@ -143,6 +193,25 @@ class NightstandNativeModule : Module() {
     } catch (e: Exception) {
       // Some widgets refuse to be configured by a third-party host; add them unconfigured.
       finishPick(true)
+    }
+  }
+
+  private fun configureOrFinish(activity: Activity) {
+    val info = AppWidgetManager.getInstance(context).getAppWidgetInfo(pendingId) ?: return finishPick(false)
+    if (info.configure == null) return finishPick(true)
+    try {
+      WidgetHost.get(context).startAppWidgetConfigureActivityForResult(activity, pendingId, 0, REQ_CONFIGURE, null)
+    } catch (e: Exception) {
+      finishPick(true)
+    }
+  }
+
+  private fun safeListen(on: Boolean) {
+    try {
+      val host = WidgetHost.get(appContext.reactContext ?: return)
+      if (on) host.startListening() else host.stopListening()
+    } catch (e: Exception) {
+      // The host can refuse while the app is starting; the next foreground retries.
     }
   }
 

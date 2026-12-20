@@ -12,7 +12,7 @@ const H = 360;
 const sample = new Date(2026, 11, 19, 10, 42, 18);
 
 /** A small, true-to-life render of the ambient display. Always uses the Day theme. */
-export function LookPreview({ look, face, width }: { look: Look; face: FaceKind; width: number }) {
+export function LookPreview({ look, face, width, now = sample }: { look: Look; face: FaceKind; width: number; now?: Date }) {
   const { settings } = useSettings();
   const scale = width / W;
   return (
@@ -25,12 +25,12 @@ export function LookPreview({ look, face, width }: { look: Look; face: FaceKind;
               <View style={{ flex: 1, flexDirection: 'row', gap: space[6] }}>
                 <View style={{ flex: 1, borderRadius: radius.xl, backgroundColor: '#161310' }} />
                 <View style={{ flex: 0.9 }}>
-                  <ClockFace face={face} now={sample} use24h={settings.use24h} height={H - 80} />
+                  <ClockFace face={face} now={now} use24h={settings.use24h} height={H - 80} />
                 </View>
                 <View style={{ flex: 1, borderRadius: radius.xl, backgroundColor: '#161310' }} />
               </View>
             ) : (
-              <ClockFace face={face} now={sample} use24h={settings.use24h} height={H - 80} secondZone={settings.secondZone} caption="Saturday 19 December" />
+              <ClockFace face={face} now={now} use24h={settings.use24h} height={H - 80} secondZone={settings.secondZone} caption="Saturday 19 December" />
             )}
           </View>
         </View>

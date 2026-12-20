@@ -5,6 +5,7 @@ import { clockParts } from '../../lib/time';
 import { FaceKind } from '../../lib/settings';
 import { useColors } from '../../theme/theme';
 import { space, type } from '../../theme/tokens';
+import { AnimatedDigits } from './AnimatedDigits';
 import { useDigitStyle } from './LookProvider';
 
 interface Props {
@@ -21,7 +22,6 @@ interface Props {
   height: number;
 }
 
-const tabular = { fontVariant: ['tabular-nums' as const] };
 
 export function ClockFace(p: Props) {
   switch (p.face) {
@@ -42,13 +42,7 @@ function Digits({ now, use24h, size }: { now: Date; use24h: boolean; size: numbe
   const c = useColors();
   const t = clockParts(now, use24h);
   const digit = useDigitStyle(size, c.clock);
-  return (
-    <Text style={[digit, tabular]} allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit>
-      {t.hours}
-      <Text style={{ color: c.accent, textShadowColor: 'transparent' }}>:</Text>
-      {t.minutes}
-    </Text>
-  );
+  return <AnimatedDigits text={`${t.hours}:${t.minutes}`} style={digit} accentIndex={t.hours.length} accentColor={c.accent} />;
 }
 
 function Monolith({ now, use24h, caption, height }: Props) {
@@ -66,11 +60,11 @@ function Stacked({ now, use24h, height }: Props) {
   const c = useColors();
   const t = clockParts(now, use24h);
   const size = Math.min(160, height * 0.46);
-  const style = [useDigitStyle(size, c.clock), tabular];
+  const style = useDigitStyle(size, c.clock);
   return (
     <View style={{ justifyContent: 'center' }}>
-      <Text style={style} allowFontScaling={false} numberOfLines={1}>{t.hours.padStart(2, '0')}</Text>
-      <Text style={style} allowFontScaling={false} numberOfLines={1}>{t.minutes}</Text>
+      <AnimatedDigits text={t.hours.padStart(2, '0')} style={style} />
+      <AnimatedDigits text={t.minutes} style={style} />
     </View>
   );
 }
@@ -80,11 +74,11 @@ function Trio({ now, use24h, height }: Props) {
   const c = useColors();
   const t = clockParts(now, use24h);
   const size = Math.min(150, height * 0.4);
-  const style = [useDigitStyle(size, c.clock), tabular, { textAlign: 'center' as const }];
+  const style = useDigitStyle(size, c.clock);
   return (
     <View style={styles.center}>
-      <Text style={style} allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit>{t.hours.padStart(2, '0')}</Text>
-      <Text style={style} allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit>{t.minutes}</Text>
+      <AnimatedDigits text={t.hours.padStart(2, '0')} style={style} />
+      <AnimatedDigits text={t.minutes} style={style} />
       <Text style={[type.bodyLg, { color: c.inkMuted, marginTop: space[3] }]} numberOfLines={1}>
         {now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}
       </Text>

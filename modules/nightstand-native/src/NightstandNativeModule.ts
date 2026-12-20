@@ -1,5 +1,13 @@
 import { NativeModule, requireOptionalNativeModule } from 'expo';
 
+export interface WidgetProvider {
+  provider: string;
+  label: string;
+  app: string;
+  minWidth: number;
+  minHeight: number;
+}
+
 declare class NightstandNativeModule extends NativeModule {
   getNextAlarm(): number | null;
   setShowOverLockscreen(on: boolean): void;
@@ -14,6 +22,10 @@ declare class NightstandNativeModule extends NativeModule {
   requestOpenOverOtherApps(): void;
   isScreenSaverSelected(): boolean | null;
   pickWidget(): Promise<number | null>;
+  /** Every installed app widget, for Nightstand's own picker. */
+  getWidgetProviders(): WidgetProvider[];
+  /** Binds a provider (asking once if needed) and runs its setup. Null if cancelled. */
+  addWidget(provider: string): Promise<number | null>;
   removeWidget(id: number): void;
   getWidgetLabel(id: number): string | null;
 }

@@ -42,7 +42,13 @@ class HostedWidgetView(context: Context, appContext: AppContext) : ExpoView(cont
     hostView = null
     if (id < 0) return
     val info = AppWidgetManager.getInstance(context).getAppWidgetInfo(id) ?: return
-    val view = WidgetHost.get(context).createView(context, id, info)
+    val host = WidgetHost.get(context)
+    try {
+      host.startListening()
+    } catch (e: Exception) {
+      // Already listening, or not allowed yet.
+    }
+    val view = host.createView(context.applicationContext, id, info)
     view.setPadding(0, 0, 0, 0)
     addView(view, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     hostView = view

@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icon } from '../components/Icon';
 import { LookPreview } from '../components/standby/LookPreview';
 import { Button, SectionTitle, SegmentedControl } from '../components/ui';
-import { Backdrop, ClockFont, ClockSize, clockFonts, Glow, isCustomized, Look, lookOf, presetById, presets, swatches } from '../lib/looks';
+import { Backdrop, ClockFont, ClockSize, clockFonts, DigitMotion, Glow, isCustomized, Look, lookOf, presetById, presets, swatches } from '../lib/looks';
 import { useSettings } from '../lib/settings';
 import { useColors } from '../theme/theme';
 import { radius, space, type } from '../theme/tokens';
@@ -22,6 +23,14 @@ export default function Style() {
 
   const tweak = (patch: Partial<Look>) => update({ look: { ...look, ...patch } });
 
+  // The big preview ticks a minute every 2.5 seconds so the digit motion can be seen.
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setTick((n) => n + 1), 2500);
+    return () => clearInterval(t);
+  }, []);
+  const previewNow = new Date(2026, 11, 19, 10, 42 + (tick % 18), 0);
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.canvas }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[4], padding: space[3] }}>
@@ -33,7 +42,7 @@ export default function Style() {
 
       {/* Live preview stays on top while the options scroll. */}
       <View style={{ paddingHorizontal: space[6], paddingBottom: space[4] }}>
-        <LookPreview look={look} face={settings.face} width={width - space[6] * 2} />
+        <LookPreview look={look} face={settings.face} width={width - space[6] * 2} now={previewNow} />
         <Text style={[type.labelMd, { color: c.inkMuted, marginTop: space[2] }]}>
           {base?.name ?? 'Custom'}
           {edited ? ' (edited)' : ''}
@@ -53,11 +62,11 @@ export default function Style() {
                 accessibilityRole="radio"
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={`${p.name}. ${p.about}`}
-                onPress={() => update({ look: lookOf(p), face: p.face })}
+                onPress={() => update({ look: lookOf(p) })}
                 style={({ pressed }) => ({ width: CARD + 12, gap: space[1], transform: [{ scale: pressed ? 0.97 : 1 }] })}
               >
                 <View style={{ borderWidth: on ? 3 : 1, borderColor: on ? c.accent : c.hairline, borderRadius: radius.lg, padding: on ? 4 : 6 }}>
-                  <LookPreview look={lookOf(p)} face={p.face} width={CARD - 4} />
+                  <LookPreview look={lookOf(p)} face={settings.face} width={CARD - 4} />
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: space[1] }}>
                   {on && <Icon name="check" size={16} color={c.ink} />}
@@ -96,6 +105,13 @@ export default function Style() {
             })}
           </View>
 
+          <SectionTitle>Digit animation</SectionTitle>
+          <SegmentedControl<DigitMotion>
+            options={[{ value: 'fade', label: 'Fade' }, { value: 'slide', label: 'Slide' }, { value: 'flip', label: 'Flip' }, { value: 'pop', label: 'Pop' }, { value: 'none', label: 'Off' }]}
+            value={look.motion}
+            onChange={(motion) => tweak({ motion })}
+          />
+
           <SectionTitle>Glow</SectionTitle>
           <SegmentedControl
             options={[{ value: '0', label: 'Off' }, { value: '1', label: 'Soft' }, { value: '2', label: 'Neon' }]}
@@ -118,7 +134,7 @@ export default function Style() {
           />
 
           <Text style={[type.labelMd, { fontFamily: type.bodyMd.fontFamily, color: c.inkMuted, marginTop: space[4], lineHeight: 20 }]}>
-            Night mode still turns everything red and dim, so the display never keeps you awake.
+            Night mode still turns everything red and dim, and digits only fade at night, so the display never keeps you awake.
           </Text>
 
           {edited && base && (

@@ -36,14 +36,6 @@ export default function Widgets() {
     setStack(i, [...settings.stacks[i], ref].slice(0, 8));
   };
 
-  const addHosted = async (i: 0 | 1) => {
-    const id = await Nightstand?.pickWidget();
-    if (id == null) return;
-    const label = Nightstand?.getWidgetLabel(id) ?? undefined;
-    const ref: WidgetRef = { kind: 'hosted', widgetId: id, label };
-    setStack(i, [...settings.stacks[i], ref].slice(0, 8));
-  };
-
   const remove = (i: 0 | 1, idx: number) => {
     const w = settings.stacks[i][idx];
     if (w.kind === 'hosted') Nightstand?.removeWidget(w.widgetId);
@@ -60,7 +52,7 @@ export default function Widgets() {
       </View>
       <ScrollView contentContainerStyle={{ padding: space[6], paddingTop: 0 }}>
         <Text style={[type.bodyMd, { color: c.inkMuted }]}>
-          The display shows two stacks side by side. Swipe up and down on a stack to move between its widgets.
+          The Trio layout shows both stacks beside the clock; other layouts show them on the second page (swipe left). Swipe up and down on a stack to move between its widgets.
         </Text>
         {([0, 1] as const).map((i) => (
           <View key={i}>
@@ -91,7 +83,7 @@ export default function Widgets() {
                 .map((b) => (
                   <Button key={b.name} label={b.name} icon="plus" variant="secondary" size="sm" onPress={() => add(i, b.ref)} />
                 ))}
-              <Button label="Any app widget" icon="widget" variant="secondary" size="sm" disabled={!Nightstand} onPress={() => addHosted(i)} />
+              <Button label="Any app widget" icon="widget" variant="secondary" size="sm" disabled={!Nightstand} onPress={() => router.push({ pathname: '/widget-picker', params: { stack: String(i) } })} />
             </View>
           </View>
         ))}
