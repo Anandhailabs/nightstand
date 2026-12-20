@@ -797,7 +797,10 @@ const CONFIG={
 const FN=n=>CONFIG.supabaseUrl+'/functions/v1/'+n;
 // Google Play switch
 if(CONFIG.playLive&&CONFIG.playUrl){const li=document.querySelector('.facts .play');li.innerHTML='<a href="'+CONFIG.playUrl+'" rel="noopener">Get it on Google Play</a>'}
-function loadRzp(){return window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+let rzpLoad=null;
+function loadRzp(){return window.Razorpay?Promise.resolve():rzpLoad||(rzpLoad=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=()=>{rzpLoad=null;no()};document.head.appendChild(sc)}))}
+// Load checkout before the tap so it opens instantly over the page
+{const card=document.getElementById('support');if(card&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadRzp().catch(()=>{})}},{rootMargin:'600px'});io.observe(card)}}
 const payDlg=document.getElementById('payDlg');
 document.querySelectorAll('[data-pay]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();payDlg.showModal()}));
 payDlg.querySelectorAll('.amt button').forEach(b=>b.addEventListener('click',()=>{payDlg.querySelector('#payAmt').value=b.dataset.v;payDlg.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
@@ -806,15 +809,17 @@ async function pay(inr,m){
   if(!(inr>=10&&inr<=50000)){m.textContent='Pick an amount from ₹10 to ₹50,000.';return false}
   m.textContent='Opening checkout...';
   try{
-    const r=await fetch(FN('create-order'),{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey},body:JSON.stringify({kind:'support',product:CONFIG.product,amount_inr:inr})});
-    const o=await r.json();if(!r.ok)throw new Error(o.error||'order');
-    await loadRzp();m.textContent='';
-    new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Nightstand',description:'Pay what you like',theme:{color:'#cf9f46'},notes:{product:CONFIG.product},
-      handler:()=>{const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'})}}).open();
-    return true;
+    const [r]=await Promise.all([fetch(FN('create-order'),{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey},body:JSON.stringify({kind:'support',product:CONFIG.product,amount_inr:inr})}),loadRzp()]);
+    const o=await r.json();if(!r.ok||!o.order_id)throw new Error(o.error||'order');
+    m.textContent='';
+    const res=await new Promise(done=>{const rz=new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Nightstand',description:'Pay what you like',theme:{color:'#cf9f46'},notes:{product:CONFIG.product},
+      handler:()=>done('paid'),modal:{ondismiss:()=>done('dismissed'),confirm_close:false}});rz.on('payment.failed',()=>done('failed'));rz.open()});
+    if(res==='paid'){const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'})}
+    else m.textContent=res==='failed'?'That payment did not go through. No money was taken. Try again or pick another method.':'Checkout closed. Tap Pay whenever you are ready.';
+    return res==='paid';
   }catch(err){m.textContent='Checkout did not open. Please try again in a minute.';return false}
 }
-payDlg.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const m=payDlg.querySelector('.msg');if(await pay(Math.round(Number(payDlg.querySelector('#payAmt').value)),m))payDlg.close()});
+payDlg.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=Math.round(Number(payDlg.querySelector('#payAmt').value));payDlg.close();pay(v,document.querySelector('#payInline .msg'))});
 {const f=document.getElementById('payInline'),amt=f.querySelector('#payInlineAmt'),go=f.querySelector('#payGo');
  const sync=()=>{const v=Math.round(Number(amt.value));go.textContent=v>=10?'Pay ₹'+v:'Pay what you like';f.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v==String(v))))};
  f.querySelectorAll('.amt button').forEach(b=>b.addEventListener('click',()=>{amt.value=b.dataset.v;sync()}));
