@@ -19,14 +19,18 @@ import {
 import { Nightstand } from "../../modules/nightstand-native";
 import { ChargingBadge } from "../components/standby/ChargingBadge";
 import { ClockFace } from "../components/standby/ClockFace";
+import { LayoutView } from "../components/standby/LayoutView";
 import { Backdrop, LookProvider } from "../components/standby/LookProvider";
+import { TileStyleProvider } from "../components/standby/TileStyle";
 import { WidgetStack } from "../components/standby/WidgetStack";
 import { useAmbientLight } from "../hooks/useAmbientLight";
 import { useNextAlarm } from "../hooks/useNextAlarm";
 import { useNow } from "../hooks/useNow";
 import { driftOffset } from "../lib/drift";
 import { isNight } from "../lib/night";
-import { FaceKind, useSettings } from "../lib/settings";
+import { faceName, nextFace } from "../lib/faces";
+import { widgetLayouts } from "../lib/layouts";
+import { useSettings } from "../lib/settings";
 import { formatTime } from "../lib/time";
 import { Theme, useColors } from "../theme/theme";
 import { motion, space, type } from "../theme/tokens";
@@ -75,21 +79,6 @@ export default function Standby() {
     </Theme>
   );
 }
-
-const nextFace: Record<FaceKind, FaceKind> = {
-  monolith: "stack",
-  stack: "dial",
-  dial: "dual",
-  dual: "trio",
-  trio: "monolith",
-};
-const faceLabel: Record<FaceKind, string> = {
-  monolith: "Monolith",
-  stack: "Stack",
-  dial: "Dial",
-  dual: "Dual",
-  trio: "Trio",
-};
 
 function Display({ now, night }: { now: Date; night: boolean }) {
   const c = useColors();
@@ -165,42 +154,52 @@ function Display({ now, night }: { now: Date; night: boolean }) {
       height={contentH}
     />
   );
-  const clockPage =
-    face === "trio" ? (
-      // Three columns: a widget stack on each side of the clock.
-      <View style={[styles.page, { width, gap: space[6] }]}>
+  const spec = widgetLayouts[face];
+  const stackOf = (i: number, dotsSide: "left" | "right") => (
+    <WidgetStack
+      items={settings.stacks[i] ?? []}
+      now={now}
+      use24h={settings.use24h}
+      night={night}
+      dotsSide={dotsSide}
+    />
+  );
+  const clockPage = spec ? (
+    // Widget layouts: the clock and its stacks on one screen.
+    <View style={[styles.page, { width }]}>
+      <LayoutView
+        spec={spec}
+        prefs={settings.layout}
+        height={contentH}
+        renderClock={(h) => (
+          <ClockFace
+            face={face}
+            now={now}
+            use24h={settings.use24h}
+            night={night}
+            height={h}
+            showDate={settings.layout.showDate}
+          />
+        )}
+        renderStack={stackOf}
+      />
+    </View>
+  ) : (
+    <View style={[styles.page, { width, gap: space[8] }]}>
+      <View style={withStack ? { justifyContent: "center" } : { flex: 1 }}>
+        {clock}
+      </View>
+      {withStack && (
         <WidgetStack
           items={settings.stacks[0]}
           now={now}
           use24h={settings.use24h}
           night={night}
-          dotsSide="left"
-        />
-        <View style={{ flex: 0.9 }}>{clock}</View>
-        <WidgetStack
-          items={settings.stacks[1]}
-          now={now}
-          use24h={settings.use24h}
-          night={night}
           dotsSide="right"
         />
-      </View>
-    ) : (
-      <View style={[styles.page, { width, gap: space[8] }]}>
-        <View style={withStack ? { justifyContent: "center" } : { flex: 1 }}>
-          {clock}
-        </View>
-        {withStack && (
-          <WidgetStack
-            items={settings.stacks[0]}
-            now={now}
-            use24h={settings.use24h}
-            night={night}
-            dotsSide="right"
-          />
-        )}
-      </View>
-    );
+      )}
+    </View>
+  );
 
   const widgetsPage = (
     <View style={[styles.page, { width, gap: space[6] }]}>
@@ -239,16 +238,21 @@ function Display({ now, night }: { now: Date; night: boolean }) {
         }}
       >
         {height > 0 && (
-          // Swipe sideways between the clock and the two widget stacks.
-          <ScrollView
-            horizontal
-            pagingEnabled
-            showsHorizontalScrollIndicator={false}
-            contentOffset={{ x: 0, y: 0 }}
+          <TileStyleProvider
+            fill={settings.layout.tile}
+            corners={settings.layout.corners}
           >
-            {clockPage}
-            {face !== "trio" && widgetsPage}
-          </ScrollView>
+            {/* Swipe sideways between the clock and the widget stacks. */}
+            <ScrollView
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              contentOffset={{ x: 0, y: 0 }}
+            >
+              {clockPage}
+              {!spec && widgetsPage}
+            </ScrollView>
+          </TileStyleProvider>
         )}
       </Animated.View>
       {chromeOn && (
@@ -262,13 +266,13 @@ function Display({ now, night }: { now: Date; night: boolean }) {
               accessibilityRole="button"
               accessibilityLabel="Switch layout"
               onPress={() => {
-                update({ face: nextFace[face] });
+                update({ face: nextFace(face) });
                 showChrome();
               }}
               style={[styles.close, { borderColor: c.borderStrong }]}
             >
               <Text style={[type.labelMd, { color: c.ink }]}>
-                Layout: {faceLabel[face]}
+                Layout: {faceName(face)}
               </Text>
             </Pressable>
             <Pressable

@@ -13,7 +13,7 @@ import { radius, space, type } from '../theme/tokens';
 export default function WidgetPicker() {
   const c = useColors();
   const { stack } = useLocalSearchParams<{ stack?: string }>();
-  const i: 0 | 1 = stack === '1' ? 1 : 0;
+  const i = Math.min(3, Math.max(0, Number(stack) || 0));
   const { settings, update } = useSettings();
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
@@ -42,8 +42,8 @@ export default function WidgetPicker() {
       const id = await Nightstand.addWidget(p.provider);
       if (id != null) {
         const ref: WidgetRef = { kind: 'hosted', widgetId: id, label: p.label === p.app ? p.app : `${p.app}: ${p.label}` };
-        const stacks: [WidgetRef[], WidgetRef[]] = [...settings.stacks];
-        stacks[i] = [...stacks[i], ref].slice(0, 8);
+        const stacks: WidgetRef[][] = settings.stacks.map((x) => [...x]);
+        stacks[i] = [...(stacks[i] ?? []), ref].slice(0, 8);
         update({ stacks });
         router.back();
       }
@@ -58,7 +58,7 @@ export default function WidgetPicker() {
         <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="back" color={c.ink} />
         </Pressable>
-        <Text style={[type.titleMd, { color: c.ink }]} accessibilityRole="header">Add to {i === 0 ? 'left' : 'right'} stack</Text>
+        <Text style={[type.titleMd, { color: c.ink }]} accessibilityRole="header">Add to stack {i + 1}</Text>
       </View>
       <View style={{ paddingHorizontal: space[6], paddingBottom: space[3] }}>
         <TextInput

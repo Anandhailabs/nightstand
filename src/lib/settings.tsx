@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
+import { defaultLayoutPrefs, LayoutPrefs } from './layouts';
 import { defaultLook, Look } from './looks';
 import { defaultNight, NightSettings } from './night';
 
-export type FaceKind = 'monolith' | 'stack' | 'dial' | 'dual' | 'trio';
+export type FaceKind = 'monolith' | 'stack' | 'dial' | 'dual' | 'trio' | 'wide' | 'mirror' | 'focus' | 'quad' | 'banner';
 
 export type WidgetRef =
   | { kind: 'alarm' }
@@ -23,7 +24,9 @@ export interface Settings {
   nightBrightness: number;
   /** Close the display when the phone is unplugged. */
   closeOnUnplug: boolean;
-  stacks: [WidgetRef[], WidgetRef[]];
+  /** Up to four widget stacks. Layouts pick which ones they show. */
+  stacks: WidgetRef[][];
+  layout: LayoutPrefs;
 }
 
 function systemUses24h(): boolean {
@@ -43,7 +46,8 @@ export const defaultSettings: Settings = {
   night: defaultNight,
   nightBrightness: 0.45,
   closeOnUnplug: true,
-  stacks: [[{ kind: 'alarm' }, { kind: 'agenda' }], [{ kind: 'battery' }]],
+  stacks: [[{ kind: 'alarm' }, { kind: 'agenda' }], [{ kind: 'battery' }], [], []],
+  layout: defaultLayoutPrefs,
 };
 
 const KEY = 'nightstand.settings.v1';
@@ -65,7 +69,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       .then((raw) => {
         if (raw) {
           const saved = JSON.parse(raw);
-          setSettings({ ...defaultSettings, ...saved, look: { ...defaultLook, ...saved.look } });
+          const stacks: WidgetRef[][] = [...(saved.stacks ?? defaultSettings.stacks)];
+          while (stacks.length < 4) stacks.push([]);
+          setSettings({ ...defaultSettings, ...saved, stacks, look: { ...defaultLook, ...saved.look }, layout: { ...defaultLayoutPrefs, ...saved.layout } });
         }
       })
       .catch(() => {})

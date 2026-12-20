@@ -2,7 +2,8 @@ import { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useColors } from '../../theme/theme';
-import { radius, space, type } from '../../theme/tokens';
+import { space, type } from '../../theme/tokens';
+import { useTileBox } from './TileStyle';
 
 interface Props {
   label: string;
@@ -20,7 +21,7 @@ interface Props {
 export function GlanceTile({ label, icon, value, title, support, tone = 'default', children, big = true }: Props) {
   const c = useColors();
   return (
-    <View style={[styles.tile, { backgroundColor: c.surface1 }]}>
+    <View style={[styles.tile, useTileBox()]}>
       <View style={styles.label}>
         {icon}
         <Text style={[type.bodyLg, { fontFamily: type.titleMd.fontFamily, color: tone === 'danger' ? c.danger : c.inkMuted }]}>
@@ -45,6 +46,6 @@ export function GlanceTile({ label, icon, value, title, support, tone = 'default
 }
 
 const styles = StyleSheet.create({
-  tile: { flex: 1, borderRadius: radius.xl, padding: space[6], gap: space[2], overflow: 'hidden' },
+  tile: { flex: 1, padding: space[6], gap: space[2], overflow: 'hidden' },
   label: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
 });

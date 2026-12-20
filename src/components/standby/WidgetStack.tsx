@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Animated, FlatList, LayoutChangeEvent, StyleSheet, View } from 'react-native';
+import { Animated, FlatList, LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 
 import { WidgetRef } from '../../lib/settings';
 import { useColors } from '../../theme/theme';
-import { motion, radius, space } from '../../theme/tokens';
+import { motion, radius, space, type } from '../../theme/tokens';
 import { Tile } from './tiles';
+import { useTileStyle } from './TileStyle';
 
 interface Props {
   items: WidgetRef[];
@@ -38,10 +39,20 @@ export function WidgetStack({ items, now, use24h, night, dotsSide }: Props) {
     </Animated.View>
   );
 
+  const { radius: r } = useTileStyle();
+  if (items.length === 0) {
+    // An empty stack keeps its place, so the layout does not jump.
+    return (
+      <View style={[styles.empty, { borderRadius: r, borderColor: c.hairline }]}>
+        <Text style={[type.bodyMd, { color: c.inkMuted, textAlign: 'center' }]}>Add widgets in Nightstand settings</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.row}>
       {dotsSide === 'left' && dotsView}
-      <View style={styles.stack} onLayout={onLayout}>
+      <View style={[styles.stack, { borderRadius: r }]} onLayout={onLayout}>
         {h > 0 && (
           <FlatList
             data={items}
@@ -66,7 +77,8 @@ export function WidgetStack({ items, now, use24h, night, dotsSide }: Props) {
 
 const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', gap: space[3] },
-  stack: { flex: 1, borderRadius: radius.xl, overflow: 'hidden' },
+  stack: { flex: 1, overflow: 'hidden' },
+  empty: { flex: 1, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', padding: space[4] },
   dots: { justifyContent: 'center', gap: space[2] },
   dot: { width: 8, borderRadius: radius.full },
 });

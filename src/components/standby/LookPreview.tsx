@@ -1,10 +1,13 @@
 import { View } from 'react-native';
 
+import { widgetLayouts } from '../../lib/layouts';
 import { Look } from '../../lib/looks';
 import { FaceKind, useSettings } from '../../lib/settings';
-import { Theme } from '../../theme/theme';
+import { Theme, useColors } from '../../theme/theme';
 import { radius, space } from '../../theme/tokens';
 import { ClockFace } from './ClockFace';
+import { LayoutView } from './LayoutView';
+import { useTileBox } from './TileStyle';
 import { Backdrop, LookProvider } from './LookProvider';
 
 const W = 800;
@@ -15,20 +18,21 @@ const sample = new Date(2026, 11, 19, 10, 42, 18);
 export function LookPreview({ look, face, width, now = sample }: { look: Look; face: FaceKind; width: number; now?: Date }) {
   const { settings } = useSettings();
   const scale = width / W;
+  const spec = widgetLayouts[face];
   return (
     <Theme name="dark">
       <LookProvider look={look} night={false}>
         <View style={{ width, height: H * scale, borderRadius: radius.lg - 4, overflow: 'hidden', backgroundColor: '#000000' }}>
           <Backdrop />
           <View style={{ width: W, height: H, padding: space[10], transform: [{ scale }], transformOrigin: 'top left' }}>
-            {face === 'trio' ? (
-              <View style={{ flex: 1, flexDirection: 'row', gap: space[6] }}>
-                <View style={{ flex: 1, borderRadius: radius.xl, backgroundColor: '#161310' }} />
-                <View style={{ flex: 0.9 }}>
-                  <ClockFace face={face} now={now} use24h={settings.use24h} height={H - 80} />
-                </View>
-                <View style={{ flex: 1, borderRadius: radius.xl, backgroundColor: '#161310' }} />
-              </View>
+            {spec ? (
+              <LayoutView
+                spec={spec}
+                prefs={settings.layout}
+                height={H - 80}
+                renderClock={(h) => <ClockFace face={face} now={now} use24h={settings.use24h} height={h} showDate={settings.layout.showDate} />}
+                renderStack={(i) => <FakeTile i={i} />}
+              />
             ) : (
               <ClockFace face={face} now={now} use24h={settings.use24h} height={H - 80} secondZone={settings.secondZone} caption="Saturday 19 December" />
             )}
@@ -36,5 +40,17 @@ export function LookPreview({ look, face, width, now = sample }: { look: Look; f
         </View>
       </LookProvider>
     </Theme>
+  );
+}
+
+/** A stand-in widget for previews: a tile with a label line and one big bar. */
+function FakeTile({ i }: { i: number }) {
+  const c = useColors();
+  const box = useTileBox();
+  return (
+    <View style={[{ flex: 1, padding: 20, gap: 12, justifyContent: 'center' }, box]}>
+      <View style={{ width: '45%', height: 12, borderRadius: 6, backgroundColor: c.surface2 }} />
+      <View style={{ width: i % 2 ? '60%' : '75%', height: 32, borderRadius: 8, backgroundColor: c.surface2 }} />
+    </View>
   );
 }

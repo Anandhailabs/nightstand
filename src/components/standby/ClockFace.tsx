@@ -20,6 +20,8 @@ interface Props {
   night?: boolean;
   /** Available height, used to scale the digits. */
   height: number;
+  /** Date under the column clock and beside the banner clock. */
+  showDate?: boolean;
 }
 
 
@@ -34,7 +36,13 @@ export function ClockFace(p: Props) {
     case 'dual':
       return <Dual {...p} />;
     case 'trio':
+    case 'wide':
+    case 'mirror':
+    case 'focus':
+    case 'quad':
       return <Trio {...p} />;
+    case 'banner':
+      return <BannerClock {...p} />;
   }
 }
 
@@ -70,18 +78,37 @@ function Stacked({ now, use24h, height }: Props) {
 }
 
 /** Narrow, centered clock for the middle of three columns. */
-function Trio({ now, use24h, height }: Props) {
+function Trio({ now, use24h, height, showDate = true }: Props) {
   const c = useColors();
   const t = clockParts(now, use24h);
-  const size = Math.min(150, height * 0.4);
+  const size = Math.min(170, height * 0.46);
   const style = useDigitStyle(size, c.clock);
   return (
     <View style={styles.center}>
       <AnimatedDigits text={t.hours.padStart(2, '0')} style={style} />
       <AnimatedDigits text={t.minutes} style={style} />
-      <Text style={[type.bodyLg, { color: c.inkMuted, marginTop: space[3] }]} numberOfLines={1}>
-        {now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}
-      </Text>
+      {showDate && (
+        <Text style={[type.bodyLg, { color: c.inkMuted, marginTop: space[3] }]} numberOfLines={1}>
+          {now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}
+        </Text>
+      )}
+    </View>
+  );
+}
+
+/** One line across the top: the time, then the date. Height is the strip's height. */
+function BannerClock({ now, use24h, height, showDate = true }: Props) {
+  const c = useColors();
+  const t = clockParts(now, use24h);
+  const digit = useDigitStyle(Math.min(120, height * 0.9), c.clock);
+  return (
+    <View style={[styles.row, { flex: 1, gap: space[6] }]}>
+      <AnimatedDigits text={`${t.hours}:${t.minutes}`} style={digit} accentIndex={t.hours.length} accentColor={c.accent} />
+      {showDate && (
+        <Text style={[type.titleLg, { color: c.inkMuted }]} numberOfLines={1}>
+          {now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
+        </Text>
+      )}
     </View>
   );
 }

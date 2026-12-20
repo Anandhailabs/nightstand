@@ -7,12 +7,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Nightstand } from '../../modules/nightstand-native';
 import { Banner, Button, ListGroup, ListItem, SectionTitle, SegmentedControl, Switch } from '../components/ui';
 import { NightMode } from '../lib/night';
+import { faceName } from '../lib/faces';
 import { isCustomized, presetById } from '../lib/looks';
 import { useSettings } from '../lib/settings';
 import { useColors, useSettingsThemeName } from '../theme/theme';
 import { space, type } from '../theme/tokens';
 
-const faceNames = { monolith: 'Monolith', stack: 'Stack', dial: 'Dial', dual: 'Dual', trio: 'Trio' } as const;
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 export default function SettingsHome() {
@@ -99,8 +99,8 @@ export default function SettingsHome() {
         <SectionTitle>Display</SectionTitle>
         <ListGroup>
           <ListItem icon="sparkle" title="Style" support="Presets, colors, fonts and glow" trailing={<Text style={[type.labelMd, { color: c.inkMuted }]}>{lookName}</Text>} onPress={() => router.push('/style')} />
-          <ListItem icon="clock" title="Clock face" trailing={<Text style={[type.labelMd, { color: c.inkMuted }]}>{faceNames[settings.face]}</Text>} onPress={() => router.push('/faces')} />
-          <ListItem icon="widget" title="Widgets" support={`${settings.stacks[0].length + settings.stacks[1].length} in two stacks`} trailing="chevron" onPress={() => router.push('/widgets')} />
+          <ListItem icon="clock" title="Layout" trailing={<Text style={[type.labelMd, { color: c.inkMuted }]}>{faceName(settings.face)}</Text>} onPress={() => router.push('/faces')} />
+          <ListItem icon="widget" title="Widgets" support={`${settings.stacks.reduce((n, st) => n + st.length, 0)} in ${settings.stacks.filter((st) => st.length).length} stacks`} trailing="chevron" onPress={() => router.push('/widgets')} />
           <ListItem icon="bolt" title="Close when unplugged" trailing={<Switch value={settings.closeOnUnplug} onValueChange={(v) => update({ closeOnUnplug: v })} />} onPress={() => update({ closeOnUnplug: !settings.closeOnUnplug })} last />
         </ListGroup>
 

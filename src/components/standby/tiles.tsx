@@ -10,6 +10,7 @@ import { useColors } from '../../theme/theme';
 import { radius, type } from '../../theme/tokens';
 import { Icon } from '../Icon';
 import { GlanceTile } from './GlanceTile';
+import { useTileBox } from './TileStyle';
 
 interface TileProps {
   now: Date;
@@ -80,9 +81,9 @@ export function BatteryTile(_: TileProps) {
 }
 
 export function HostedTile({ widgetId, night }: { widgetId: number; night: boolean }) {
-  const c = useColors();
+  const box = useTileBox();
   return (
-    <View style={{ flex: 1, borderRadius: radius.xl, backgroundColor: c.surface1, overflow: 'hidden' }}>
+    <View style={[{ flex: 1, overflow: 'hidden' }, box]}>
       <HostedWidgetView widgetId={widgetId} nightTint={night} style={{ flex: 1 }} />
     </View>
   );
