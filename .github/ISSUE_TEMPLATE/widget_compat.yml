@@ -1,0 +1,22 @@
+name: Widget or phone compatibility
+description: A widget will not add or show, or Nightstand behaves differently on your phone
+labels: [compatibility]
+body:
+  - type: input
+    id: widget
+    attributes:
+      label: Widget (app and widget name)
+      placeholder: Google Calendar, Month view
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model, Android version and launcher
+      placeholder: Samsung S24, Android 15, One UI Home
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+    validations:
+      required: true

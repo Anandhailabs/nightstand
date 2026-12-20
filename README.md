@@ -1,38 +1,56 @@
-# Nightstand
+<p align="center"><img src=".github/readme/icon.png" width="96" alt="Nightstand icon"></p>
 
-An open source StandBy mode for Android. Put your phone on its side while it charges and it becomes a bedside clock and widget display. At night everything turns red and dims, so it never lights up the room.
+<h1 align="center">Nightstand</h1>
 
-Google dropped its own version ("Hub Mode") from Android 17, and Pixel's charging hub shows a single column of widgets on Pixel phones only. Nightstand works on any phone running Android 8 or later, Samsung included, and needs no root.
+<p align="center"><b>Open source StandBy mode for Android.</b><br>Turn your charging phone into a bedside clock and widget display. Your AI limits, always in sight.</p>
+
+<p align="center">
+  <a href="https://github.com/Anandhailabs/nightstand/releases/latest"><b>Download the APK</b></a> ·
+  <a href="https://nightstand.ibuildandship.com">Website</a> ·
+  <a href="https://nightstand.ibuildandship.com/design-system.html">Design system</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+<p align="center"><img src=".github/readme/hero.webp" width="820" alt="Nightstand on a desk showing the time next to Claude and Codex usage widgets"></p>
+
+Put your phone on its side while it charges and it becomes a clock with your widgets beside it. At night everything turns red and dims, so it never lights up the room. Works on any phone running Android 8 or later, Samsung included, no root.
+
+<p align="center"><img src=".github/readme/demo.gif" width="420" alt="Short clip: phone docked on a desk, then showing AI usage widgets"><br><sub><a href="https://nightstand.ibuildandship.com/media/promo.mp4">Watch the full 38 second video</a></sub></p>
 
 ## What it does
 
-- **Four clock faces:** Monolith (the time, as large as it gets), Stack (hours over minutes, with widgets), Dial (analog), Dual (two time zones).
-- **Two widget stacks:** swipe up and down through Next alarm, Calendar, Battery, or **any app's home screen widget**.
-- **Night mode:** on a schedule or when the room goes dark (light sensor). Every pixel turns red and the display dims. Photos and seconds hands are hidden at night.
-- **Starts by itself** when the phone charges, through Android's screen saver setting.
-- **Burn-in protection:** the display drifts a few pixels every minute and the charging badge hides after 5 seconds.
-- No ads, no accounts, no network access. Your calendar never leaves the phone.
+- **10 layouts.** Trio, Wide, Mirror, Focus, Quad (2x2), Banner, plus clock-only faces: Monolith, Stack, Dial (analog) and Dual (two time zones).
+- **4 widget stacks.** Swipe through Next alarm, Calendar, Battery, AI usage or **any app's home screen widget**, picked from Nightstand's own widget picker.
+- **8 looks.** One-tap presets with their own font, color, glow and background, or tune each one yourself. Digits can fade, slide, flip or pop when they change.
+- **Layout options.** Clock width, spacing, filled, outline or clear tiles, corner style, date on or off.
+- **Opens when charging.** Plug in and Nightstand opens by itself, or start it from Android's screen saver setting.
+- **Night mode.** On a schedule or when the room goes dark. Every pixel turns ember red and the display dims.
+- **Burn-in care.** The display drifts a few pixels every minute.
+- No ads, no accounts, no tracking. Your data never leaves the phone.
+
+<p align="center"><img src=".github/readme/looks.webp" width="49%" alt="Eight clock looks"> <img src=".github/readme/app-screens.webp" width="49%" alt="App screens: home, widgets and layout"></p>
+
+<p align="center"><img src="docs/media/use-bedside.webp" width="49%" alt="Nightstand in red night mode on a bedside table"> <img src="docs/media/use-desk.webp" width="49%" alt="Nightstand on a desk next to a laptop"></p>
 
 ## Install
 
-Until there is a store release, every build on `main` produces an APK:
+1. Download `nightstand-vX.Y.Z.apk` from the [latest release](https://github.com/Anandhailabs/nightstand/releases/latest) on your phone.
+2. Open it and allow installs from your browser or files app.
+3. Open Nightstand, pick a layout and a look, and turn on **Open when charging**.
 
-1. Open the latest successful run under **Actions → CI**.
-2. Download the `nightstand-apk` artifact and install it (allow installs from your browser or file manager).
-3. Open Nightstand, tap **Open settings** on the screen saver card, choose Nightstand, and set it to start **While charging**.
-
-The CI build is signed with a debug key. It is for testing, not for distribution.
+Releases are signed with a debug key, for testing. A Google Play listing is coming soon. Every push to `main` also builds an APK under **Actions → CI**.
 
 ## How it works
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| React Native app (Expo, TypeScript) | `src/` | The display, the settings screens, night mode, tiles |
-| `NightstandDreamService` (Kotlin) | `modules/nightstand-native` | Android's screen saver. When charging starts it opens `nightstand://standby` and steps aside |
-| `NightstandNative` module (Kotlin) | same | Next alarm from any clock app, showing over the lock screen, battery exemption, screen saver settings |
-| `HostedWidgetView` (Kotlin) | same | Hosts other apps' widgets with `AppWidgetHost`, clipped to the tile and tinted red at night |
+| React Native app (Expo, TypeScript) | `src/` | The display, layouts, looks, settings screens, night mode, tiles |
+| `ChargeWatcherService` (Kotlin) | `modules/nightstand-native` | Foreground service that opens Nightstand when charging starts |
+| `NightstandDreamService` (Kotlin) | same | Android's screen saver entry point |
+| `NightstandNative` module (Kotlin) | same | Next alarm, widget picker and binding, lock screen, battery exemption |
+| `HostedWidgetView` (Kotlin) | same | Hosts other apps' widgets with `AppWidgetHost`, tinted red at night |
 
-The design system (tokens, fonts, every component and its states) is in `src/theme/tokens.ts`, generated from the Nightstand design system. Fonts are Big Shoulders Display and Atkinson Hyperlegible Next, both under the SIL Open Font License.
+Design tokens live in `src/theme/tokens.ts`, from the [Nightstand design system](https://nightstand.ibuildandship.com/design-system.html). Fonts are under the SIL Open Font License.
 
 ## Develop
 
@@ -44,18 +62,15 @@ npx expo run:android   # builds the native app and starts Metro
 npm run typecheck && npm run lint && npm test
 ```
 
-Native code changes in `modules/nightstand-native` need a rebuild (`npx expo run:android`). The `android/` folder is generated by `expo prebuild`; do not edit it by hand.
+Native code changes in `modules/nightstand-native` need a rebuild. The `android/` folder is generated by `expo prebuild`; do not edit it by hand. To cut a release, push a tag like `v0.2.0`: CI builds the APK and attaches it to a GitHub Release.
 
-## Known limits (v0.1)
+## Known limits
 
-- Tested only through CI so far. The screen saver hand-off and widget hosting need checking on real Samsung, Pixel and Xiaomi phones.
-- Android only reads the "selected screen saver" setting on some phones; where it can't, the settings screen keeps showing the setup card.
 - Some widgets refuse to run in a third-party host. Those show an empty tile.
+- Phone makers handle background services differently. If Nightstand does not open on charge, allow it to run in the background and to show over other apps.
 - No weather or now playing tile yet.
 
-## License
-
-Apache 2.0 for the code (see `LICENSE`). Fonts are under the SIL Open Font License 1.1 (see `assets/fonts/`).
+Found one? [Open an issue](https://github.com/Anandhailabs/nightstand/issues/new/choose).
 
 ## Website
 
@@ -66,3 +81,7 @@ The landing page lives in `docs/` (one HTML file, no build step) and is served a
 3. After the first deploy, **Custom domains → Set up a custom domain → `nightstand.ibuildandship.com`**. Cloudflare adds the DNS record itself because the zone is on Cloudflare.
 
 Sign-ups and pay what you like use the shared ibuildandship Supabase project (`signups` and `payments` tagged `product = nightstand`, orders via the `create-order` Edge Function and Razorpay). Settings live in the `CONFIG` object at the top of the page script. Set `playLive: true` and `playUrl` once the Play listing is public.
+
+## License
+
+Apache 2.0 for the code (see `LICENSE`). Fonts are under the SIL Open Font License 1.1 (see `assets/fonts/`).
