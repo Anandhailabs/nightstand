@@ -234,8 +234,10 @@ figcaption span{color:var(--muted);font-size:15px}
 
 /* Benefits */
 .uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:900px){.uses{grid-template-columns:minmax(0,1fr)}}
-.use{background:var(--s1);border-radius:var(--r-xl);padding:32px;display:grid;gap:14px;align-content:start}
+@media(max-width:900px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}}
+.use{background:var(--s1);border-radius:var(--r-xl);margin:0;overflow:hidden;display:grid;align-content:start}
+.use img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.use figcaption{padding:24px 28px 28px;display:grid;gap:10px}
 .use .big{font:300 clamp(56px,6vw,76px)/.9 var(--num);color:var(--clock)}
 .use p{color:var(--muted)}
 
@@ -283,6 +285,8 @@ input[type=email]::placeholder{color:var(--g500)}
 .aigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:860px){.aigrid{grid-template-columns:minmax(0,1fr)}}
 .aifacts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;color:var(--ink)}.aifacts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:12px;vertical-align:middle}
+.maker{display:flex;gap:18px;align-items:center;margin-top:32px}.maker img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:55% 25%;flex:none}.maker p{margin:0;color:var(--muted)}.maker a{color:var(--accent)}
+.aiphoto{margin:0;border-radius:var(--r-xl);overflow:hidden}.aiphoto img{width:100%;height:auto;display:block}
 .aimock{background:var(--canvas);border:10px solid var(--g800);border-radius:36px;aspect-ratio:2.17/1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4%;padding:5%;container-type:size}
 .aiclock{font:300 34cqh/.9 var(--num);color:var(--clock);font-variant-numeric:tabular-nums}.aiclock small{display:block;font:400 6cqh var(--sans);color:var(--muted);margin-top:4cqh}
 .aistack{display:grid;gap:4cqh}.aiw{background:var(--s1);border-radius:5cqh;padding:4cqh 5cqh;display:grid;grid-template-columns:1fr auto;gap:2cqh 8px;font:600 5.5cqh var(--sans);color:var(--ink)}
@@ -453,14 +457,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <p class="lede" style="margin-top:20px">Put all your LLM usage widgets in one stack beside the clock. Claude, ChatGPT and Codex, Gemini or any quota meter you have installed. Nightstand hosts real Android widgets, so whatever widget you already use shows up here, live, while the phone charges on your desk.</p>
       <ul class="aifacts"><li>Any Android widget, from any app</li><li>Two stacks, swipe through each</li><li>Glance at limits and reset times without unlocking</li></ul>
     </div>
-    <div class="rv aimock" aria-label="Example: a clock with a stack of AI usage widgets">
-      <div class="aiclock">12:35<small>Sunday 20 December</small></div>
-      <div class="aistack">
-        <div class="aiw"><span class="n">Claude</span><span class="v">62%</span><i style="--p:62%"></i><span class="r">resets in 2h 10m</span></div>
-        <div class="aiw"><span class="n">Codex</span><span class="v">38%</span><i style="--p:38%"></i><span class="r">resets in 4h 45m</span></div>
-        <div class="aiw"><span class="n">Gemini</span><span class="v">81%</span><i style="--p:81%"></i><span class="r">resets tomorrow</span></div>
-      </div>
-    </div>
+    <figure class="rv aiphoto"><img src="media/ai-usage.webp" alt="A phone on a wooden stand beside a laptop showing a clock and Claude, Codex and Gemini usage widgets" loading="lazy" width="1344" height="756"></figure>
+</div>
   </div>
 </section>
 
@@ -514,6 +512,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <li id="payStep" hidden>Like it? <a id="payLink" href="#pay" data-pay>Pay what you like</a>. Any amount keeps it free and ad free.</li>
         <li>Say hi or share feedback with the maker on <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">LinkedIn</a>.</li>
       </ol>
+      <div class="maker"><img src="media/founder.webp" alt="Anandh, the maker of Nightstand" loading="lazy" width="96" height="96"><p>Hi, I'm Anandh. I build Nightstand in the open and read every issue. <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">Say hi on LinkedIn</a>.</p></div>
     </div>
     <div class="rv">
       <a class="bigstar" href="https://github.com/Anandhailabs/nightstand" rel="noopener" style="text-decoration:none" aria-label="Star Nightstand on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><span id="bigStars">Star</span></a>
@@ -714,11 +713,14 @@ const FEAT=[
 ];
 $('#panel').innerHTML=FEAT.map((f,i)=>`<div class="rv"><span class="n">${pad(i+1)}</span><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 const USES=[
-  ['2:14','Bedside','Check the time without picking up the phone or getting hit by a white screen. Red light only.'],
-  ['9:30','Desk','A glanceable dashboard while you work: the next meeting, the weather, the song that is playing.'],
-  ['6:45','That old phone','The one in the drawer. Give it a charger and a stand and it becomes a clock worth keeping.']
+  ['use-bedside','Bedside','Check the time without picking up the phone or getting hit by a white screen. Red light only.','A phone on a wooden nightstand showing a red clock at night'],
+  ['use-desk','Desk','A glanceable dashboard while you work: the next meeting, the weather, your AI usage.','A phone on a stand beside a laptop showing a clock with weather and alarm tiles'],
+  ['use-kitchen','Kitchen','Morning coffee with the time in big brass numbers across the counter.','A phone leaning on a kitchen counter showing a brass clock while coffee brews'],
+  ['use-reading','Reading nook','A soft clock beside the book, so one more chapter does not become five.','A phone on a side table next to an armchair and an open book'],
+  ['use-oldphone','Record shelf','Neon on the shelf next to the speakers. Pick any of eight looks to match the room.','A phone on a record shelf showing a neon clock'],
+  ['drawer','That old phone','The one in the drawer. Give it a charger and a stand and it becomes a clock worth keeping.','An old phone lying in a drawer with cables']
 ];
-$('#uses').innerHTML=USES.map(u=>`<div class="use rv"><span class="big">${u[0]}</span><h3>${u[1]}</h3><p>${u[2]}</p></div>`).join('');
+$('#uses').innerHTML=USES.map(u=>`<figure class="use rv"><img src="media/${u[0]}.webp" alt="${u[3]}" loading="lazy" width="1248" height="832"><figcaption><h3>${u[1]}</h3><p>${u[2]}</p></figcaption></figure>`).join('');
 
 // Design system swatches from tokens
 const ramp=(h,c,arr)=>arr.map(([l,k])=>`<i style="background:oklch(${l}% ${k} ${h})"></i>`).join('');
