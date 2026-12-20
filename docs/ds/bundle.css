@@ -1,0 +1,61 @@
+/* Nightstand shared preview styles. Every value is a token. */
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
+.ns-page { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+.ns-row { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+.ns-axis { font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 var(--space-2); }
+.ns-cell { display: flex; flex-direction: column; gap: var(--space-2); }
+.ns-cap { font-size: 12px; line-height: 1.35; color: var(--ink-muted); }
+
+/* A landscape phone drawn at real dp (800 x 360), scaled for the card. */
+.ns-phone { width: 800px; height: 360px; zoom: var(--z, 0.5); box-sizing: border-box; position: relative; overflow: hidden;
+  background: var(--canvas); color: var(--ink); border-radius: 36px; outline: 2px solid var(--hairline); outline-offset: 0; }
+.ns-display { position: absolute; inset: var(--space-10); display: flex; gap: var(--space-8); align-items: stretch; }
+
+/* Clock */
+.ns-clock { font-family: var(--font-display); color: var(--clock); font-variant-numeric: tabular-nums; font-weight: 300; line-height: 0.82; letter-spacing: -0.01em; }
+.ns-clock .sep { color: var(--accent); }
+.ns-date { font-family: var(--font-text); font-size: 18px; line-height: 1.45; color: var(--ink-muted); }
+
+/* Widget tiles */
+.ns-tile { background: var(--surface-1); border-radius: var(--radius-xl); padding: var(--space-6); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.ns-tile .k { font-size: 18px; line-height: 1.3; font-weight: 600; color: var(--ink-muted); display: flex; align-items: center; gap: var(--space-2); }
+.ns-tile .big { font-family: var(--font-display); font-size: 56px; line-height: 0.95; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ns-tile .t { font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--ink); }
+.ns-tile .s { font-size: 18px; line-height: 1.45; color: var(--ink-muted); }
+.ns-dots { display: flex; flex-direction: column; gap: var(--space-2); justify-content: center; }
+.ns-dots i { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--border-strong); display: block; }
+.ns-dots i.on { background: var(--ink); height: 20px; }
+
+/* Settings app */
+.ns-app { background: var(--canvas); color: var(--ink); padding: var(--space-6); border-radius: var(--radius-lg); }
+.ns-btn { font: 600 14px/1.3 var(--font-text); letter-spacing: 0.02em; border-radius: var(--radius-md); border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); cursor: pointer; box-sizing: border-box; }
+.ns-btn.sm { height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+.ns-btn.md { height: 40px; padding: 0 var(--space-5); }
+.ns-btn.lg { height: 52px; padding: 0 var(--space-6); font-size: 16px; }
+.ns-btn.primary { background: var(--accent); color: var(--on-accent); }
+.ns-btn.secondary { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+.ns-btn.ghost { background: transparent; color: var(--accent); }
+.ns-btn.destructive { background: transparent; color: var(--danger); border-color: var(--danger); }
+.ns-btn.is-hover.primary { background: var(--focus); }
+.ns-btn.is-hover.secondary, .ns-btn.is-hover.ghost, .ns-btn.is-hover.destructive { background: var(--surface-1); }
+.ns-btn.is-pressed.primary { background: var(--accent); box-shadow: inset 0 0 0 100px oklch(0% 0 0 / 0.18); }
+.ns-btn.is-pressed.secondary, .ns-btn.is-pressed.ghost, .ns-btn.is-pressed.destructive { background: var(--surface-2); }
+.ns-btn.is-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ns-btn.is-disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ns-spin { width: 14px; height: 14px; border-radius: var(--radius-full); border: 2px solid currentColor; border-right-color: transparent; display: inline-block; }
+.ns-ico { width: 1em; height: 1em; display: inline-block; flex: none; }
+
+/* Style presets (the app's Style screen). Colors here are the look's own: a preset may replace clock and accent by day only. */
+.ns-look { --look-clock: var(--clock); --look-accent: var(--accent); }
+.ns-look .ns-clock { color: var(--look-clock); }
+.ns-look .ns-clock .sep { color: var(--look-accent); text-shadow: none; }
+.ns-glow-1 .ns-clock { text-shadow: 0 0 14px color-mix(in oklab, var(--look-clock) 55%, transparent); }
+.ns-glow-2 .ns-clock { text-shadow: 0 0 28px color-mix(in oklab, var(--look-clock) 85%, transparent); }
+.ns-bg-halo { background: radial-gradient(55% 75% at 50% 50%, color-mix(in oklab, var(--look-accent) 22%, transparent), transparent) var(--canvas); }
+.ns-bg-horizon { background: linear-gradient(to bottom, transparent 35%, color-mix(in oklab, var(--look-accent) 30%, transparent)) var(--canvas); }
+.ns-f-editorial .ns-clock { font-family: var(--font-clock-editorial); font-weight: 400; line-height: 1.05; }
+.ns-f-terminal .ns-clock { font-family: var(--font-clock-terminal); font-weight: 400; line-height: 1.1; }
+.ns-f-soft .ns-clock { font-family: var(--font-clock-soft); font-weight: 300; line-height: 1.1; }
+.ns-f-future .ns-clock { font-family: var(--font-clock-future); font-weight: 500; line-height: 1.1; }
+.ns-swatch { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--hairline); box-sizing: border-box; }
+.ns-swatch[aria-checked="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }

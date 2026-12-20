@@ -56,3 +56,13 @@ Native code changes in `modules/nightstand-native` need a rebuild (`npx expo run
 ## License
 
 Apache 2.0 for the code (see `LICENSE`). Fonts are under the SIL Open Font License 1.1 (see `assets/fonts/`).
+
+## Website
+
+The landing page lives in `docs/` (one HTML file, no build step) and is served at https://nightstand.ibuildandship.com through Cloudflare Pages:
+
+1. Cloudflare dashboard, **Workers & Pages → Create → Pages → Connect to Git**, pick this repo.
+2. Production branch `main`, framework preset **None**, build command empty, build output directory `docs`.
+3. After the first deploy, **Custom domains → Set up a custom domain → `nightstand.ibuildandship.com`**. Cloudflare adds the DNS record itself because the zone is on Cloudflare.
+
+Sign-ups and pay what you like use the shared ibuildandship Supabase project (`signups` and `payments` tagged `product = nightstand`, orders via the `create-order` Edge Function and Razorpay). Settings live in the `CONFIG` object at the top of the page script. Set `playLive: true` and `playUrl` once the Play listing is public.

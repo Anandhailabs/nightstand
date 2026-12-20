@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightstand, a free StandBy clock for Android</title>
+<meta name="claude:search" content="Product landing page for Nightstand, a free and open source StandBy style bedside clock for Android phones. It shows a live animated phone mockup on a nightstand, the five clock faces, eight style looks, a red night mode toggle, the design system behind it, a GitHub star call to action and an email sign-up for launch news, and a coming soon to Google Play note. Dark, warm brass and ember red, condensed clock numerals.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:title" content="Nightstand, a free StandBy clock for Android">
+<meta property="og:description" content="Turn any charging Android phone into a calm bedside clock. Free and open source.">
+<meta property="og:image" content="https://nightstand.ibuildandship.com/thumb.png">
+<meta property="og:url" content="https://nightstand.ibuildandship.com/">
+<link rel="canonical" href="https://nightstand.ibuildandship.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Nightstand","url":"https://nightstand.ibuildandship.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Android 8.0 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/Anandhailabs/nightstand","description":"A free, open source StandBy style bedside clock for Android. Turns a charging phone into a clock with widgets, photos and a red night mode.","featureList":["5 clock faces","8 looks","Red night mode","Widgets","Photo frame","No ads, no tracking"],"author":{"@type":"Person","name":"Anandh","url":"https://www.linkedin.com/in/anandhrajan"}},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Nightstand free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is open source under Apache-2.0 with no ads and no paid tier."}},{"@type":"Question","name":"When is it on Google Play?","acceptedAnswer":{"@type":"Answer","text":"Soon. Sign up on the page or watch the GitHub repository to hear the day it is live."}}]}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Nightstand turns any charging Android phone into a calm bedside clock with widgets, photos and a red night mode. Free and open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Big+Shoulders+Display:wght@300;400;800&family=DM+Serif+Display&family=Orbitron:wght@500&family=Quicksand:wght@300&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* Tokens: Nightstand design system (brass, graphite, ember) */
+:root{
+  color-scheme:dark;
+  --g50:oklch(97% .005 80);--g100:oklch(94% .007 80);--g200:oklch(88% .009 80);--g300:oklch(80% .01 80);--g400:oklch(69% .011 80);--g500:oklch(58% .011 80);--g700:oklch(37% .01 80);--g800:oklch(27% .009 80);--g900:oklch(19% .008 80);--g950:oklch(13% .006 80);
+  --b100:oklch(93% .045 80);--b200:oklch(87% .075 80);--b300:oklch(80% .1 80);--b400:oklch(73% .12 80);--b500:oklch(65% .125 80);--b700:oklch(47% .095 80);--b900:oklch(29% .055 80);
+  --e300:oklch(72% .14 29);--e400:oklch(66% .17 29);--e500:oklch(60% .19 29);--e600:oklch(52% .19 29);--e800:oklch(34% .13 29);--e900:oklch(24% .09 29);--e950:oklch(15% .055 29);
+  --canvas:#000;--bg:oklch(11% .006 80);--s1:var(--g900);--s2:var(--g800);--line:var(--g800);--strong:var(--g500);
+  --ink:var(--g100);--muted:var(--g400);--clock:var(--b100);--accent:var(--b400);--on-accent:var(--g950);--focus:var(--b300);
+  --r-md:12px;--r-xl:28px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --num:"Big Shoulders Display","Arial Narrow",sans-serif;
+  transition:background-color 1.2s;
+}
+:root.night{
+  --bg:#000;--s1:var(--e950);--s2:var(--e900);--line:var(--e900);--strong:var(--e600);
+  --ink:var(--e400);--muted:var(--e500);--clock:var(--e600);--accent:var(--e400);--on-accent:#000;--focus:var(--e300);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;transition:background-color 1.2s,color 1.2s}
+a{color:inherit}
+h1,h2,h3{font-weight:700;margin:0;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,52px);max-width:16ch}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+.lede{color:var(--muted);font-size:19px;max-width:56ch}
+section{padding-block:clamp(72px,10vw,128px)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r-md);font:600 16px var(--sans);text-decoration:none;border:1px solid var(--strong);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--b300);border-color:var(--b300)}
+.night .btn.primary:hover{background:var(--e300);border-color:var(--e300)}
+.btn svg{width:18px;height:18px;flex:none}
+.count{font-family:var(--num);font-weight:800;font-size:19px;padding-left:10px;margin-left:2px;border-left:1px solid currentColor;opacity:.85}
+.count:empty{display:none}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.mark{font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.mark i{width:22px;height:14px;border-radius:4px;border:2px solid var(--accent);position:relative}
+.mark i::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:2px;background:var(--accent);transform:translate(-50%,-50%)}
+.links{display:flex;gap:22px}
+.links a{text-decoration:none;color:var(--muted);font-size:15px}
+.links a:hover{color:var(--ink)}
+.nt{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);cursor:pointer;background:none;border:0;font-family:var(--sans);min-height:44px;padding:0}
+.nt b{width:40px;height:24px;border-radius:99px;background:var(--s2);position:relative;transition:background .25s}
+.nt b::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--g300);transition:transform .25s var(--ease),background .25s}
+.night .nt b{background:var(--e800)}.night .nt b::after{transform:translateX(16px);background:var(--e400)}
+nav .btn{min-height:40px;padding:0 14px;font-size:15px}
+@media(max-width:860px){.links{display:none}}
+@media(max-width:480px){.nt span{display:none}}
+
+/* Hero */
+.hero{padding-block:clamp(40px,6vw,72px) 0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:40px}
+.hero h1{font-size:clamp(44px,7.4vw,96px);max-width:12ch;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin-top:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;color:var(--muted);font-size:15px;list-style:none;padding:0}
+.facts li.play{color:var(--ink);font-weight:600}
+.facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
+
+/* Scene: a phone on a nightstand */
+.scene{position:relative;height:clamp(340px,52vw,620px);margin-top:8px}
+.wall{position:absolute;inset:0;background:radial-gradient(60% 75% at 22% 30%,color-mix(in oklch,var(--b400) 26%,transparent),transparent 70%),radial-gradient(50% 60% at 70% 70%,color-mix(in oklch,var(--clock) 10%,transparent),transparent 70%);transition:opacity 1.2s}
+.night .wall{opacity:.25}
+.lamp{position:absolute;left:6%;bottom:22%;width:clamp(70px,11vw,150px);aspect-ratio:1/1.6}
+.lamp .shade{position:absolute;top:0;left:0;right:0;height:46%;background:linear-gradient(var(--b200),var(--b400));clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:4px;transition:filter 1.2s}
+.lamp .stem{position:absolute;left:47%;width:6%;top:46%;bottom:6%;background:var(--g700)}
+.lamp .base{position:absolute;left:22%;right:22%;bottom:0;height:7%;border-radius:50%;background:var(--g700)}
+.night .lamp .shade{filter:brightness(.18) saturate(.2)}
+.table{position:absolute;left:-4%;right:-4%;bottom:0;height:22%;background:linear-gradient(oklch(30% .04 60),oklch(20% .03 55) 18%,oklch(14% .02 55));border-top:1px solid oklch(42% .05 65)}
+.table::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 120px,oklch(100% 0 0/.02) 120px 122px);}
+.glowpool{position:absolute;left:50%;bottom:8%;width:60%;height:14%;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in oklch,var(--clock) 22%,transparent),transparent);filter:blur(6px);transition:background 1.2s}
+.cable{position:absolute;left:50%;bottom:0;width:30%;height:16%;border:3px solid oklch(16% .005 80);border-top:0;border-right:0;border-radius:0 0 0 60px;transform:translateX(-2%)}
+.stand{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:clamp(260px,56vw,720px)}
+.stand::after{content:"";position:absolute;left:30%;right:30%;bottom:-14px;height:16px;background:linear-gradient(oklch(26% .006 80),oklch(16% .006 80));border-radius:3px 3px 6px 6px}
+
+/* Phone */
+.phone{position:relative;aspect-ratio:2.1/1;border-radius:clamp(16px,3.2vw,44px);background:oklch(16% .004 80);padding:clamp(5px,.8vw,10px);box-shadow:inset 0 0 0 1px oklch(32% .006 80),0 30px 80px -30px #000}
+.phone::before{content:"";position:absolute;left:clamp(10px,1.7vw,22px);top:50%;width:clamp(5px,.8vw,10px);aspect-ratio:1;border-radius:50%;background:oklch(8% 0 0);transform:translateY(-50%);z-index:2}
+.screen{position:relative;height:100%;border-radius:calc(clamp(16px,3.2vw,44px) - 6px);background:#000;overflow:hidden;container-type:size}
+
+/* Display faces, sized in container units */
+.d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:7cqh 9cqw;--clk:var(--clock);--acc:var(--accent);color:var(--clk);transition:opacity .4s}
+.d .t{font:300 62cqh/.82 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;color:var(--clk)}
+.d .t .sep{color:var(--acc)}
+.d .date{font:400 max(9px,5.4cqh)/1.2 var(--sans);color:var(--g400);text-align:center;margin-top:3cqh}
+.d.col{flex-direction:column;gap:0}
+.f-editorial .t{font-family:"DM Serif Display",serif;font-weight:400;font-size:44cqh;letter-spacing:-.02em}
+.f-terminal .t{font-family:"Space Mono",monospace;font-weight:400;font-size:32cqh}
+.f-soft .t{font-family:Quicksand,sans-serif;font-weight:300;font-size:44cqh}
+.f-future .t{font-family:Orbitron,sans-serif;font-weight:500;font-size:33cqh}
+.glow1 .t{text-shadow:0 0 3cqh color-mix(in oklch,var(--clk) 55%,transparent)}
+.glow2 .t{text-shadow:0 0 2cqh var(--clk),0 0 7cqh color-mix(in oklch,var(--acc) 70%,transparent)}
+.bg-halo{background:radial-gradient(60% 70% at 50% 50%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 75%)}
+.bg-horizon{background:linear-gradient(transparent 35%,color-mix(in oklch,var(--acc) 30%,transparent))}
+.stk .t{display:flex;flex-direction:column;font-size:42cqh;line-height:.84}
+.stk.f-terminal .t{font-size:30cqh}
+/* Dial */
+.dial svg{height:84cqh;width:auto;flex:none}
+.dial .big{font:300 30cqh/.9 var(--num);color:var(--clk)}
+/* Dual */
+.dual{gap:8cqw}
+.dual .c{display:flex;flex-direction:column;align-items:center}
+.dual .t{font-size:44cqh}
+.dual .lbl{font:400 max(9px,5cqh) var(--sans);color:var(--g400);margin-top:3cqh}
+/* Trio with widget stacks */
+.trio{gap:3cqw;padding:7cqh 6cqw}
+.trio .t{font-size:40cqh}
+.tile{flex:1 1 0;height:80cqh;border-radius:8cqh;background:var(--g900);padding:6cqh 5cqh;display:flex;flex-direction:column;justify-content:space-between;color:var(--g200);font:400 max(8px,5cqh)/1.25 var(--sans);position:relative}
+.tile .big{font:400 24cqh/.9 var(--num);color:var(--g100)}
+.tile .acc{color:var(--acc)}
+.tile .dots{position:absolute;right:3cqh;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.6cqh}
+.tile .dots i{width:1.6cqh;height:1.6cqh;border-radius:50%;background:var(--g700)}
+.tile .dots i:first-child{background:var(--g300)}
+.trio.f-future .t{font-size:19cqh}.trio.f-terminal .t{font-size:20cqh}.trio.f-editorial .t,.trio.f-soft .t{font-size:28cqh}
+.dual.f-future .t{font-size:20cqh}.dual.f-terminal .t{font-size:21cqh}.dual.f-editorial .t,.dual.f-soft .t{font-size:30cqh}
+.trio .mid{flex:1.5 1 0;display:flex;flex-direction:column;align-items:center}
+/* Night display: one rule */
+.dn{--clk:var(--e600)!important;--acc:var(--e400)!important;background:none!important}
+.dn .date,.dn .lbl{color:var(--e600)}
+.dn .tile{background:var(--e950);color:var(--e500)}.dn .tile .big{color:var(--e400)}.dn .tile .dots i{background:var(--e900)}.dn .tile .dots i:first-child{background:var(--e600)}
+.dn.glow2 .t{text-shadow:0 0 3cqh color-mix(in oklch,var(--e600) 50%,transparent)}
+.night .d:not(.dn){--clk:var(--e600)!important;--acc:var(--e400)!important}
+.night .d .date,.night .d .lbl{color:var(--e600)}
+.night .d .tile{background:var(--e950);color:var(--e500)}.night .tile .big{color:var(--e400)}
+.night .d.bg-halo,.night .d.bg-horizon{background:none}
+
+/* Demo caption under hero */
+.demo{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px;padding:22px 0 8px;color:var(--muted);font-size:15px}
+.demo .now{color:var(--ink);font-weight:600;min-width:15ch}
+.demo button{min-height:44px;min-width:44px;border-radius:99px;border:1px solid var(--strong);background:none;color:var(--ink);font:600 14px var(--sans);padding:0 16px;cursor:pointer}
+.pips{display:flex;gap:6px}
+.pips i{width:22px;height:4px;border-radius:2px;background:var(--s2);overflow:hidden;position:relative}
+.pips i.on::after{content:"";position:absolute;inset:0;background:var(--accent);animation:fill var(--dur,4s) linear forwards}
+.pips i.done{background:var(--strong)}
+.paused .pips i.on::after{animation-play-state:paused}
+@keyframes fill{from{transform:translateX(-100%)}to{transform:none}}
+.honest{text-align:center;color:var(--muted);font-size:14px;padding-bottom:8px}
+
+/* Proof strip */
+.strip{border-block:1px solid var(--line);padding-block:28px}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.strip b{display:block;font:800 clamp(30px,3.6vw,44px)/1 var(--num);color:var(--clock);letter-spacing:.01em}
+.strip span{color:var(--muted);font-size:15px}
+@media(max-width:720px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Section head */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* Faces scroller */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,40%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rail>figure{scroll-snap-align:start;margin:0}
+figure .phone{border-radius:22px;padding:6px}
+figure .screen{border-radius:17px}
+figure .phone::before{left:12px;width:6px}
+figcaption{margin-top:14px;display:flex;gap:10px;align-items:baseline}
+figcaption b{font-size:18px}
+figcaption span{color:var(--muted);font-size:15px}
+.railnav{display:flex;gap:8px;margin-top:20px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--strong);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+
+/* Looks */
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.look{all:unset;cursor:pointer;display:block;border-radius:22px}
+.look .phone{border-radius:18px;padding:5px;transition:transform .25s var(--ease),box-shadow .25s}
+.look .screen{border-radius:14px}
+.look .phone::before{display:none}
+.look:hover .phone{transform:translateY(-3px)}
+.look[aria-pressed=true] .phone{box-shadow:inset 0 0 0 1px oklch(32% .006 80),0 0 0 2px var(--accent)}
+.look p{margin-top:10px;font-size:15px;color:var(--muted)}
+.look p b{color:var(--ink);font-weight:600;margin-right:6px}
+.lookstage{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.lookstage{grid-template-columns:minmax(0,1fr)}}
+.tune{display:grid;gap:18px}
+.seg{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-md);padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;color:var(--muted);font:600 15px var(--sans);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+.tune label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+
+/* Night section */
+.nightsec{background:#000;border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,80px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.spec{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.spec li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;color:var(--muted)}
+.spec li b{color:var(--ink);font-weight:600}
+.spec svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.slider{margin-top:28px}
+.slider input{width:100%;accent-color:var(--accent);height:44px}
+.slider .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+#nightPhone .screen{transition:filter .3s}
+
+/* Feature grid: an instrument panel, not cards */
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.panel>div{padding:32px 28px 36px 0;border-bottom:1px solid var(--line)}
+.panel>div:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.panel .n{font:800 15px var(--num);color:var(--accent);letter-spacing:.04em}
+.panel h3{margin:14px 0 10px}
+.panel p{color:var(--muted);font-size:16px}
+@media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}.panel>div,.panel>div:not(:nth-child(3n+1)){padding:26px 0;border-left:0}}
+
+/* Benefits */
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.uses{grid-template-columns:minmax(0,1fr)}}
+.use{background:var(--s1);border-radius:var(--r-xl);padding:32px;display:grid;gap:14px;align-content:start}
+.use .big{font:300 clamp(56px,6vw,76px)/.9 var(--num);color:var(--clock)}
+.use p{color:var(--muted)}
+
+/* Design system */
+.ds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:900px){.ds{grid-template-columns:minmax(0,1fr)}}
+.ramp{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));height:56px;border-radius:var(--r-md);overflow:hidden;margin-top:10px}
+.ramp+.k{margin-top:18px}
+.k{font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.k b{color:var(--ink);font-weight:600}
+.spec2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.spec2>div{border:1px solid var(--line);border-radius:var(--r-md);padding:20px}
+.spec2 .aa{font:300 72px/.9 var(--num);color:var(--clock)}
+.spec2 .ab{font:600 44px/1 var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--muted)}
+
+/* Open source */
+.oss{text-align:left}
+.ossgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:860px){.ossgrid{grid-template-columns:minmax(0,1fr)}}
+.bigstar{font:800 clamp(88px,14vw,180px)/.85 var(--num);color:var(--clock);display:flex;align-items:baseline;gap:16px}
+.bigstar svg{width:.42em;height:.42em;color:var(--accent);flex:none}
+.term{background:var(--canvas);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;font:15px/1.7 "Space Mono",monospace;color:var(--g300);overflow-x:auto;position:relative}
+.night .term{color:var(--e500)}
+.term .p{color:var(--accent)}
+.copy{position:absolute;top:10px;right:10px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:600 13px var(--sans);padding:0 12px;cursor:pointer}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:baseline;color:var(--muted)}
+.steps li::before{counter-increment:s;content:counter(s);font:800 22px var(--num);color:var(--accent);width:18px}
+
+/* Signup */
+.signup{background:var(--s1);border-radius:var(--r-xl);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;overflow:hidden}
+.signup::after{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;background:radial-gradient(closest-side,color-mix(in oklch,var(--accent) 16%,transparent),transparent);pointer-events:none}
+@media(max-width:820px){.signup{grid-template-columns:minmax(0,1fr)}}
+form{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+input[type=email]{flex:1 1 240px;min-height:52px;border-radius:var(--r-md);border:1px solid var(--strong);background:var(--canvas);color:var(--ink);font:16px var(--sans);padding:0 16px}
+input[type=email]::placeholder{color:var(--g500)}
+.msg{flex-basis:100%;font-size:15px;color:var(--muted);min-height:1.5em}
+.msg.ok{color:var(--ink)}
+#payDlg{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(24px,4vw,40px);max-width:440px;width:calc(100% - 32px)}
+#payDlg::backdrop{background:oklch(0% 0 0/.7)}
+#payDlg h3{font:800 34px/1 var(--num);color:var(--clock);margin:0 0 10px}
+#payDlg .amt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 14px}
+#payDlg .amt button{min-height:48px;border-radius:var(--r-md);border:1px solid var(--strong);background:transparent;color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+#payDlg .amt button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#payDlg input{width:100%;min-height:48px;margin-top:6px;padding:0 14px;border-radius:var(--r-md);border:1px solid var(--strong);background:var(--bg);color:var(--ink);font:16px var(--sans)}
+#payDlg .ctas{margin-top:8px}
+.small{font-size:14px;color:var(--muted)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--accent);font:400 26px/1 var(--num)}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--muted);margin-top:12px;max-width:70ch}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line);padding-block:40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* Entrance */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Nightstand home"><i></i>Nightstand</a>
+    <div class="links">
+      <a href="#faces">Faces</a><a href="#looks">Looks</a><a href="#night">Night mode</a><a href="#system">Design system</a><a href="#oss">Open source</a>
+    </div>
+    <button class="nt" id="nightToggle" aria-pressed="false" title="Preview the page in night mode"><b></b><span>Night</span></button>
+    <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg>Star<span class="count" data-stars></span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your phone, as a <em>bedside clock</em>.</h1>
+      <p class="lede">Nightstand turns any charging Android phone into a calm display you can read from across the room. Big type, widget stacks, your photos, and a red night mode that never lights up the bedroom. Free and open source.</p>
+      <div class="ctas">
+        <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Star on GitHub<span class="count" data-stars></span></a>
+        <a class="btn" href="#signup">Get notified at launch</a>
+      </div>
+      <ul class="facts"><li class="play">Coming soon to Google Play</li><li>Free forever, Apache-2.0</li><li>No ads, no tracking</li><li>No root needed</li></ul>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="wall"></div>
+    <div class="lamp"><div class="shade"></div><div class="stem"></div><div class="base"></div></div>
+    <div class="table"></div>
+    <div class="glowpool"></div>
+    <div class="cable"></div>
+    <div class="stand"><div class="phone"><div class="screen" id="heroScreen"></div></div></div>
+  </div>
+  <div class="wrap">
+    <div class="demo" id="demo">
+      <span class="now" id="demoNow" aria-live="polite">Monolith</span>
+      <div class="pips" id="pips"></div>
+      <button id="demoBtn" aria-label="Pause the demo">Pause</button>
+    </div>
+    <p class="honest">Live demo running in your browser, at your local time. A recording from a real phone is coming soon.</p>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="rv"><b>5</b><span>clock faces, Trio included</span></div>
+    <div class="rv"><b>8</b><span>looks, each tunable</span></div>
+    <div class="rv"><b>0</b><span>ads, trackers or accounts</span></div>
+    <div class="rv"><b>&#36;0</b><span>now and later</span></div>
+  </div>
+</div>
+
+<section id="faces">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Five faces, all read from a metre away.</h2>
+      <p class="lede">Every face uses tabular digits sized to fill the screen's height, so four numbers never jitter and never hide behind a camera cutout. Tap Layout on the display to cycle them.</p>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="railnav"><button id="prev" aria-label="Previous face">&#8592;</button><button id="next" aria-label="Next face">&#8594;</button></div>
+  </div>
+</section>
+
+<section id="looks" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Eight looks. Make it yours.</h2>
+      <p class="lede">Pick a preset, then tune the clock colour, digits, glow, backdrop and size. Brass is the default and the brand. Try one here.</p>
+    </div>
+    <div class="looks" id="looksGrid"></div>
+    <div class="lookstage rv">
+      <div class="phone"><div class="screen" id="lookScreen"></div></div>
+      <div class="tune">
+        <div><label id="lf">Face</label><div class="seg" id="segFace" role="group" aria-labelledby="lf"></div></div>
+        <div><label id="lg">Glow</label><div class="seg" id="segGlow" role="group" aria-labelledby="lg"></div></div>
+        <div><label id="lb">Backdrop</label><div class="seg" id="segBg" role="group" aria-labelledby="lb"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="night" class="nightsec">
+  <div class="wrap split">
+    <div class="rv">
+      <h2>Night is a rule, not a filter.</h2>
+      <p class="lede" style="margin-top:20px">After dark every pixel comes from one long-wavelength red scale. No blue, no green, no backdrop, glow capped. Whatever look you chose, it turns ember red and dims itself, so the phone never wakes anyone up.</p>
+      <ul class="spec">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span><b>Pure black canvas.</b> On OLED a black pixel is off. It emits nothing and cannot burn in.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg><span><b>Slow drift.</b> The whole display shifts a few pixels every minute to protect the screen.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span><b>Fades on schedule.</b> A 1.2 second cross-fade at the time you set, or when the room goes dark.</span></li>
+      </ul>
+      <div class="slider">
+        <input type="range" id="dusk" min="0" max="100" value="0" aria-label="Day to night">
+        <div class="ends"><span>Day</span><span>Night</span></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="phone" id="nightPhone"><div class="screen" id="nightScreen"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Everything a good bedside clock should do.</h2>
+      <p class="lede">Built only on supported Android APIs: a screen saver plus a widget host. No root, no hacks, nothing that breaks with the next update.</p>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Give the phone on your table a job.</h2>
+      <p class="lede">It already sits there every night, charging. Nightstand makes that time useful without asking for any of yours.</p>
+    </div>
+    <div class="uses" id="uses"></div>
+  </div>
+</section>
+
+<section id="system" style="border-top:1px solid var(--line)">
+  <div class="wrap ds">
+    <div class="rv">
+      <h2>Built on a real design system.</h2>
+      <p class="lede" style="margin-top:20px">Every colour, size and component on this page and in the app comes from one shared system: tokens for three themes, two typefaces chosen for half-awake reading, and 17 components with every state drawn. Contributors build with the same parts, so the app stays consistent as it grows.</p>
+      <div class="chips" id="chips"></div>
+      <div class="ctas"><a class="btn" href="design-system.html">Browse the design system</a></div>
+    </div>
+    <div class="rv">
+      <div class="k"><b>Brass</b><span>Day accent, hue 80</span></div>
+      <div class="ramp" id="rBrass"></div>
+      <div class="k"><b>Ember</b><span>Night only, hue 29</span></div>
+      <div class="ramp" id="rEmber"></div>
+      <div class="k"><b>Graphite</b><span>Warm neutrals</span></div>
+      <div class="ramp" id="rGraph"></div>
+      <div class="spec2">
+        <div><div class="aa">10:42</div><p class="small" style="margin-top:12px">Big Shoulders Display. Condensed, after Chicago signage, so four digits fill a landscape screen.</p></div>
+        <div><div class="ab">Il1 O0</div><p class="small" style="margin-top:12px">Atkinson Hyperlegible Next. Drawn for low-vision readers, so no letter is mistaken at 2 a.m.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oss" class="oss" style="border-top:1px solid var(--line)">
+  <div class="wrap ossgrid">
+    <div class="rv">
+      <h2>Free, because a clock should be.</h2>
+      <p class="lede" style="margin-top:20px">Nightstand is Apache-2.0 and built in the open. No paid tier, no account, no analytics. A star is the clearest way to say you want it, and it helps other Android owners find it.</p>
+      <div class="ctas">
+        <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg>Star Nightstand<span class="count" data-stars></span></a>
+        <a class="btn" href="https://github.com/Anandhailabs/nightstand/issues" rel="noopener">Request a feature</a>
+        <a class="btn" id="payBtn" href="#pay" data-pay hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>Pay what you like</a>
+      </div>
+      <ol class="steps">
+        <li>Star the repo so it shows up for others.</li>
+        <li>Watch releases to get each new APK the day it lands.</li>
+        <li>Pick an issue, or add a face or a look of your own.</li>
+        <li id="payStep" hidden>Like it? <a id="payLink" href="#pay" data-pay>Pay what you like</a>. Any amount keeps it free and ad free.</li>
+        <li>Say hi or share feedback with the maker on <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">LinkedIn</a>.</li>
+      </ol>
+    </div>
+    <div class="rv">
+      <a class="bigstar" href="https://github.com/Anandhailabs/nightstand" rel="noopener" style="text-decoration:none" aria-label="Star Nightstand on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><span id="bigStars">Star</span></a>
+      <div class="term" style="margin-top:28px"><button class="copy" id="copyBtn">Copy</button><span class="p">$</span> git clone https://github.com/Anandhailabs/nightstand<br><span class="p">$</span> cd nightstand &amp;&amp; npm install<br><span class="p">$</span> npx expo run:android</div>
+    </div>
+  </div>
+</section>
+
+<dialog id="payDlg" aria-labelledby="payT">
+  <form method="dialog">
+    <h3 id="payT">Pay what you like</h3>
+    <p class="small">Nightstand stays free and ad free. Any amount helps pay for the time that goes into it.</p>
+    <div class="amt" role="group" aria-label="Amount"><button type="button" data-v="49" aria-pressed="false">₹49</button><button type="button" data-v="99" aria-pressed="true">₹99</button><button type="button" data-v="199" aria-pressed="false">₹199</button><button type="button" data-v="499" aria-pressed="false">₹499</button></div>
+    <label class="small" for="payAmt">Or your own amount (₹)</label>
+    <input id="payAmt" type="number" inputmode="numeric" min="10" max="50000" value="99">
+    <p class="msg" aria-live="polite"></p>
+    <div class="ctas"><button class="btn primary" type="submit">Continue to pay</button><button class="btn" type="button" id="payClose">Not now</button></div>
+  </form>
+</dialog>
+<p id="thanks" class="wrap msg ok" hidden style="text-align:center;padding:24px 0">Thank you. That means a lot.</p>
+
+<section id="signup" style="padding-top:0">
+  <div class="wrap">
+    <div class="signup rv">
+      <div>
+        <h2>Know when it lands on Google Play.</h2>
+        <p class="lede" style="margin-top:16px">The code is open today. Leave your email and we will send one note when Nightstand is on the Play Store, and one for each big update. Nothing else.</p>
+      </div>
+      <form id="form" novalidate>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+        <button class="btn primary" type="submit" id="go">Notify me</button>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <p class="small">Prefer GitHub? <a href="https://github.com/Anandhailabs/nightstand/subscription" rel="noopener">Watch releases</a> instead.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap faq">
+    <h2 class="rv">Questions</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Nightstand. Open source StandBy for Android. Apache-2.0. Made by <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener" style="text-decoration:underline">Anandh</a>.</span>
+    <span><a href="https://github.com/Anandhailabs/nightstand" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="design-system.html">Design system</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="#signup">Updates</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const REPO='Anandhailabs/nightstand';
+// One config object, same shape as the other ibuildandship pages.
+// supabaseKey is the public publishable key: safe in the browser. Everything secret lives in Edge Function secrets.
+const CONFIG={
+  product:'nightstand',
+  supabaseUrl:'https://xzdntxfgfxrehetkreno.supabase.co',
+  supabaseKey:'sb_publishable_F89z3GqB8Mirj5AK8eoIKA_m7tRFO96',
+  playLive:false,          // true once the Play listing is public
+  playUrl:'',              // Play listing URL
+};
+const FN=n=>CONFIG.supabaseUrl+'/functions/v1/'+n;
+// Google Play switch
+if(CONFIG.playLive&&CONFIG.playUrl){const li=document.querySelector('.facts .play');li.innerHTML='<a href="'+CONFIG.playUrl+'" rel="noopener">Get it on Google Play</a>'}
+// Pay what you like: shown only when create-order reports Razorpay is switched on.
+(async()=>{try{
+  const r=await fetch(FN('create-order'),{headers:{apikey:CONFIG.supabaseKey}});const c=await r.json();
+  if(!c.payments)return;
+  document.getElementById('payBtn').hidden=false;document.getElementById('payStep').hidden=false;
+}catch(e){}})();
+function loadRzp(){return window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+const payDlg=document.getElementById('payDlg');
+document.querySelectorAll('[data-pay]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();payDlg.showModal()}));
+payDlg.querySelectorAll('.amt button').forEach(b=>b.addEventListener('click',()=>{payDlg.querySelector('#payAmt').value=b.dataset.v;payDlg.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+payDlg.querySelector('#payClose').addEventListener('click',()=>payDlg.close());
+payDlg.querySelector('form').addEventListener('submit',async e=>{
+  e.preventDefault();const m=payDlg.querySelector('.msg');const inr=Math.round(Number(payDlg.querySelector('#payAmt').value));
+  if(!(inr>=10&&inr<=50000)){m.textContent='Pick an amount from ₹10 to ₹50,000.';return}
+  m.textContent='Opening checkout...';
+  try{
+    const r=await fetch(FN('create-order'),{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey},body:JSON.stringify({kind:'support',product:CONFIG.product,amount_inr:inr})});
+    const o=await r.json();if(!r.ok)throw new Error(o.error||'order');
+    await loadRzp();payDlg.close();m.textContent='';
+    new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Nightstand',description:'Pay what you like',theme:{color:'#d9a441'},notes:{product:CONFIG.product},
+      handler:()=>{const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'})}}).open();
+  }catch(err){m.textContent='Checkout did not open. Please try again in a minute.'}
+});
+
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const LOOKS=[
+  {id:'brass',name:'Brass',note:'Warm cream and brass',clk:'#f8e5c7',acc:'#cf9f46',f:'classic',glow:0,bg:''},
+  {id:'neon',name:'Neon',note:'Cyan tubes, magenta spark',clk:'#7df9ff',acc:'#ff3df2',f:'future',glow:2,bg:'halo'},
+  {id:'sunset',name:'Sunset',note:'Peach over a warm horizon',clk:'#ffc09a',acc:'#ff6b5a',f:'classic',glow:1,bg:'horizon'},
+  {id:'editorial',name:'Editorial',note:'A serif magazine clock',clk:'#f4efe6',acc:'#e86152',f:'editorial',glow:0,bg:''},
+  {id:'terminal',name:'Terminal',note:'Green phosphor',clk:'#4dff9a',acc:'#4dff9a',f:'terminal',glow:1,bg:'',face:'stack'},
+  {id:'arctic',name:'Arctic',note:'Ice blue, rounded',clk:'#e3f3ff',acc:'#6cc4ff',f:'soft',glow:1,bg:'halo'},
+  {id:'forest',name:'Forest',note:'Sage, soft digits',clk:'#d6f0da',acc:'#8ed09c',f:'soft',glow:0,bg:'horizon'},
+  {id:'paper',name:'Paper',note:'Pure white, nothing else',clk:'#ffffff',acc:'#9f9b94',f:'classic',glow:0,bg:'',face:'stack'}
+];
+const FACES=[
+  {id:'monolith',name:'Monolith',note:'One huge clock and the date'},
+  {id:'trio',name:'Trio',note:'Widget stack, clock, widget stack'},
+  {id:'dial',name:'Dial',note:'Analog hands, day and date'},
+  {id:'stack',name:'Stack',note:'Hours over minutes'},
+  {id:'dual',name:'Dual',note:'Home and a second city'}
+];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function now(){const d=new Date();return{h:pad(d.getHours()),m:pad(d.getMinutes()),H:d.getHours(),M:d.getMinutes(),S:d.getSeconds(),date:DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()],dd:d.getDate(),dw:DAYS[d.getDay()].slice(0,3)}}
+function tokyo(){try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'}).format(new Date())}catch(e){return '--:--'}}
+function dialSvg(t){
+  const a=(t.H%12)*30+t.M/2, b=t.M*6+t.S/10;
+  let ticks='';for(let i=0;i<12;i++){const r=i*30*Math.PI/180,l=i%3?8:14;ticks+=`<line x1="${50+Math.sin(r)*(46-l)}" y1="${50-Math.cos(r)*(46-l)}" x2="${50+Math.sin(r)*46}" y2="${50-Math.cos(r)*46}" stroke="currentColor" stroke-width="${i%3?1.5:3}" stroke-linecap="round" opacity="${i%3?.5:.9}"/>`}
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" style="color:var(--clk)">${ticks}<line x1="50" y1="50" x2="${50+Math.sin(a*Math.PI/180)*24}" y2="${50-Math.cos(a*Math.PI/180)*24}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="${50+Math.sin(b*Math.PI/180)*36}" y2="${50-Math.cos(b*Math.PI/180)*36}" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="var(--acc)"/></svg>`;
+}
+// Render one display state: face + look (+ night)
+function face(o){
+  const t=now(),L=LOOKS.find(l=>l.id===(o.look||'brass')),f=o.face||'monolith';
+  const glow=o.glow??L.glow, bg=o.bg??L.bg;
+  const cls=['d','f-'+L.f,'glow'+glow,bg?'bg-'+bg:'',o.night?'dn':''];
+  const st=`style="--clk:${L.clk};--acc:${L.acc}"`;
+  const clock=`<div class="t">${t.h}<span class="sep">:</span>${t.m}</div>`;
+  if(f==='stack') return `<div class="${cls.join(' ')} stk" ${st}><div class="t"><span>${t.h}</span><span>${t.m}</span></div></div>`;
+  if(f==='dial') return `<div class="${cls.join(' ')} dial" ${st}>${dialSvg(t)}<div><div class="big">${t.dd} ${t.dw}</div><div class="date" style="text-align:left">${t.date}</div></div></div>`;
+  if(f==='dual') return `<div class="${cls.join(' ')} dual" ${st}><div class="c">${clock}<div class="lbl">Home</div></div><div class="c"><div class="t">${tokyo().replace(':','<span class="sep">:</span>')}</div><div class="lbl">Tokyo</div></div></div>`;
+  if(f==='trio') return `<div class="${cls.join(' ')} trio" ${st}><div class="tile"><span>Weather</span><span class="big">18&deg;</span><span>Clear, low 11&deg;</span><span class="dots"><i></i><i></i><i></i></span></div><div class="mid">${clock}<div class="date">${t.date}</div></div><div class="tile"><span>Next alarm</span><span class="big acc">6:45</span><span>Tomorrow, 9:30 standup</span><span class="dots"><i></i><i></i></span></div></div>`;
+  return `<div class="${cls.join(' ')} col" ${st}>${clock}<div class="date">${t.date}</div></div>`;
+}
+
+// Hero demo, the "recording"
+const SEQ=[
+  {face:'monolith',look:'brass',label:'Monolith, Brass'},
+  {face:'trio',look:'brass',label:'Trio with widget stacks'},
+  {face:'monolith',look:'neon',label:'Look: Neon'},
+  {face:'dial',look:'forest',label:'Dial, Forest'},
+  {face:'monolith',look:'sunset',label:'Look: Sunset'},
+  {face:'stack',look:'terminal',label:'Stack, Terminal'},
+  {face:'monolith',look:'editorial',label:'Look: Editorial'},
+  {face:'trio',look:'neon',night:true,label:'Night mode, 2 a.m.'}
+];
+const DUR=4200, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let step=0,paused=reduce.matches,timer=null;
+const pips=$('#pips');pips.innerHTML=SEQ.map(()=>'<i></i>').join('');pips.style.setProperty('--dur',DUR+'ms');
+function drawHero(){const s=SEQ[step];$('#heroScreen').innerHTML=face(s);$('#demoNow').textContent=s.label;
+  [...pips.children].forEach((p,i)=>{p.className=i<step?'done':i===step?'on':'';if(i===step){p.style.animation='none';p.offsetHeight;p.style.animation=''}});}
+function tick(){if(paused)return;step=(step+1)%SEQ.length;drawHero()}
+function play(){clearInterval(timer);if(!paused)timer=setInterval(tick,DUR);$('#demo').classList.toggle('paused',paused);$('#demoBtn').textContent=paused?'Play':'Pause';$('#demoBtn').setAttribute('aria-label',paused?'Play the demo':'Pause the demo')}
+$('#demoBtn').addEventListener('click',()=>{paused=!paused;play()});
+reduce.addEventListener('change',e=>{paused=e.matches;play()});
+drawHero();play();
+
+// Faces rail
+$('#rail').innerHTML=FACES.map(f=>`<figure><div class="phone"><div class="screen" data-face="${f.id}"></div></div><figcaption><b>${f.name}</b><span>${f.note}</span></figcaption></figure>`).join('');
+function drawRail(){document.querySelectorAll('[data-face]').forEach(s=>s.innerHTML=face({face:s.dataset.face,look:'brass'}))}
+drawRail();
+const rail=$('#rail');
+const by=d=>rail.scrollBy({left:d*rail.firstElementChild.getBoundingClientRect().width+d*20,behavior:reduce.matches?'auto':'smooth'});
+$('#prev').addEventListener('click',()=>by(-1));$('#next').addEventListener('click',()=>by(1));
+rail.tabIndex=0;rail.setAttribute('aria-label','Clock faces');
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
+
+// Looks picker
+const state={look:'brass',face:'monolith',glow:null,bg:null};
+$('#looksGrid').innerHTML=LOOKS.map(l=>`<button class="look" data-look="${l.id}" aria-pressed="${l.id==='brass'}"><div class="phone"><div class="screen" data-lk="${l.id}"></div></div><p><b>${l.name}</b>${l.note}</p></button>`).join('');
+function drawLooks(){document.querySelectorAll('[data-lk]').forEach(s=>{const l=LOOKS.find(x=>x.id===s.dataset.lk);s.innerHTML=face({look:l.id,face:l.face||'monolith'})});$('#lookScreen').innerHTML=face(state)}
+function seg(el,opts,key){el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;state[key]=key==='face'?v:(key==='glow'?+v:v);syncSeg();drawLooks()})}
+seg($('#segFace'),FACES.map(f=>[f.id,f.name]),'face');
+seg($('#segGlow'),[[0,'Off'],[1,'Soft'],[2,'Neon']],'glow');
+seg($('#segBg'),[['','Black'],['halo','Halo'],['horizon','Horizon']],'bg');
+function syncSeg(){const L=LOOKS.find(l=>l.id===state.look);const cur={face:state.face,glow:String(state.glow??L.glow),bg:state.bg??L.bg};
+  for(const [id,k] of [['#segFace','face'],['#segGlow','glow'],['#segBg','bg']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(cur[k]))));
+  document.querySelectorAll('.look').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===state.look)))}
+$('#looksGrid').addEventListener('click',e=>{const b=e.target.closest('.look');if(!b)return;const L=LOOKS.find(l=>l.id===b.dataset.look);Object.assign(state,{look:L.id,face:L.face||'monolith',glow:null,bg:null});syncSeg();drawLooks()});
+syncSeg();drawLooks();
+
+// Night slider
+function drawNight(){const v=+$('#dusk').value,n=v>=50;$('#nightScreen').innerHTML=face({face:'trio',look:'neon',night:n});
+  $('#nightScreen').style.filter=`brightness(${n?1-(v-50)/120:1})`;}
+$('#dusk').addEventListener('input',drawNight);drawNight();
+
+// Page night toggle
+$('#nightToggle').addEventListener('click',e=>{const on=document.documentElement.classList.toggle('night');e.currentTarget.setAttribute('aria-pressed',String(on))});
+
+// Features
+const FEAT=[
+  ['Opens when you charge','Plug in and turn the phone on its side. Nightstand starts on its own, or runs as the system screen saver.'],
+  ['Widget stacks','Put any home screen widget in a stack beside the clock. Swipe through weather, calendar, music and more.'],
+  ['Digit animations','Numbers change with a slow cross-fade, never a flip. Calm enough for a dark room.'],
+  ['Red night mode','A schedule or the light sensor switches every pixel to ember red and dims the screen.'],
+  ['Photo frame','Show an album from your phone during the day. At night it swaps to the clock, so no bright photos.'],
+  ['Burn-in care','Slow pixel drift, auto dimming after ten idle minutes, and no static bright elements.']
+];
+$('#panel').innerHTML=FEAT.map((f,i)=>`<div class="rv"><span class="n">${pad(i+1)}</span><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+const USES=[
+  ['2:14','Bedside','Check the time without picking up the phone or getting hit by a white screen. Red light only.'],
+  ['9:30','Desk','A glanceable dashboard while you work: the next meeting, the weather, the song that is playing.'],
+  ['6:45','That old phone','The one in the drawer. Give it a charger and a stand and it becomes a clock worth keeping.']
+];
+$('#uses').innerHTML=USES.map(u=>`<div class="use rv"><span class="big">${u[0]}</span><h3>${u[1]}</h3><p>${u[2]}</p></div>`).join('');
+
+// Design system swatches from tokens
+const ramp=(h,c,arr)=>arr.map(([l,k])=>`<i style="background:oklch(${l}% ${k} ${h})"></i>`).join('');
+$('#rBrass').innerHTML=ramp(80,0,[[97,.02],[93,.045],[87,.075],[80,.1],[73,.12],[65,.125],[56,.11],[47,.095],[29,.055]]);
+$('#rEmber').innerHTML=ramp(29,0,[[95,.025],[89,.05],[80,.09],[72,.14],[66,.17],[60,.19],[52,.19],[42,.165],[24,.09]]);
+$('#rGraph').innerHTML=ramp(80,0,[[97,.005],[88,.009],[80,.01],[69,.011],[58,.011],[47,.01],[37,.01],[27,.009],[13,.006]]);
+$('#chips').innerHTML=['ClockFace','WidgetStack','GlanceTile','StylePresets','ChargingBadge','PhotoFrame','FaceCard','Switch','Slider','SegmentedControl','PermissionBanner','Dialog','+5 more'].map(c=>`<span>${c}</span>`).join('');
+
+// FAQ
+const FAQ=[
+  ['Does it work on Samsung phones?','Yes. Nightstand uses only standard Android APIs, a screen saver and a widget host, so it runs on any phone with Android 8 or later: Samsung, Pixel, OnePlus and the rest. No root.'],
+  ['Is it really free?','Yes. It is Apache-2.0 open source with no ads, no in-app purchases, no account and no analytics.'],
+  ['Will it drain my battery?','It runs only while the phone is charging. The black canvas and night dimming keep the screen draw low on OLED phones.'],
+  ['It is open source, so can I use it now?','Yes. The code is public on GitHub and anyone can build it today with the steps above. What is still coming is the easy install: a signed APK on GitHub Releases and a listing on Google Play.'],
+  ['When is it on Google Play?','Soon. Sign up above or watch the repository and you will hear the day it is live. F-Droid comes after.'],
+  ['Can I make my own face or look?','Yes. Faces and looks are plain components and presets built on the design system. Open an issue or a pull request.']
+];
+$('#faq').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+// Keep clocks live
+setInterval(()=>{drawHero();drawRail();drawLooks();drawNight()},15000);
+
+// Stars (works on the public site; silently skipped where blocked)
+fetch('https://api.github.com/repos/'+REPO).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||typeof j.stargazers_count!=='number')return;
+  const n=j.stargazers_count,s=n>=1000?(n/1000).toFixed(1)+'k':String(n);
+  document.querySelectorAll('[data-stars]').forEach(e=>e.textContent=s);
+  $('#bigStars').textContent=s;
+}).catch(()=>{});
+
+// Copy
+$('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('git clone https://github.com/Anandhailabs/nightstand\ncd nightstand && npm install\nnpx expo run:android');e.target.textContent='Copied'}catch(err){e.target.textContent='Select and copy'}setTimeout(()=>e.target.textContent='Copy',2000)});
+
+// Sign-up
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const em=$('#email').value.trim(),msg=$('#msg');msg.className='msg';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Enter an email address like you@example.com.';$('#email').focus();return}
+  $('#go').disabled=true;msg.textContent='Saving...';
+  let ok=false;
+  try{
+    if(!window.claude?.use){const r=await fetch(CONFIG.supabaseUrl+'/rest/v1/signups',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey,Prefer:'return=minimal'},body:JSON.stringify({email:em.toLowerCase(),product:CONFIG.product,local_time:new Date().toString().slice(0,40)})});ok=r.ok}
+    else if(window.claude?.use){const db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]);
+      if(db){await db.doc('signups/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^a-z0-9]/gi,'')).set({email:em,at:new Date().toISOString()});ok=true}}
+  }catch(err){ok=false}
+  $('#go').disabled=false;
+  if(ok){msg.className='msg ok';msg.textContent='You are on the list. One email when it is on Google Play.';$('#form').reset()}
+  else msg.textContent='Sign-ups are not open on this preview yet. Watch releases on GitHub to hear first.';
+});
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
