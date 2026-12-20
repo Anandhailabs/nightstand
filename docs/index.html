@@ -276,6 +276,18 @@ input[type=email]{flex:1 1 240px;min-height:52px;border-radius:var(--r-md);borde
 input[type=email]::placeholder{color:var(--g500)}
 .msg{flex-basis:100%;font-size:15px;color:var(--muted);min-height:1.5em}
 .msg.ok{color:var(--ink)}
+.asks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.asks{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.asks{grid-template-columns:minmax(0,1fr)}}
+.asks figure{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.asks blockquote{margin:0;font-size:18px;line-height:1.4;color:var(--ink)}.asks figcaption{font-size:14px;color:var(--muted)}.asks a{color:var(--accent)}
+.aigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:860px){.aigrid{grid-template-columns:minmax(0,1fr)}}
+.aifacts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;color:var(--ink)}.aifacts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:12px;vertical-align:middle}
+.aimock{background:var(--canvas);border:10px solid var(--g800);border-radius:36px;aspect-ratio:2.17/1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4%;padding:5%;container-type:size}
+.aiclock{font:300 34cqh/.9 var(--num);color:var(--clock);font-variant-numeric:tabular-nums}.aiclock small{display:block;font:400 6cqh var(--sans);color:var(--muted);margin-top:4cqh}
+.aistack{display:grid;gap:4cqh}.aiw{background:var(--s1);border-radius:5cqh;padding:4cqh 5cqh;display:grid;grid-template-columns:1fr auto;gap:2cqh 8px;font:600 5.5cqh var(--sans);color:var(--ink)}
+.aiw .v{font-family:var(--num);color:var(--clock)}.aiw i{grid-column:1/-1;height:2cqh;border-radius:2cqh;background:linear-gradient(90deg,var(--accent) var(--p),var(--s2) var(--p))}.aiw .r{grid-column:1/-1;font-weight:400;font-size:4.5cqh;color:var(--muted)}
+.night .aiw i{background:linear-gradient(90deg,var(--e500) var(--p),var(--s2) var(--p))}
 #payDlg{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(24px,4vw,40px);max-width:440px;width:calc(100% - 32px)}
 #payDlg::backdrop{background:oklch(0% 0 0/.7)}
 #payDlg h3{font:800 34px/1 var(--num);color:var(--clock);margin:0 0 10px}
@@ -311,7 +323,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Nightstand home"><i></i>Nightstand</a>
     <div class="links">
-      <a href="#faces">Faces</a><a href="#looks">Looks</a><a href="#night">Night mode</a><a href="#system">Design system</a><a href="#oss">Open source</a>
+      <a href="#faces">Faces</a><a href="#looks">Looks</a><a href="#ai">AI usage</a><a href="#night">Night mode</a><a href="#system">Design system</a><a href="#oss">Open source</a>
     </div>
     <button class="nt" id="nightToggle" aria-pressed="false" title="Preview the page in night mode"><b></b><span>Night</span></button>
     <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener">
@@ -324,7 +336,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div>
       <h1>Your phone, as a <em>bedside clock</em>.</h1>
-      <p class="lede">Nightstand turns any charging Android phone into a calm display you can read from across the room. Big type, widget stacks, your photos, and a red night mode that never lights up the bedroom. Free and open source.</p>
+      <p class="lede">Nightstand turns any charging Android phone into a calm display you can read from across the room. Big type, your photos, widget stacks that can track your AI usage, and a red night mode that never lights up the bedroom. The StandBy mode Android users kept asking for, free and open source.</p>
       <div class="ctas">
         <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Star on GitHub<span class="count" data-stars></span></a>
         <a class="btn" href="#signup">Get notified at launch</a>
@@ -358,6 +370,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="rv"><b>&#36;0</b><span>now and later</span></div>
   </div>
 </div>
+
+<section id="asked" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Android users asked for this for years.</h2>
+      <p class="lede">iPhones got StandBy in 2023. Android owners kept asking, hacking developer options, and waiting. Nightstand is the answer, and it works on Samsung, Pixel and every other phone on Android 8 or later.</p>
+    </div>
+    <div class="asks rv">
+      <figure><blockquote>Phone Hub Mode "didn't make the cut" for Android 17.</blockquote><figcaption><a href="https://www.androidauthority.com/android-17-features-3561251/" rel="noopener">Android Authority</a></figcaption></figure>
+      <figure><blockquote>Pixel's charging hub shows one column of widgets, and only on Pixel.</blockquote><figcaption><a href="https://www.androidauthority.com/android-17-features-3561251/" rel="noopener">Android Authority</a></figcaption></figure>
+      <figure><blockquote>"I used this Pixel dev ops hack to jerry-rig iOS StandBy mode on Android."</blockquote><figcaption><a href="https://tomsguide.com/phones/android-phones/i-used-this-pixel-dev-ops-hack-to-jerry-rig-ios-standby-mode-on-android-how-to-do-it-yourself" rel="noopener">Tom's Guide</a></figcaption></figure>
+      <figure><blockquote>Request: a live usage limit tracker widget for iOS and Android.</blockquote><figcaption><a href="https://github.com/anthropics/claude-code/issues/61157" rel="noopener">GitHub issue</a></figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <section id="faces">
   <div class="wrap">
@@ -416,6 +443,24 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <p class="lede">Built only on supported Android APIs: a screen saver plus a widget host. No root, no hacks, nothing that breaks with the next update.</p>
     </div>
     <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<section id="ai" style="padding-top:0">
+  <div class="wrap aigrid">
+    <div class="rv">
+      <h2>Keep an eye on your AI usage.</h2>
+      <p class="lede" style="margin-top:20px">Put all your LLM usage widgets in one stack beside the clock. Claude, ChatGPT and Codex, Gemini or any quota meter you have installed. Nightstand hosts real Android widgets, so whatever widget you already use shows up here, live, while the phone charges on your desk.</p>
+      <ul class="aifacts"><li>Any Android widget, from any app</li><li>Two stacks, swipe through each</li><li>Glance at limits and reset times without unlocking</li></ul>
+    </div>
+    <div class="rv aimock" aria-label="Example: a clock with a stack of AI usage widgets">
+      <div class="aiclock">12:35<small>Sunday 20 December</small></div>
+      <div class="aistack">
+        <div class="aiw"><span class="n">Claude</span><span class="v">62%</span><i style="--p:62%"></i><span class="r">resets in 2h 10m</span></div>
+        <div class="aiw"><span class="n">Codex</span><span class="v">38%</span><i style="--p:38%"></i><span class="r">resets in 4h 45m</span></div>
+        <div class="aiw"><span class="n">Gemini</span><span class="v">81%</span><i style="--p:81%"></i><span class="r">resets tomorrow</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
