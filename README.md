@@ -56,3 +56,7 @@ Native code changes in `modules/nightstand-native` need a rebuild (`npx expo run
 ## License
 
 Apache 2.0 for the code (see `LICENSE`). Fonts are under the SIL Open Font License 1.1 (see `assets/fonts/`).
+
+## Website
+
+The landing page lives in `docs/` (one HTML file, no build step). To serve it, turn on GitHub Pages under **Settings → Pages → Deploy from a branch → `main` / `docs`**. Set `SIGNUP_ENDPOINT` near the top of the script in `docs/index.html` to collect release sign-ups.
