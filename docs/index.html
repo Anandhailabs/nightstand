@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nightstand, a free StandBy clock for Android</title>
-<meta name="claude:search" content="Product landing page for Nightstand, a free and open source StandBy style bedside clock for Android phones. It shows a live animated phone mockup on a nightstand, the five clock faces, eight style looks, a red night mode toggle, the design system behind it, a GitHub star call to action and an email sign-up for launch news, and a coming soon to Google Play note. Dark, warm brass and ember red, condensed clock numerals.">
+<meta name="claude:search" content="Product landing page for Nightstand, a free and open source StandBy style bedside clock for Android phones. It shows a live animated phone mockup on a nightstand, the ten layouts, eight style looks, a red night mode toggle, the design system behind it, a GitHub star call to action and an email sign-up for launch news, and a coming soon to Google Play note. Dark, warm brass and ember red, condensed clock numerals.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta property="og:title" content="Nightstand, a free StandBy clock for Android">
 <meta property="og:description" content="Turn any charging Android phone into a calm bedside clock. Free and open source.">
@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://nightstand.ibuildandship.com/">
 <link rel="canonical" href="https://nightstand.ibuildandship.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"Nightstand","url":"https://nightstand.ibuildandship.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Android 8.0 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/Anandhailabs/nightstand","description":"A free, open source StandBy style bedside clock for Android. Turns a charging phone into a clock with widgets, photos and a red night mode.","featureList":["5 clock faces","8 looks","Red night mode","Widgets","Photo frame","No ads, no tracking"],"author":{"@type":"Person","name":"Anandh","url":"https://www.linkedin.com/in/anandhrajan"}},
+{"@type":"SoftwareApplication","name":"Nightstand","url":"https://nightstand.ibuildandship.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Android 8.0 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/Anandhailabs/nightstand","description":"A free, open source StandBy style bedside clock for Android. Turns a charging phone into a clock with widgets, photos and a red night mode.","featureList":["10 layouts, 6 with widgets","Up to 4 widget stacks","8 looks","Red night mode","Widgets","Photo frame","No ads, no tracking"],"author":{"@type":"Person","name":"Anandh","url":"https://www.linkedin.com/in/anandhrajan"}},
 {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Nightstand free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is open source under Apache-2.0 with no ads and no paid tier."}},{"@type":"Question","name":"When is it on Google Play?","acceptedAnswer":{"@type":"Answer","text":"Soon. Sign up on the page or watch the GitHub repository to hear the day it is live."}}]}]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Nightstand turns any charging Android phone into a calm bedside clock with widgets, photos and a red night mode. Free and open source.">
@@ -225,6 +225,23 @@ nav .btn{min-height:40px;padding:0 14px;font-size:15px}
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
 @media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Widget layouts: same columns as the app */
+.lay{gap:3cqw;padding:7cqh 5cqw}.lay .mid{display:flex;flex-direction:column;align-items:center;flex:1.3 1 0}
+.lay .t{font-size:38cqh}.lay-wide .t,.lay-mirror .t{font-size:30cqh}.lay-focus .t{font-size:44cqh}.lay-quad .t{font-size:36cqh}
+.lay-wide .mid,.lay-mirror .mid{flex:1.1 1 0}.lay-focus .wc{flex:1.8 1 0}.lay-quad .mid{flex:1 1 0}
+.lay.f-future .t,.lay.f-terminal .t{font-size:18cqh}.lay.f-editorial .t,.lay.f-soft .t{font-size:26cqh}
+.grid4{flex:2.2 1 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2.4cqw;height:86cqh}.grid4 .wc{height:auto}
+.wc.mini{gap:2cqh;justify-content:space-between}.wc.mini .wh{font-size:5cqh}.wc.mini .wh b{color:oklch(64% .15 40);font-weight:400}
+.wc.mini .mv{font:600 13cqh/1 var(--sans);letter-spacing:-.02em}.grid4 .mini .mv{font-size:9cqh}.wc.mini small{color:oklch(50% .01 80)}
+.m-maps .mv{color:oklch(48% .15 150)}.m-chatgpt .mv,.m-claude .mv{color:oklch(50% .17 255)}
+.lay-banner{flex-direction:column;gap:4cqh;padding:6cqh 5cqw}.lay-banner .band{display:flex;align-items:baseline;justify-content:center;gap:4cqw;height:28cqh}
+.lay-banner .band .t{font-size:30cqh}.lay-banner .band .date{margin:0}.lay-banner .row{display:flex;gap:3cqw;width:100%;flex:1}.lay-banner .row .wc{height:auto}
+.sp-tight{gap:1.4cqw}.sp-tight .grid4,.sp-tight .row{gap:1.4cqw}.sp-roomy{gap:5cqw}
+.tile-outline .wc{background:transparent!important;box-shadow:inset 0 0 0 .5cqh oklch(45% .01 80);color:var(--g200)!important}
+.tile-outline .wc *,.tile-clear .wc *{color:inherit}.tile-outline .wc .mv,.tile-clear .wc .mv{color:var(--clk)!important}
+.tile-clear .wc{background:transparent!important;color:var(--g200)!important}
+.cor-square .wc{border-radius:2.4cqh}.cor-soft .wc{border-radius:5cqh}
 /* Faces scroller */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,40%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .rail>figure{scroll-snap-align:start;margin:0}
@@ -373,7 +390,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Nightstand home"><i></i>Nightstand</a>
     <div class="links">
-      <a href="#faces">Faces</a><a href="#looks">Looks</a><a href="#ai">AI usage</a><a href="#night">Night mode</a><a href="#system">Design system</a><a href="#oss">Open source</a>
+      <a href="#faces">Layouts</a><a href="#looks">Looks</a><a href="#ai">AI usage</a><a href="#night">Night mode</a><a href="#system">Design system</a><a href="#oss">Open source</a>
     </div>
     <button class="nt" id="nightToggle" aria-pressed="false" title="Preview the page in night mode"><b></b><span>Night</span></button>
     <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener">
@@ -396,7 +413,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
     <figure class="herophoto"><video id="promo" src="media/promo.mp4" poster="media/promo-poster.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Short film: an old phone becomes a bedside clock with Claude, Codex and Gemini usage widgets, then turns red at night"></video><figcaption><span class="dot"></span>A day with Nightstand</figcaption><button class="sound" id="soundBtn" type="button" aria-pressed="false">Sound on</button></figure>
   </div>
-  <p class="wrap scenelabel">Live demo. Five faces, eight looks and a red night mode, running in your browser.</p>
+  <p class="wrap scenelabel">Live demo. Ten layouts, eight looks and a red night mode, running in your browser.</p>
   <div class="scene" aria-hidden="true">
     <div class="wall"></div>
     <div class="lamp"><div class="shade"></div><div class="stem"></div><div class="base"></div></div>
@@ -417,7 +434,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <div class="strip">
   <div class="wrap">
-    <div class="rv"><b>5</b><span>clock faces, Trio included</span></div>
+    <div class="rv"><b>10</b><span>layouts, six with widgets</span></div>
     <div class="rv"><b>8</b><span>looks, each tunable</span></div>
     <div class="rv"><b>0</b><span>ads, trackers or accounts</span></div>
     <div class="rv"><b>&#36;0</b><span>now and later</span></div>
@@ -442,11 +459,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section id="faces">
   <div class="wrap">
     <div class="head rv">
-      <h2>Five faces, all read from a metre away.</h2>
-      <p class="lede">Every face uses tabular digits sized to fill the screen's height, so four numbers never jitter and never hide behind a camera cutout. Tap Layout on the display to cycle them.</p>
+      <h2>Ten layouts. Widgets where you want them.</h2>
+      <p class="lede">Put widgets left, right, in a 2 x 2 grid or under a clock strip, or go clock only. Up to four widget stacks, and you set the clock width, spacing, tile style (filled, outline or clear), corners and whether the date shows. Tap Layout on the display to cycle them.</p>
     </div>
     <div class="rail" id="rail"></div>
-    <div class="railnav"><button id="prev" aria-label="Previous face">&#8592;</button><button id="next" aria-label="Next face">&#8594;</button></div>
+    <div class="railnav"><button id="prev" aria-label="Previous layout">&#8592;</button><button id="next" aria-label="Next layout">&#8594;</button></div>
   </div>
 </section>
 
@@ -454,7 +471,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="head rv">
       <h2>Eight looks. Make it yours.</h2>
-      <p class="lede">Pick a preset, then tune the clock colour, digits, glow, backdrop and size. Brass is the default and the brand. Try one here.</p>
+      <p class="lede">Pick a preset, then tune the clock colour, digits, glow, backdrop, size and widget tiles. Brass is the default and the brand. Try one here.</p>
     </div>
     <div class="looks" id="looksGrid"></div>
     <div class="lookstage rv">
@@ -463,6 +480,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <div><label id="lf">Face</label><div class="seg" id="segFace" role="group" aria-labelledby="lf"></div></div>
         <div><label id="lg">Glow</label><div class="seg" id="segGlow" role="group" aria-labelledby="lg"></div></div>
         <div><label id="lb">Backdrop</label><div class="seg" id="segBg" role="group" aria-labelledby="lb"></div></div>
+        <div><label id="lt">Tiles</label><div class="seg" id="segTile" role="group" aria-labelledby="lt"></div></div>
       </div>
     </div>
   </div>
@@ -670,11 +688,16 @@ const LOOKS=[
   {id:'paper',name:'Paper',note:'Pure white, nothing else',clk:'#ffffff',acc:'#9f9b94',f:'classic',glow:0,bg:'',face:'stack'}
 ];
 const FACES=[
-  {id:'monolith',name:'Monolith',note:'One huge clock and the date'},
-  {id:'trio',name:'Trio',note:'Widget stack, clock, widget stack'},
-  {id:'dial',name:'Dial',note:'Analog hands, day and date'},
+  {id:'trio',name:'Trio',note:'Widgets, the clock, widgets'},
+  {id:'monolith',name:'Monolith',note:'The time, as large as it gets'},
+  {id:'wide',name:'Wide',note:'The clock, then two widget stacks'},
+  {id:'mirror',name:'Mirror',note:'Two widget stacks, then the clock'},
+  {id:'focus',name:'Focus',note:'The clock beside one big widget'},
+  {id:'quad',name:'Quad',note:'The clock beside a 2 x 2 grid of widgets'},
+  {id:'banner',name:'Banner',note:'A clock strip over three widget stacks'},
+  {id:'dial',name:'Dial',note:'Analog, with the date'},
   {id:'stack',name:'Stack',note:'Hours over minutes'},
-  {id:'dual',name:'Dual',note:'Home and a second city'}
+  {id:'dual',name:'Dual',note:'Two time zones side by side'}
 ];
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -698,7 +721,14 @@ const WIDGETS={
  calendar:()=>`<div class="wc cal"><div class="wh">Today</div><ul><li><b>10:30</b><span>Design review</span></li><li><b>13:00</b><span>Lunch with Sam</span></li><li><b>16:15</b><span>Ship v0.2</span></li></ul>${PG(2)}</div>`,
  weather:()=>`<div class="wc wx"><div class="wh">Weather</div><div class="big">24°</div><span>Clear · H 28° L 17°</span><div class="hrs"><span>15<br>26°</span><span>18<br>23°</span><span>21<br>20°</span></div>${PG(2)}</div>`
 };
-const W=n=>(WIDGETS[n]||WIDGETS.claude)();
+const MINI={
+ claude:['✳','Claude','47%','weekly · resets 3d'],tasks:['●','Agent tasks','2','need input'],gemini:['✦','Gemini','Ask','camera · live'],
+ chatgpt:['◎','ChatGPT','38%','Codex 5h limit'],maps:['➤','Maps','24 min','to Office'],calendar:['▦','Today','10:30','Design review'],
+ weather:['☀','Weather','24°','Clear · H 28°'],music:['♪','Now playing','Lo-fi','Night drive']};
+const W=(n,mini)=>{if(mini){const m=MINI[n]||MINI.claude;return `<div class="wc mini m-${n}"><div class="wh"><b>${m[0]}</b>${m[1]}</div><div class="mv">${m[2]}</div><small>${m[3]}</small></div>`}return (WIDGETS[n]||WIDGETS.claude)()};
+// Same columns as the app's LayoutView: s = stack index, c = clock, g = 2 x 2 grid.
+const LAYOUTS={trio:[0,'c',1],wide:['c',0,1],mirror:[0,1,'c'],focus:['c',0],quad:['c','g'],banner:[]};
+const DEFAULT_WS={trio:['claude','tasks'],wide:['chatgpt','maps'],mirror:['gemini','calendar'],focus:['claude'],quad:['claude','chatgpt','maps','weather'],banner:['calendar','claude','weather']};
 function face(o){
   const t=now(),L=LOOKS.find(l=>l.id===(o.look||'brass')),f=o.face||'monolith';
   const glow=o.glow??L.glow, bg=o.bg??L.bg;
@@ -708,23 +738,26 @@ function face(o){
   if(f==='stack') return `<div class="${cls.join(' ')} stk" ${st}><div class="t"><span>${t.h}</span><span>${t.m}</span></div></div>`;
   if(f==='dial') return `<div class="${cls.join(' ')} dial" ${st}>${dialSvg(t)}<div><div class="big">${t.dd} ${t.dw}</div><div class="date" style="text-align:left">${t.date}</div></div></div>`;
   if(f==='dual') return `<div class="${cls.join(' ')} dual" ${st}><div class="c">${clock}<div class="lbl">Home</div></div><div class="c"><div class="t">${tokyo().replace(':','<span class="sep">:</span>')}</div><div class="lbl">Tokyo</div></div></div>`;
-  if(f==='trio') return `<div class="${cls.join(' ')} trio" ${st}>${W(o.l||'claude')}<div class="mid">${clock}<div class="date">${t.date}</div></div>${W(o.r||'tasks')}</div>`;
-  if(f==='duo') return `<div class="${cls.join(' ')} trio duo" ${st}><div class="mid">${clock}<div class="date">${t.date}</div></div>${W(o.w||'maps')}</div>`;
+  const L2=LAYOUTS[f];
+  if(L2){const ws=o.ws||DEFAULT_WS[f]||['claude','tasks','gemini','maps'];const lo=o.lo||{};
+    const lc=[...cls,'lay','lay-'+f,'tile-'+(lo.tile||'filled'),'cor-'+(lo.corners||'round'),'sp-'+(lo.spacing||'normal')].join(' ');
+    const ck=`<div class="mid">${clock}${lo.showDate===false?'':`<div class="date">${t.date}</div>`}</div>`;
+    if(f==='banner') return `<div class="${lc}" ${st}><div class="band">${clock}<div class="date">${t.date}</div></div><div class="row">${ws.slice(0,3).map(n=>W(n,true)).join('')}</div></div>`;
+    return `<div class="${lc}" ${st}>${L2.map(c=>c==='c'?ck:c==='g'?`<div class="grid4">${ws.slice(0,4).map(n=>W(n,true)).join('')}</div>`:W(ws[c],(f!=='focus'&&f!=='trio')||(lo.tile&&lo.tile!=='filled'))).join('')}</div>`;}
   return `<div class="${cls.join(' ')} col" ${st}>${clock}<div class="date">${t.date}</div></div>`;
 }
 
 // Hero demo, the "recording"
 const SEQ=[
-  {face:'trio',look:'brass',l:'claude',r:'tasks',label:'Trio: Claude usage and agent tasks'},
-  {face:'trio',look:'brass',l:'gemini',r:'maps',label:'Trio: Gemini and Maps'},
-  {face:'duo',look:'brass',w:'chatgpt',label:'Clock and one widget: ChatGPT limits'},
-  {face:'monolith',look:'brass',label:'Monolith, Brass'},
-  {face:'trio',look:'editorial',l:'calendar',r:'claude',label:'Trio: calendar and Claude, Editorial look'},
-  {face:'duo',look:'arctic',w:'weather',label:'Clock and one widget: weather, Arctic look'},
-  {face:'monolith',look:'neon',label:'Look: Neon'},
-  {face:'trio',look:'brass',l:'chatgpt',r:'gemini',label:'Trio: ChatGPT and Gemini'},
-  {face:'dial',look:'forest',label:'Dial, Forest'},
-  {face:'trio',look:'neon',l:'claude',r:'maps',night:true,label:'Night mode, 2 a.m.'}
+  {face:'trio',look:'brass',ws:['claude','tasks'],label:'Trio: Claude usage and agent tasks'},
+  {face:'quad',look:'brass',ws:['claude','chatgpt','gemini','maps'],label:'Quad: Claude, ChatGPT, Gemini and Maps'},
+  {face:'focus',look:'brass',ws:['chatgpt'],label:'Focus: the clock beside one big widget'},
+  {face:'wide',look:'editorial',ws:['calendar','claude'],label:'Wide, Editorial look'},
+  {face:'banner',look:'brass',ws:['calendar','chatgpt','weather'],lo:{corners:'soft'},label:'Banner: a clock strip over three stacks'},
+  {face:'mirror',look:'arctic',ws:['gemini','maps'],lo:{tile:'outline'},label:'Mirror, outline tiles, Arctic look'},
+  {face:'monolith',look:'neon',label:'Monolith, Neon look'},
+  {face:'trio',look:'brass',ws:['chatgpt','gemini'],lo:{tile:'clear',spacing:'roomy'},label:'Trio, clear tiles, roomy spacing'},
+  {face:'quad',look:'brass',ws:['claude','chatgpt','maps','weather'],night:true,label:'Night mode, 2 a.m.'}
 ];
 const DUR=4200, reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let step=0,paused=reduce.matches,timer=null;
@@ -744,22 +777,23 @@ drawRail();
 const rail=$('#rail');
 const by=d=>rail.scrollBy({left:d*rail.firstElementChild.getBoundingClientRect().width+d*20,behavior:reduce.matches?'auto':'smooth'});
 $('#prev').addEventListener('click',()=>by(-1));$('#next').addEventListener('click',()=>by(1));
-rail.tabIndex=0;rail.setAttribute('aria-label','Clock faces');
+rail.tabIndex=0;rail.setAttribute('aria-label','Layouts');
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
 
 // Looks picker
-const state={look:'brass',face:'monolith',glow:null,bg:null};
+const state={look:'brass',face:'trio',glow:null,bg:null,tile:'filled'};
 $('#looksGrid').innerHTML=LOOKS.map(l=>`<button class="look" data-look="${l.id}" aria-pressed="${l.id==='brass'}"><div class="phone"><div class="screen" data-lk="${l.id}"></div></div><p><b>${l.name}</b>${l.note}</p></button>`).join('');
-function drawLooks(){document.querySelectorAll('[data-lk]').forEach(s=>{const l=LOOKS.find(x=>x.id===s.dataset.lk);s.innerHTML=face({look:l.id,face:l.face||'monolith'})});$('#lookScreen').innerHTML=face(state)}
+function drawLooks(){document.querySelectorAll('[data-lk]').forEach(s=>{const l=LOOKS.find(x=>x.id===s.dataset.lk);s.innerHTML=face({look:l.id,face:l.face||'monolith'})});$('#lookScreen').innerHTML=face({...state,lo:{tile:state.tile}})}
 function seg(el,opts,key){el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('');
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;state[key]=key==='face'?v:(key==='glow'?+v:v);syncSeg();drawLooks()})}
-seg($('#segFace'),FACES.map(f=>[f.id,f.name]),'face');
+seg($('#segFace'),FACES.filter(f=>['trio','monolith','focus','quad','dial'].includes(f.id)).map(f=>[f.id,f.name]),'face');
 seg($('#segGlow'),[[0,'Off'],[1,'Soft'],[2,'Neon']],'glow');
 seg($('#segBg'),[['','Black'],['halo','Halo'],['horizon','Horizon']],'bg');
-function syncSeg(){const L=LOOKS.find(l=>l.id===state.look);const cur={face:state.face,glow:String(state.glow??L.glow),bg:state.bg??L.bg};
-  for(const [id,k] of [['#segFace','face'],['#segGlow','glow'],['#segBg','bg']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(cur[k]))));
+seg($('#segTile'),[['filled','Filled'],['outline','Outline'],['clear','Clear']],'tile');
+function syncSeg(){const L=LOOKS.find(l=>l.id===state.look);const cur={face:state.face,glow:String(state.glow??L.glow),bg:state.bg??L.bg,tile:state.tile};
+  for(const [id,k] of [['#segFace','face'],['#segGlow','glow'],['#segBg','bg'],['#segTile','tile']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(cur[k]))));
   document.querySelectorAll('.look').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===state.look)))}
-$('#looksGrid').addEventListener('click',e=>{const b=e.target.closest('.look');if(!b)return;const L=LOOKS.find(l=>l.id===b.dataset.look);Object.assign(state,{look:L.id,face:L.face||'monolith',glow:null,bg:null});syncSeg();drawLooks()});
+$('#looksGrid').addEventListener('click',e=>{const b=e.target.closest('.look');if(!b)return;const L=LOOKS.find(l=>l.id===b.dataset.look);Object.assign(state,{look:L.id,glow:null,bg:null});syncSeg();drawLooks()});
 syncSeg();drawLooks();
 
 // Night slider

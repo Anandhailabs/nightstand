@@ -5,7 +5,8 @@ Nightstand is a free, open source (Apache-2.0) StandBy style bedside clock for A
 ## Key facts
 - Price: free, no ads, no account, no tracking. Optional pay what you like.
 - Android 8.0 or later. No root needed.
-- 5 clock faces (Monolith, Stack, Dial, Dual, Trio) and 8 looks.
+- 10 layouts: Trio, Wide, Mirror, Focus, Quad and Banner show widgets beside the clock; Monolith, Dial, Stack and Dual are clock first. Up to 4 widget stacks, 8 looks.
+- Layout options: clock width, spacing, tile style (filled, outline, clear), corners, show or hide the date.
 - Built with React Native (Expo) and small Kotlin modules.
 - Google Play: coming soon.
 
