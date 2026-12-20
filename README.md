@@ -65,4 +65,4 @@ The landing page lives in `docs/` (one HTML file, no build step) and is served a
 2. Production branch `main`, framework preset **None**, build command empty, build output directory `docs`.
 3. After the first deploy, **Custom domains → Set up a custom domain → `nightstand.ibuildandship.com`**. Cloudflare adds the DNS record itself because the zone is on Cloudflare.
 
-Release sign-ups post to `/api/signup`, a Pages Function in `functions/api/signup.js` that writes to a Cloudflare D1 database. Create the database, run `functions/schema.sql` on it, then add a D1 binding named `DB` under Pages > Settings > Bindings and redeploy.
+Sign-ups and pay what you like use the shared ibuildandship Supabase project (`signups` and `payments` tagged `product = nightstand`, orders via the `create-order` Edge Function and Razorpay). Settings live in the `CONFIG` object at the top of the page script. Set `playLive: true` and `playUrl` once the Play listing is public.

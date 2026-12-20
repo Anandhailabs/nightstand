@@ -11,6 +11,9 @@
 <meta property="og:image" content="https://nightstand.ibuildandship.com/thumb.png">
 <meta property="og:url" content="https://nightstand.ibuildandship.com/">
 <link rel="canonical" href="https://nightstand.ibuildandship.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Nightstand","url":"https://nightstand.ibuildandship.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Android 8.0 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/Anandhailabs/nightstand","description":"A free, open source StandBy style bedside clock for Android. Turns a charging phone into a clock with widgets, photos and a red night mode.","featureList":["5 clock faces","8 looks","Red night mode","Widgets","Photo frame","No ads, no tracking"],"author":{"@type":"Person","name":"Anandh","url":"https://www.linkedin.com/in/anandhrajan"}},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Nightstand free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is open source under Apache-2.0 with no ads and no paid tier."}},{"@type":"Question","name":"When is it on Google Play?","acceptedAnswer":{"@type":"Answer","text":"Soon. Sign up on the page or watch the GitHub repository to hear the day it is live."}}]}]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Nightstand turns any charging Android phone into a calm bedside clock with widgets, photos and a red night mode. Free and open source.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -273,6 +276,14 @@ input[type=email]{flex:1 1 240px;min-height:52px;border-radius:var(--r-md);borde
 input[type=email]::placeholder{color:var(--g500)}
 .msg{flex-basis:100%;font-size:15px;color:var(--muted);min-height:1.5em}
 .msg.ok{color:var(--ink)}
+#payDlg{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(24px,4vw,40px);max-width:440px;width:calc(100% - 32px)}
+#payDlg::backdrop{background:oklch(0% 0 0/.7)}
+#payDlg h3{font:800 34px/1 var(--num);color:var(--clock);margin:0 0 10px}
+#payDlg .amt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 14px}
+#payDlg .amt button{min-height:48px;border-radius:var(--r-md);border:1px solid var(--strong);background:transparent;color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+#payDlg .amt button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#payDlg input{width:100%;min-height:48px;margin-top:6px;padding:0 14px;border-radius:var(--r-md);border:1px solid var(--strong);background:var(--bg);color:var(--ink);font:16px var(--sans)}
+#payDlg .ctas{margin-top:8px}
 .small{font-size:14px;color:var(--muted)}
 
 /* FAQ */
@@ -449,13 +460,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="ctas">
         <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg>Star Nightstand<span class="count" data-stars></span></a>
         <a class="btn" href="https://github.com/Anandhailabs/nightstand/issues" rel="noopener">Request a feature</a>
-        <a class="btn" id="payBtn" href="#" rel="noopener" target="_blank" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>Pay what you like</a>
+        <a class="btn" id="payBtn" href="#pay" data-pay hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>Pay what you like</a>
       </div>
       <ol class="steps">
         <li>Star the repo so it shows up for others.</li>
         <li>Watch releases to get each new APK the day it lands.</li>
         <li>Pick an issue, or add a face or a look of your own.</li>
-        <li id="payStep" hidden>Like it? <a id="payLink" href="#" rel="noopener" target="_blank">Pay what you like</a>. Any amount keeps it free and ad free.</li>
+        <li id="payStep" hidden>Like it? <a id="payLink" href="#pay" data-pay>Pay what you like</a>. Any amount keeps it free and ad free.</li>
         <li>Say hi or share feedback with the maker on <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">LinkedIn</a>.</li>
       </ol>
     </div>
@@ -465,6 +476,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
   </div>
 </section>
+
+<dialog id="payDlg" aria-labelledby="payT">
+  <form method="dialog">
+    <h3 id="payT">Pay what you like</h3>
+    <p class="small">Nightstand stays free and ad free. Any amount helps pay for the time that goes into it.</p>
+    <div class="amt" role="group" aria-label="Amount"><button type="button" data-v="49" aria-pressed="false">₹49</button><button type="button" data-v="99" aria-pressed="true">₹99</button><button type="button" data-v="199" aria-pressed="false">₹199</button><button type="button" data-v="499" aria-pressed="false">₹499</button></div>
+    <label class="small" for="payAmt">Or your own amount (₹)</label>
+    <input id="payAmt" type="number" inputmode="numeric" min="10" max="50000" value="99">
+    <p class="msg" aria-live="polite"></p>
+    <div class="ctas"><button class="btn primary" type="submit">Continue to pay</button><button class="btn" type="button" id="payClose">Not now</button></div>
+  </form>
+</dialog>
+<p id="thanks" class="wrap msg ok" hidden style="text-align:center;padding:24px 0">Thank you. That means a lot.</p>
 
 <section id="signup" style="padding-top:0">
   <div class="wrap">
@@ -500,11 +524,41 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <script>
 {
 const REPO='Anandhailabs/nightstand';
-// Sign-ups post to a Cloudflare Pages Function (functions/api/signup.js) backed by D1.
-const SIGNUP_API='/api/signup';
-// Razorpay "pay what you like" page. Leave empty to hide the button.
-const PAY_URL='';
-if(PAY_URL){for(const id of ['payBtn','payLink']){const a=document.getElementById(id);a.href=PAY_URL}document.getElementById('payBtn').hidden=false;document.getElementById('payStep').hidden=false}
+// One config object, same shape as the other ibuildandship pages.
+// supabaseKey is the public publishable key: safe in the browser. Everything secret lives in Edge Function secrets.
+const CONFIG={
+  product:'nightstand',
+  supabaseUrl:'https://xzdntxfgfxrehetkreno.supabase.co',
+  supabaseKey:'sb_publishable_F89z3GqB8Mirj5AK8eoIKA_m7tRFO96',
+  playLive:false,          // true once the Play listing is public
+  playUrl:'',              // Play listing URL
+};
+const FN=n=>CONFIG.supabaseUrl+'/functions/v1/'+n;
+// Google Play switch
+if(CONFIG.playLive&&CONFIG.playUrl){const li=document.querySelector('.facts .play');li.innerHTML='<a href="'+CONFIG.playUrl+'" rel="noopener">Get it on Google Play</a>'}
+// Pay what you like: shown only when create-order reports Razorpay is switched on.
+(async()=>{try{
+  const r=await fetch(FN('create-order'),{headers:{apikey:CONFIG.supabaseKey}});const c=await r.json();
+  if(!c.payments)return;
+  document.getElementById('payBtn').hidden=false;document.getElementById('payStep').hidden=false;
+}catch(e){}})();
+function loadRzp(){return window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+const payDlg=document.getElementById('payDlg');
+document.querySelectorAll('[data-pay]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();payDlg.showModal()}));
+payDlg.querySelectorAll('.amt button').forEach(b=>b.addEventListener('click',()=>{payDlg.querySelector('#payAmt').value=b.dataset.v;payDlg.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+payDlg.querySelector('#payClose').addEventListener('click',()=>payDlg.close());
+payDlg.querySelector('form').addEventListener('submit',async e=>{
+  e.preventDefault();const m=payDlg.querySelector('.msg');const inr=Math.round(Number(payDlg.querySelector('#payAmt').value));
+  if(!(inr>=10&&inr<=50000)){m.textContent='Pick an amount from ₹10 to ₹50,000.';return}
+  m.textContent='Opening checkout...';
+  try{
+    const r=await fetch(FN('create-order'),{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey},body:JSON.stringify({kind:'support',product:CONFIG.product,amount_inr:inr})});
+    const o=await r.json();if(!r.ok)throw new Error(o.error||'order');
+    await loadRzp();payDlg.close();m.textContent='';
+    new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Nightstand',description:'Pay what you like',theme:{color:'#d9a441'},notes:{product:CONFIG.product},
+      handler:()=>{const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'})}}).open();
+  }catch(err){m.textContent='Checkout did not open. Please try again in a minute.'}
+});
 
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
@@ -661,7 +715,7 @@ $('#form').addEventListener('submit',async e=>{
   $('#go').disabled=true;msg.textContent='Saving...';
   let ok=false;
   try{
-    if(!window.claude?.use){const r=await fetch(SIGNUP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em.toLowerCase(),source:'landing'})});ok=r.ok}
+    if(!window.claude?.use){const r=await fetch(CONFIG.supabaseUrl+'/rest/v1/signups',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey,Prefer:'return=minimal'},body:JSON.stringify({email:em.toLowerCase(),product:CONFIG.product,local_time:new Date().toString().slice(0,40)})});ok=r.ok}
     else if(window.claude?.use){const db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]);
       if(db){await db.doc('signups/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^a-z0-9]/gi,'')).set({email:em,at:new Date().toISOString()});ok=true}}
   }catch(err){ok=false}

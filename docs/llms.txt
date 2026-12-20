@@ -1,0 +1,16 @@
+# Nightstand
+
+Nightstand is a free, open source (Apache-2.0) StandBy style bedside clock for Android. Put a charging phone on its side and it becomes a calm clock with widgets, photos and a red night mode that keeps the room dark.
+
+## Key facts
+- Price: free, no ads, no account, no tracking. Optional pay what you like.
+- Android 8.0 or later. No root needed.
+- 5 clock faces (Monolith, Stack, Dial, Dual, Trio) and 8 looks.
+- Built with React Native (Expo) and small Kotlin modules.
+- Google Play: coming soon.
+
+## Links
+- Website: https://nightstand.ibuildandship.com/
+- Source code: https://github.com/Anandhailabs/nightstand
+- Design system: https://nightstand.ibuildandship.com/design-system.html
+- Maker: https://www.linkedin.com/in/anandhrajan
