@@ -152,6 +152,28 @@ nav .btn{min-height:40px;padding:0 14px;font-size:15px}
 .tile .dots{position:absolute;right:3cqh;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.6cqh}
 .tile .dots i{width:1.6cqh;height:1.6cqh;border-radius:50%;background:var(--g700)}
 .tile .dots i:first-child{background:var(--g300)}
+.wc{flex:1 1 0;height:86cqh;border-radius:9cqh;background:oklch(96% .004 80);color:oklch(22% .006 80);padding:6cqh 5.5cqh;display:flex;flex-direction:column;gap:4cqh;font:400 4.6cqh/1.25 var(--sans);position:relative;overflow:hidden}
+.wc .wh{display:flex;align-items:center;gap:2.4cqh;font:600 6cqh/1 var(--sans)}
+.wc .spark{color:oklch(64% .15 40);font-size:7cqh}.wc .rf{margin-left:auto;color:oklch(55% .01 80);font-weight:400}
+.wc .dotc{width:6cqh;height:6cqh;border-radius:50%;background:oklch(64% .15 40)}
+.rings{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center}
+.rings>div{display:grid;justify-items:center;gap:1.6cqh;color:oklch(40% .01 80)}.rings small{color:oklch(55% .01 80)}
+.ring{width:20cqh;height:20cqh;border-radius:50%;display:grid;place-items:center;background:conic-gradient(oklch(58% .17 255) calc(var(--v)*1%),oklch(82% .005 80) 0);position:relative;font-style:normal}
+.ring::before{content:"";position:absolute;inset:2.2cqh;border-radius:50%;background:oklch(96% .004 80)}
+.ring em{position:relative;font:700 4.4cqh/1 var(--sans);color:oklch(22% .006 80);font-style:normal}
+.tasks ul{list-style:none;margin:0;padding:0;display:grid;gap:3.4cqh}
+.tasks li{display:flex;gap:2.4cqh;align-items:flex-start;font-weight:600}
+.tasks li span{display:grid;gap:.6cqh}.tasks small{font-weight:400}
+.tasks .ni{color:oklch(52% .12 70)}.tasks .rr{color:oklch(52% .14 150)}
+.tasks i{flex:none;width:5.4cqh;height:5.4cqh;border-radius:1.6cqh;display:grid;place-items:center;font:700 3.4cqh/1 var(--sans);font-style:normal}
+.tasks i.q{background:oklch(90% .07 85);color:oklch(48% .12 70)}.tasks i.ok{background:oklch(92% .05 150);box-shadow:inset 0 0 0 .7cqh oklch(62% .14 150);border-radius:50%}
+.tasks .more{color:oklch(52% .12 70);margin-top:auto}
+.wc .pg{position:absolute;right:2cqh;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.4cqh}.wc .pg i{width:1.3cqh;height:1.3cqh;border-radius:50%;background:oklch(80% .005 80)}.wc .pg i:first-child{height:3.4cqh;border-radius:1cqh;background:oklch(45% .01 80)}
+.dn .wc,.night .d .wc{background:var(--e950)!important;color:var(--e500)!important}
+.dn .wc *,.night .d .wc *{color:var(--e500)!important;background-color:transparent}
+.dn .ring,.night .d .ring{background:conic-gradient(var(--e500) calc(var(--v)*1%),var(--e900) 0)!important}.dn .ring::before,.night .d .ring::before{background:var(--e950)}
+.dn .wc .dotc,.night .d .wc .dotc,.dn .tasks i,.night .d .tasks i{background:var(--e900)!important;box-shadow:none}
+.dn .wc .pg i,.night .d .wc .pg i{background:var(--e900)!important}
 .trio.f-future .t{font-size:19cqh}.trio.f-terminal .t{font-size:20cqh}.trio.f-editorial .t,.trio.f-soft .t{font-size:28cqh}
 .dual.f-future .t{font-size:20cqh}.dual.f-terminal .t{font-size:21cqh}.dual.f-editorial .t,.dual.f-soft .t{font-size:30cqh}
 .trio .mid{flex:1.5 1 0;display:flex;flex-direction:column;align-items:center}
@@ -374,7 +396,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="pips" id="pips"></div>
       <button id="demoBtn" aria-label="Pause the demo">Pause</button>
     </div>
-    <p class="honest">Live demo running in your browser, at your local time. A recording from a real phone is coming soon.</p>
+    <p class="honest">Live demo running in your browser, at your local time. Widgets shown with sample data.</p>
   </div>
 </header>
 
@@ -659,14 +681,14 @@ function face(o){
   if(f==='stack') return `<div class="${cls.join(' ')} stk" ${st}><div class="t"><span>${t.h}</span><span>${t.m}</span></div></div>`;
   if(f==='dial') return `<div class="${cls.join(' ')} dial" ${st}>${dialSvg(t)}<div><div class="big">${t.dd} ${t.dw}</div><div class="date" style="text-align:left">${t.date}</div></div></div>`;
   if(f==='dual') return `<div class="${cls.join(' ')} dual" ${st}><div class="c">${clock}<div class="lbl">Home</div></div><div class="c"><div class="t">${tokyo().replace(':','<span class="sep">:</span>')}</div><div class="lbl">Tokyo</div></div></div>`;
-  if(f==='trio') return `<div class="${cls.join(' ')} trio" ${st}><div class="tile"><span>Claude</span><span class="big">62%</span><span>Resets in 2h 10m</span><span class="dots"><i></i><i></i><i></i></span></div><div class="mid">${clock}<div class="date">${t.date}</div></div><div class="tile"><span>Codex</span><span class="big acc">38%</span><span>Resets in 4h 45m</span><span class="dots"><i></i><i></i></span></div></div>`;
+  if(f==='trio') return `<div class="${cls.join(' ')} trio" ${st}><div class="wc wuse"><div class="wh"><b class="spark">✳</b>Claude<span class="rf">↻</span></div><div class="rings"><div><i class="ring" style="--v:18"><em>18%</em></i><span>Current session</span><small>4h</small></div><div><i class="ring" style="--v:47"><em>47%</em></i><span>Weekly</span><small>3d</small></div></div><span class="pg"><i></i><i></i></span></div><div class="mid">${clock}<div class="date">${t.date}</div></div><div class="wc tasks"><div class="wh"><b class="dotc"></b>Agent tasks</div><ul><li><i class="q">?</i><span>Fix widget refresh<small class="ni">Needs input</small></span></li><li><i class="ok"></i><span>Write release notes<small class="rr">Ready for review</small></span></li><li><i class="ok"></i><span>Add the Paper look<small class="rr">Ready for review</small></span></li></ul><small class="more">2 more need you</small><span class="pg"><i></i><i></i><i></i></span></div></div>`;
   return `<div class="${cls.join(' ')} col" ${st}>${clock}<div class="date">${t.date}</div></div>`;
 }
 
 // Hero demo, the "recording"
 const SEQ=[
-  {face:'monolith',look:'brass',label:'Monolith, Brass'},
   {face:'trio',look:'brass',label:'Trio with AI usage widgets'},
+  {face:'monolith',look:'brass',label:'Monolith, Brass'},
   {face:'monolith',look:'neon',label:'Look: Neon'},
   {face:'dial',look:'forest',label:'Dial, Forest'},
   {face:'monolith',look:'sunset',label:'Look: Sunset'},
