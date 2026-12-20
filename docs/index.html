@@ -84,16 +84,29 @@ nav .btn{min-height:40px;padding:0 14px;font-size:15px}
 .hero h1{font-size:clamp(42px,5.4vw,78px);max-width:13ch;font-weight:700;line-height:1}
 .herogrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(32px,5vw,72px)!important}
 @media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
-.eyebrow{color:var(--accent);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}
-.herophoto{margin:0;position:relative;border-radius:var(--r-xl);overflow:hidden;box-shadow:0 40px 120px -40px color-mix(in oklch,var(--accent) 45%,transparent),inset 0 0 0 1px var(--line)}
+.eyebrow{color:var(--accent);font-weight:600;font-size:17px;margin:0 0 14px}
+.herophoto{margin:0;position:relative;border-radius:var(--r-xl);overflow:hidden;box-shadow:0 24px 60px -30px oklch(0% 0 0/.8),inset 0 0 0 1px var(--line)}
 .herophoto img,.herophoto video{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
-.herophoto .sound{position:absolute;right:16px;bottom:16px;background:oklch(10% .005 80/.78);backdrop-filter:blur(8px);color:var(--ink);border:0;font:600 14px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
-.herophoto figcaption{position:absolute;left:16px;bottom:16px;background:oklch(10% .005 80/.78);backdrop-filter:blur(8px);color:var(--ink);font:600 14px var(--sans);padding:8px 14px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.herophoto .sound{position:absolute;right:16px;top:16px;background:oklch(10% .005 80/.78);backdrop-filter:blur(8px);color:var(--ink);border:0;font:600 14px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.herophoto figcaption{position:absolute;left:16px;top:16px;background:oklch(10% .005 80/.78);backdrop-filter:blur(8px);color:var(--ink);font:600 14px var(--sans);padding:8px 14px;border-radius:999px;display:flex;align-items:center;gap:8px}
 .herophoto .dot{width:8px;height:8px;border-radius:50%;background:oklch(75% .17 145);box-shadow:0 0 0 4px oklch(75% .17 145/.2)}
 .scenelabel{margin-top:clamp(48px,7vw,88px);color:var(--muted);font-size:15px;text-align:center}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero .lede{margin-top:20px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.heroform{margin-top:14px;max-width:520px}
+.heroform input[type=email]{flex:1 1 200px}
+.heroform .msg{min-height:0}
+.starwhy{margin-top:10px;font-size:15px;color:var(--muted)}
+.dsnote{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.dsnote h3{margin:0 0 8px}.dsnote p{color:var(--muted);font-size:16px;max-width:52ch}
+#faces .panel{margin-top:clamp(40px,6vw,72px)}
+@media(max-width:900px){
+ .herogrid{gap:0!important}.herotext{display:contents}
+ .herotext>*{order:3}.herotext .eyebrow,.hero h1{order:1}
+ .herophoto{order:2;margin:22px 0 4px}
+ .facts li:nth-child(n+3){display:none}
+}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;color:var(--muted);font-size:15px;list-style:none;padding:0}
 .facts li.play{color:var(--ink);font-weight:600}
 .facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
@@ -390,7 +403,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Nightstand home"><i></i>Nightstand</a>
     <div class="links">
-      <a href="#faces">Layouts</a><a href="#looks">Looks</a><a href="#ai">AI usage</a><a href="#night">Night mode</a><a href="#system">Design system</a><a href="#oss">Open source</a>
+      <a href="#ai">AI usage</a><a href="#faces">Layouts</a><a href="#looks">Looks</a><a href="#night">Night mode</a><a href="#oss">Open source</a><a href="design-system.html">Design system</a>
     </div>
     <button class="nt" id="nightToggle" aria-pressed="false" title="Preview the page in night mode"><b></b><span>Night</span></button>
     <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener">
@@ -401,14 +414,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <header class="hero" id="top">
   <div class="wrap herogrid">
-    <div>
-      <p class="eyebrow">StandBy for Android, built for the AI era</p>
+    <div class="herotext">
+      <p class="eyebrow">Open source StandBy for Android</p>
       <h1>Your AI limits, <em>always in sight</em>.</h1>
-      <p class="lede">Stand your charging Android phone on its side and it becomes a big, calm clock with live widget stacks beside it. Watch Claude, Codex and Gemini usage, reset times, weather and your calendar at a glance, without unlocking anything. Free and open source.</p>
+      <p class="lede">Your charging phone becomes a calm bedside clock with live widgets beside it. See Claude, Codex and Gemini limits without unlocking.</p>
       <div class="ctas">
         <a class="btn primary gh" href="https://github.com/Anandhailabs/nightstand" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Star on GitHub<span class="count" data-stars></span></a>
-        <a class="btn" href="#signup">Get notified at launch</a>
-      </div>
+        </div>
+      <p class="starwhy">Stars help other Android owners find it before the Play Store launch.</p>
+      <form class="heroform" data-signup novalidate>
+        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address for launch updates" required>
+        <button class="btn" type="submit">Notify me at launch</button>
+        <p class="msg" aria-live="polite"></p>
+      </form>
       <ul class="facts"><li class="play">Coming soon to Google Play</li><li>Free forever, Apache-2.0</li><li>Works with any Android widget</li><li>No root needed</li></ul>
     </div>
     <figure class="herophoto"><video id="promo" src="media/promo.mp4" poster="media/promo-poster.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Short film: an old phone becomes a bedside clock with Claude, Codex and Gemini usage widgets, then turns red at night"></video><figcaption><span class="dot"></span>A day with Nightstand</figcaption><button class="sound" id="soundBtn" type="button" aria-pressed="false">Sound on</button></figure>
@@ -441,6 +459,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </div>
 
+<section id="ai" style="border-top:1px solid var(--line)">
+  <div class="wrap aigrid">
+    <div class="rv">
+      <h2>Keep an eye on your AI usage.</h2>
+      <p class="lede" style="margin-top:20px">Put all your LLM usage widgets in one stack beside the clock: Claude, ChatGPT and Codex, Gemini or any quota meter you have installed. Need something no app offers? Describe it to Claude, which builds custom Android home screen widgets, and drop the result into Nightstand. It hosts real Android widgets, so anything you build or install shows up here, live, while the phone charges.</p>
+      <ul class="aifacts"><li>Any Android widget, from any app</li><li>Custom widgets you build with Claude, made for your needs</li><li>Two stacks, swipe through each</li><li>Glance at limits and reset times without unlocking</li></ul>
+    </div>
+    <figure class="rv aiphoto"><img src="media/ai-usage-2.webp" alt="A phone on a wooden stand beside a laptop showing a clock with Claude API token spend and Codex request widgets" loading="lazy" width="1344" height="756"></figure>
+</div>
+  </div>
+</section>
+
 <section id="asked" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <div class="head rv">
@@ -464,6 +494,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
     <div class="rail" id="rail"></div>
     <div class="railnav"><button id="prev" aria-label="Previous layout">&#8592;</button><button id="next" aria-label="Next layout">&#8594;</button></div>
+    <div class="panel" id="panel"></div>
   </div>
 </section>
 
@@ -507,27 +538,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="features">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Everything a good bedside clock should do.</h2>
-      <p class="lede">Built only on supported Android APIs: a screen saver plus a widget host. No root, no hacks, nothing that breaks with the next update.</p>
-    </div>
-    <div class="panel" id="panel"></div>
-  </div>
-</section>
 
-<section id="ai" style="padding-top:0">
-  <div class="wrap aigrid">
-    <div class="rv">
-      <h2>Keep an eye on your AI usage.</h2>
-      <p class="lede" style="margin-top:20px">Put all your LLM usage widgets in one stack beside the clock: Claude, ChatGPT and Codex, Gemini or any quota meter you have installed. Need something no app offers? Describe it to Claude, which builds custom Android home screen widgets, and drop the result into Nightstand. It hosts real Android widgets, so anything you build or install shows up here, live, while the phone charges.</p>
-      <ul class="aifacts"><li>Any Android widget, from any app</li><li>Custom widgets you build with Claude, made for your needs</li><li>Two stacks, swipe through each</li><li>Glance at limits and reset times without unlocking</li></ul>
-    </div>
-    <figure class="rv aiphoto"><img src="media/ai-usage-2.webp" alt="A phone on a wooden stand beside a laptop showing a clock with Claude API token spend and Codex request widgets" loading="lazy" width="1344" height="756"></figure>
-</div>
-  </div>
-</section>
 
 <section style="padding-top:0">
   <div class="wrap">
@@ -539,28 +550,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="system" style="border-top:1px solid var(--line)">
-  <div class="wrap ds">
-    <div class="rv">
-      <h2>Built on a real design system.</h2>
-      <p class="lede" style="margin-top:20px">Every colour, size and component on this page and in the app comes from one shared system: tokens for three themes, two typefaces chosen for half-awake reading, and 17 components with every state drawn. Contributors build with the same parts, so the app stays consistent as it grows.</p>
-      <div class="chips" id="chips"></div>
-      <div class="ctas"><a class="btn" href="design-system.html">Browse the design system</a></div>
-    </div>
-    <div class="rv">
-      <div class="k"><b>Brass</b><span>Day accent, hue 80</span></div>
-      <div class="ramp" id="rBrass"></div>
-      <div class="k"><b>Ember</b><span>Night only, hue 29</span></div>
-      <div class="ramp" id="rEmber"></div>
-      <div class="k"><b>Graphite</b><span>Warm neutrals</span></div>
-      <div class="ramp" id="rGraph"></div>
-      <div class="spec2">
-        <div><div class="aa">10:42</div><p class="small" style="margin-top:12px">Big Shoulders Display. Condensed, after Chicago signage, so four digits fill a landscape screen.</p></div>
-        <div><div class="ab">Il1 O0</div><p class="small" style="margin-top:12px">Atkinson Hyperlegible Next. Drawn for low-vision readers, so no letter is mistaken at 2 a.m.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="oss" class="oss" style="border-top:1px solid var(--line)">
   <div class="wrap ossgrid">
@@ -580,6 +569,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <li>Say hi or share feedback with the maker on <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">LinkedIn</a>.</li>
       </ol>
       <div class="maker"><img src="media/founder.webp" alt="Anandh, the maker of Nightstand" loading="lazy" width="96" height="96"><p>Hi, I'm Anandh. I build Nightstand in the open and read every issue. <a href="https://www.linkedin.com/in/anandhrajan" rel="noopener">Say hi on LinkedIn</a>.</p></div>
+      <div class="dsnote"><h3>Built on a real design system</h3><p>Every colour, type size and component here and in the app comes from one shared system, so contributors build with the same parts.</p><div class="ctas" style="margin-top:16px"><a class="btn" href="design-system.html">Browse the design system</a></div></div>
     </div>
     <div class="rv">
       <a class="bigstar" href="https://github.com/Anandhailabs/nightstand" rel="noopener" style="text-decoration:none" aria-label="Star Nightstand on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><span id="bigStars">Star</span></a>
@@ -608,7 +598,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <h2>Know when it lands on Google Play.</h2>
         <p class="lede" style="margin-top:16px">The code is open today. Leave your email and we will send one note when Nightstand is on the Play Store, and one for each big update. Nothing else.</p>
       </div>
-      <form id="form" novalidate>
+      <form id="form" data-signup novalidate>
         <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
         <button class="btn primary" type="submit" id="go">Notify me</button>
         <p class="msg" id="msg" aria-live="polite"></p>
@@ -646,7 +636,7 @@ const CONFIG={
 };
 // Hero film: sound toggle, and no autoplay for reduced motion.
 {const v=document.getElementById('promo'),sb=document.getElementById('soundBtn');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;const sb=document.getElementById('soundBtn');if(sb)sb.hidden=true}
  sb.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play();sb.textContent=v.muted?'Sound on':'Sound off';sb.setAttribute('aria-pressed',String(!v.muted))});}
 const FN=n=>CONFIG.supabaseUrl+'/functions/v1/'+n;
 // Google Play switch
@@ -817,19 +807,10 @@ $('#panel').innerHTML=FEAT.map((f,i)=>`<div class="rv"><span class="n">${pad(i+1
 const USES=[
   ['use-bedside','Bedside','Check the time without picking up the phone or getting hit by a white screen. Red light only.','A phone on a wooden nightstand showing a red clock at night'],
   ['use-desk','Desk','A glanceable dashboard while you work: the next meeting, the weather, your AI usage.','A phone on a stand beside a laptop showing a clock with weather and alarm tiles'],
-  ['use-kitchen','Kitchen','Morning coffee with the time in big brass numbers across the counter.','A phone leaning on a kitchen counter showing a brass clock while coffee brews'],
-  ['use-reading','Reading nook','A soft clock beside the book, so one more chapter does not become five.','A phone on a side table next to an armchair and an open book'],
-  ['use-oldphone','Record shelf','Neon on the shelf next to the speakers. Pick any of eight looks to match the room.','A phone on a record shelf showing a neon clock'],
   ['drawer','That old phone','The one in the drawer. Give it a charger and a stand and it becomes a clock worth keeping.','An old phone lying in a drawer with cables']
 ];
 $('#uses').innerHTML=USES.map(u=>`<figure class="use rv"><img src="media/${u[0]}.webp" alt="${u[3]}" loading="lazy" width="1248" height="832"><figcaption><h3>${u[1]}</h3><p>${u[2]}</p></figcaption></figure>`).join('');
 
-// Design system swatches from tokens
-const ramp=(h,c,arr)=>arr.map(([l,k])=>`<i style="background:oklch(${l}% ${k} ${h})"></i>`).join('');
-$('#rBrass').innerHTML=ramp(80,0,[[97,.02],[93,.045],[87,.075],[80,.1],[73,.12],[65,.125],[56,.11],[47,.095],[29,.055]]);
-$('#rEmber').innerHTML=ramp(29,0,[[95,.025],[89,.05],[80,.09],[72,.14],[66,.17],[60,.19],[52,.19],[42,.165],[24,.09]]);
-$('#rGraph').innerHTML=ramp(80,0,[[97,.005],[88,.009],[80,.01],[69,.011],[58,.011],[47,.01],[37,.01],[27,.009],[13,.006]]);
-$('#chips').innerHTML=['ClockFace','WidgetStack','GlanceTile','StylePresets','ChargingBadge','PhotoFrame','FaceCard','Switch','Slider','SegmentedControl','PermissionBanner','Dialog','+5 more'].map(c=>`<span>${c}</span>`).join('');
 
 // FAQ
 const FAQ=[
@@ -857,22 +838,22 @@ fetch('https://api.github.com/repos/'+REPO).then(r=>r.ok?r.json():null).then(j=>
 // Copy
 $('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('git clone https://github.com/Anandhailabs/nightstand\ncd nightstand && npm install\nnpx expo run:android');e.target.textContent='Copied'}catch(err){e.target.textContent='Select and copy'}setTimeout(()=>e.target.textContent='Copy',2000)});
 
-// Sign-up
-$('#form').addEventListener('submit',async e=>{
+// Sign-up (hero and footer forms)
+document.querySelectorAll('form[data-signup]').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const em=$('#email').value.trim(),msg=$('#msg');msg.className='msg';
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Enter an email address like you@example.com.';$('#email').focus();return}
-  $('#go').disabled=true;msg.textContent='Saving...';
+  const inp=f.querySelector('input[type=email]'),btn=f.querySelector('button[type=submit]'),msg=f.querySelector('.msg'),em=inp.value.trim();msg.className='msg';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Enter an email address like you@example.com.';inp.focus();return}
+  btn.disabled=true;msg.textContent='Saving...';
   let ok=false;
   try{
     if(!window.claude?.use){const r=await fetch(CONFIG.supabaseUrl+'/rest/v1/signups',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey,Prefer:'return=minimal'},body:JSON.stringify({email:em.toLowerCase(),product:CONFIG.product,local_time:new Date().toString().slice(0,40)})});ok=r.ok}
-    else if(window.claude?.use){const db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]);
+    else{const db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]);
       if(db){await db.doc('signups/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^a-z0-9]/gi,'')).set({email:em,at:new Date().toISOString()});ok=true}}
   }catch(err){ok=false}
-  $('#go').disabled=false;
-  if(ok){msg.className='msg ok';msg.textContent='You are on the list. One email when it is on Google Play.';$('#form').reset()}
+  btn.disabled=false;
+  if(ok){msg.className='msg ok';msg.textContent='You are on the list. One email when it is on Google Play.';f.reset()}
   else msg.textContent='Sign-ups are not open on this preview yet. Watch releases on GitHub to hear first.';
-});
+}));
 
 // Reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
