@@ -55,14 +55,30 @@ jobs:
           name: nightstand-apk
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+      - name: Decide release tag
+        id: rel
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v$(node -p "require('./package.json').version")"
+            if gh release view "$tag" >/dev/null 2>&1; then tag=""; fi
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Rename APK for release
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: cp android/app/build/outputs/apk/release/app-release.apk nightstand-${{ github.ref_name }}.apk
+        if: steps.rel.outputs.tag != ''
+        run: cp android/app/build/outputs/apk/release/app-release.apk nightstand-${{ steps.rel.outputs.tag }}.apk
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.rel.outputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
-          files: nightstand-${{ github.ref_name }}.apk
+          tag_name: ${{ steps.rel.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Nightstand ${{ steps.rel.outputs.tag }}
+          files: nightstand-${{ steps.rel.outputs.tag }}.apk
           generate_release_notes: true
           body: |
             Test build of Nightstand, signed with the debug key. Download the APK below and open it on your phone to install (allow installs from your browser or files app).
