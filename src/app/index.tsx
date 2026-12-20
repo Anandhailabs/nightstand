@@ -1,24 +1,27 @@
 import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
-import { PermissionsAndroid, Platform, ScrollView, Text, View } from 'react-native';
+import { PermissionsAndroid, Platform, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Nightstand } from '../../modules/nightstand-native';
-import { Banner, Button, ListGroup, ListItem, SectionTitle, SegmentedControl, Switch } from '../components/ui';
+import { LookPreview } from '../components/standby/LookPreview';
+import { Banner, Button, Eyebrow, Facts, ListGroup, ListItem, Mark, SectionTitle, SegmentedControl, StatStrip, Switch } from '../components/ui';
+import { useNow } from '../hooks/useNow';
 import { NightMode } from '../lib/night';
 import { faceName } from '../lib/faces';
 import { isCustomized, presetById } from '../lib/looks';
 import { useSettings } from '../lib/settings';
-import { useColors, useSettingsThemeName } from '../theme/theme';
+import { useColors } from '../theme/theme';
 import { space, type } from '../theme/tokens';
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 export default function SettingsHome() {
   const c = useColors();
-  const scheme = useSettingsThemeName();
   const { settings, update } = useSettings();
+  const { width } = useWindowDimensions();
+  const now = useNow('minute');
   const [saver, setSaver] = useState<boolean | null>(null);
   const [battery, setBattery] = useState<boolean | null>(null);
   const [auto, setAuto] = useState(false);
@@ -44,15 +47,49 @@ export default function SettingsHome() {
     }
   };
 
-  const status =
-    !auto && saver === false ? 'Not set to open when charging yet' : `Starts when charging · Night mode ${settings.night.mode === 'off' ? 'off' : `from ${hhmm(settings.night.start)}`}`;
+  const ready = auto || saver === true;
+  const status = ready
+    ? 'Plug in your phone and Nightstand turns it into a calm bedside clock with your widgets beside it.'
+    : 'Turn on Open when charging below, and Nightstand opens by itself each time you plug in.';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.canvas }}>
-      <StatusBar style={scheme === 'light' ? 'dark' : 'light'} />
+      <StatusBar style="light" />
       <ScrollView contentContainerStyle={{ padding: space[6], paddingBottom: space[16] }}>
-        <Text style={[type.displayMd, { color: c.ink }]} accessibilityRole="header">Nightstand</Text>
-        <Text style={[type.labelMd, { fontFamily: type.bodyMd.fontFamily, color: c.inkMuted, marginTop: space[2] }]}>{status}</Text>
+        {/* Top bar, like the website's nav. */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[3], marginBottom: space[8] }}>
+          <Mark />
+          <Text style={[type.titleMd, { color: c.ink, fontSize: 19 }]} accessibilityRole="header">Nightstand</Text>
+        </View>
+
+        <Eyebrow>StandBy for Android</Eyebrow>
+        <Text style={{ fontFamily: type.titleLg.fontFamily, fontSize: 40, lineHeight: 42, color: c.ink }}>
+          {ready ? 'Ready for ' : 'Almost ready for '}
+          <Text style={{ color: c.accent }}>tonight.</Text>
+        </Text>
+        <Text style={[type.bodyLg, { color: c.inkMuted, marginTop: space[4] }]}>{status}</Text>
+
+        <View style={{ marginTop: space[8], marginBottom: space[2] }}>
+          <LookPreview look={settings.look} face={settings.face} width={width - space[6] * 2} now={now} framed />
+        </View>
+
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[3], marginTop: space[6] }}>
+          <Button label="Start now" size="lg" icon="clock" onPress={() => router.push('/standby')} />
+          <Button label="Change style" size="lg" variant="secondary" icon="sparkle" onPress={() => router.push('/style')} />
+        </View>
+        <View style={{ marginTop: space[5] }}>
+          <Facts items={[`Layout: ${faceName(settings.face)}`, `Look: ${lookName}`, settings.night.mode === 'off' ? 'Night mode off' : `Night from ${hhmm(settings.night.start)}`]} />
+        </View>
+
+        <View style={{ marginTop: space[8] }}>
+          <StatStrip
+            stats={[
+              { value: String(settings.stacks.reduce((n, st) => n + st.length, 0)), label: 'widgets' },
+              { value: String(settings.stacks.filter((st) => st.length).length), label: 'stacks in use' },
+              { value: '10', label: 'layouts' },
+            ]}
+          />
+        </View>
 
         <View style={{ gap: space[3], marginTop: space[6] }}>
           {auto && overlay === false && (
@@ -75,7 +112,6 @@ export default function SettingsHome() {
           )}
         </View>
 
-        <Button label="Start now" size="lg" icon="clock" onPress={() => router.push('/standby')} style={{ marginTop: space[6] }} />
 
         <SectionTitle>When charging</SectionTitle>
         <ListGroup>

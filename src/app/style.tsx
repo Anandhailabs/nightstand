@@ -42,7 +42,7 @@ export default function Style() {
 
       {/* Live preview stays on top while the options scroll. */}
       <View style={{ paddingHorizontal: space[6], paddingBottom: space[4] }}>
-        <LookPreview look={look} face={settings.face} width={width - space[6] * 2} now={previewNow} />
+        <LookPreview look={look} face={settings.face} width={width - space[6] * 2} now={previewNow} framed />
         <Text style={[type.labelMd, { color: c.inkMuted, marginTop: space[2] }]}>
           {base?.name ?? 'Custom'}
           {edited ? ' (edited)' : ''}
@@ -65,9 +65,7 @@ export default function Style() {
                 onPress={() => update({ look: lookOf(p) })}
                 style={({ pressed }) => ({ width: CARD + 12, gap: space[1], transform: [{ scale: pressed ? 0.97 : 1 }] })}
               >
-                <View style={{ borderWidth: on ? 3 : 1, borderColor: on ? c.accent : c.hairline, borderRadius: radius.lg, padding: on ? 4 : 6 }}>
-                  <LookPreview look={lookOf(p)} face={settings.face} width={CARD - 4} />
-                </View>
+                <LookPreview look={lookOf(p)} face={settings.face} width={CARD + 8} framed glow={false} selected={on} />
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: space[1] }}>
                   {on && <Icon name="check" size={16} color={c.ink} />}
                   <Text style={[type.labelMd, { color: on ? c.ink : c.inkMuted }]}>{p.name}</Text>

@@ -1,11 +1,13 @@
 import { createContext, ReactNode, useContext, useMemo } from 'react';
-import { useColorScheme } from 'react-native';
 
 import { ColorTokens, darkColors, lightColors, nightColors } from './tokens';
 
-export type ThemeName = 'dark' | 'night' | 'light';
+/** The settings app, styled like the website: near-black page, graphite cards, brass accent. */
+const appColors: ColorTokens = { ...darkColors, canvas: '#050403', surface1: '#161310', surface2: '#292622', hairline: '#292622' };
 
-const byName: Record<ThemeName, ColorTokens> = { dark: darkColors, night: nightColors, light: lightColors };
+export type ThemeName = 'dark' | 'night' | 'light' | 'app';
+
+const byName: Record<ThemeName, ColorTokens> = { dark: darkColors, night: nightColors, light: lightColors, app: appColors };
 
 const ThemeContext = createContext<ColorTokens>(darkColors);
 
@@ -23,6 +25,7 @@ export function ThemeOverride({ colors, children }: { colors: Partial<ColorToken
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
+/** The settings app always uses the website's dark look. */
 export function useSettingsThemeName(): ThemeName {
-  return useColorScheme() === 'light' ? 'light' : 'dark';
+  return 'app';
 }

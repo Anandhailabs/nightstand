@@ -9,7 +9,7 @@ import { ClockWidth, Corners, Spacing, TileFill } from "../lib/layouts";
 import { useSettings } from "../lib/settings";
 import { SectionTitle, SegmentedControl, Switch } from "../components/ui";
 import { useColors } from "../theme/theme";
-import { radius, space, type } from "../theme/tokens";
+import { space, type } from "../theme/tokens";
 
 const W = 320;
 
@@ -146,17 +146,14 @@ export default function Faces() {
           transform: [{ scale: pressed ? 0.98 : 1 }],
         })}
       >
-        <View
-          style={{
-            borderWidth: on ? 3 : 1,
-            borderColor: on ? c.accent : c.borderStrong,
-            borderRadius: radius.lg,
-            padding: 6,
-            alignSelf: "flex-start",
-          }}
-        >
-          <LookPreview look={settings.look} face={f.kind} width={W} />
-        </View>
+        <LookPreview
+          look={settings.look}
+          face={f.kind}
+          width={W}
+          framed
+          glow={false}
+          selected={on}
+        />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           {on && <Icon name="check" size={16} color={c.ink} />}
           <Text style={[type.labelMd, { color: on ? c.ink : c.inkMuted }]}>

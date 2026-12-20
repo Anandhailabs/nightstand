@@ -15,7 +15,7 @@ export function Button({
 }) {
   const c = useColors();
   const fg = { primary: c.onAccent, secondary: c.ink, ghost: c.accent, destructive: c.danger }[variant];
-  const height = { sm: 32, md: 40, lg: 52 }[size];
+  const height = { sm: 40, md: 48, lg: 52 }[size];
   return (
     <Pressable
       accessibilityRole="button"
@@ -36,7 +36,7 @@ export function Button({
       ]}
     >
       {loading ? <ActivityIndicator size="small" color={fg} /> : icon ? <Icon name={icon} size={18} color={fg} /> : null}
-      <Text style={[type.labelMd, size === 'lg' && { fontSize: 16 }, { color: fg }]}>{loading ? 'Working' : label}</Text>
+      <Text style={[type.labelMd, size !== 'sm' && { fontSize: 16, letterSpacing: 0 }, { color: fg }]}>{loading ? 'Working' : label}</Text>
     </Pressable>
   );
 }
@@ -65,7 +65,7 @@ export function Switch({ value, onValueChange, disabled }: { value: boolean; onV
 
 export function ListGroup({ children }: { children: ReactNode }) {
   const c = useColors();
-  return <View style={[styles.group, { backgroundColor: c.surface1 }]}>{children}</View>;
+  return <View style={[styles.group, { backgroundColor: c.surface1, borderColor: c.hairline }]}>{children}</View>;
 }
 
 export function ListItem({
@@ -99,7 +99,7 @@ export function ListItem({
 export function SegmentedControl<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   const c = useColors();
   return (
-    <View accessibilityRole="radiogroup" style={[styles.seg, { borderColor: c.borderStrong, backgroundColor: c.canvas }]}>
+    <View accessibilityRole="radiogroup" style={[styles.seg, { borderColor: c.hairline, backgroundColor: c.surface1 }]}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -110,7 +110,6 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
             onPress={() => onChange(o.value)}
             style={[styles.segItem, on && { backgroundColor: c.surface2 }]}
           >
-            {on && <Icon name="check" size={14} color={c.ink} />}
             <Text style={[type.labelMd, { color: on ? c.ink : c.inkMuted }]}>{o.label}</Text>
           </Pressable>
         );
@@ -136,16 +135,62 @@ export function Banner({ tone, title, body, action, onAction }: { tone: 'warning
 
 export function SectionTitle({ children }: { children: string }) {
   const c = useColors();
-  return <Text style={[type.titleMd, { color: c.ink, marginTop: space[8], marginBottom: space[3] }]}>{children}</Text>;
+  return <Text style={[type.titleLg, { fontSize: 24, lineHeight: 28, color: c.ink, marginTop: space[10], marginBottom: space[4] }]} accessibilityRole="header">{children}</Text>;
+}
+
+/** Small brass caps above a heading, as on the website. */
+export function Eyebrow({ children }: { children: string }) {
+  const c = useColors();
+  return <Text style={[type.labelMd, { color: c.accent, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: space[3] }]}>{children}</Text>;
+}
+
+/** A row of facts with brass dots, as under the website's hero. */
+export function Facts({ items }: { items: string[] }) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: space[5], rowGap: space[2] }}>
+      {items.map((t) => (
+        <View key={t} style={{ flexDirection: 'row', alignItems: 'center', gap: space[2] }}>
+          <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: c.accent }} />
+          <Text style={[type.labelMd, { fontFamily: type.bodyMd.fontFamily, color: c.inkMuted, fontSize: 15 }]}>{t}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** The website's stat strip: big Big Shoulders numbers over muted labels. */
+export function StatStrip({ stats }: { stats: { value: string; label: string }[] }) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.hairline, paddingVertical: space[5], gap: space[4] }}>
+      {stats.map((s) => (
+        <View key={s.label} style={{ flex: 1, gap: 4 }}>
+          <Text style={{ fontFamily: type.displayLg.fontFamily, fontSize: 40, lineHeight: 40, color: c.clock }} allowFontScaling={false}>{s.value}</Text>
+          <Text style={[type.caption, { fontSize: 13, color: c.inkMuted }]}>{s.label}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** The website's brand mark: a little phone on its side with a brass outline. */
+export function Mark({ size = 22 }: { size?: number }) {
+  const c = useColors();
+  return (
+    <View style={{ width: size, height: size * 0.64, borderRadius: 4, borderWidth: 2, borderColor: c.accent, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: size * 0.27, height: 2, backgroundColor: c.accent }} />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[2], borderRadius: radius.md },
   track: { width: 52, height: 32, borderRadius: radius.full, borderWidth: 2, paddingHorizontal: 4, flexDirection: 'row', alignItems: 'center' },
   knob: { borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
-  group: { borderRadius: radius.md, overflow: 'hidden' },
+  group: { borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1 },
   item: { flexDirection: 'row', alignItems: 'center', gap: space[4], paddingVertical: space[3], paddingHorizontal: space[4], minHeight: 56 },
   seg: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: radius.md, borderWidth: 1 },
-  segItem: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 40, borderRadius: radius.md - 4 },
+  segItem: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 40, borderRadius: 8 },
   banner: { flexDirection: 'row', gap: space[3], padding: space[4], borderRadius: radius.md, borderWidth: 1 },
 });
