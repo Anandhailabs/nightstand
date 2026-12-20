@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 concurrency:
@@ -28,6 +29,8 @@ jobs:
     name: Build installable APK
     needs: check
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,3 +55,16 @@ jobs:
           name: nightstand-apk
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+      - name: Rename APK for release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: cp android/app/build/outputs/apk/release/app-release.apk nightstand-${{ github.ref_name }}.apk
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: nightstand-${{ github.ref_name }}.apk
+          generate_release_notes: true
+          body: |
+            Test build of Nightstand, signed with the debug key. Download the APK below and open it on your phone to install (allow installs from your browser or files app).
+
+            Site: https://nightstand.ibuildandship.com

@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in Nightstand does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach screenshots that show personal data (messages, emails, account names). Crop or blur them first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and Android version
+      placeholder: Pixel 8, Android 16
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nightstand version
+      placeholder: v0.1.0
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Clock or layout, Widgets, Open when charging, Night mode, Style and looks, Other]

@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest a layout, look, widget or setting
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What you want and why it helps at the bedside or desk.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you tried instead
